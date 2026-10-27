@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodēšanas forma</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--muted:#66655f;--line:#e0ded6;--accent:#2b5b8c;--accent-soft:#e8f0f8;--ok:#2d7a4c;--ok-soft:#e6f3eb;--warn:#a85f00;--warn-soft:#fdf1e1;--qbg:#fffbea;--qline:#e8c95a}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a18;--card:#242422;--ink:#ecebe5;--muted:#a3a29a;--line:#3a3935;--accent:#82b1e0;--accent-soft:#22303d;--ok:#6cc290;--ok-soft:#1f3328;--warn:#e7a54c;--warn-soft:#3a2d1b;--qbg:#2f2b1c;--qline:#a68b2c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){button.primary{color:#10202f}}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline}
+select,input[type=text],textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:70px;resize:vertical}
+.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.topin{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.brand{font-weight:700}
+.who{color:var(--muted);font-size:14px}
+.prog{flex:1 1 180px;min-width:160px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+#saved{font-size:12px;color:var(--muted)}
+.tools{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+.pill.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.pill.done{color:var(--ok)}
+main{max-width:860px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:24px;margin:8px 0 12px}
+h2{font-size:21px;margin:6px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.big-choices{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.bigc{flex:1;min-width:140px;text-align:left;padding:12px 14px;border-radius:10px}
+.bigc.sel{border:2px solid var(--accent);background:var(--accent-soft)}
+.bigc b{display:block;font-size:17px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.tier{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.file{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 14px}
+.dot{width:38px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:11px;padding:0;color:var(--muted)}
+.dot.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.dot.inc{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.dot.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--ink);font-weight:700}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.question{background:var(--qbg);border:1px solid var(--qline);border-left:6px solid var(--qline);border-radius:12px;padding:16px 18px;margin:8px 0 16px}
+.qid{font-size:14px;font-weight:600;color:var(--muted)}
+.qtext{font-size:22px;line-height:1.35;font-weight:700;margin:4px 0 10px}
+.qmeta{font-size:14px;margin:6px 0}
+.qmeta b{font-weight:600}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;scroll-margin-top:130px}
+.step h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:10px}
+.step h3 .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+@media (prefers-color-scheme:dark){.step h3 .n{color:#10202f}}
+.choice{display:flex;gap:12px;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;align-items:flex-start}
+.choice .sc{flex:none;min-width:46px;height:34px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800}
+.choice .tx b{display:block}
+.choice .tx span{font-size:14px;color:var(--muted)}
+.choice.sel{border:2px solid var(--accent);background:var(--accent-soft)}
+.choice.sel .sc{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme:dark){.choice.sel .sc{color:#10202f}}
+.choice.minor{padding:8px 12px}
+.choice.minor .sc{font-size:12px;min-width:46px}
+.row2{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:99px;padding:5px 12px;font-size:14px}
+.chip.sel{border:2px solid var(--accent);background:var(--accent-soft);font-weight:700}
+.qbox{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.qbox label{display:block;font-size:14px;font-weight:600;margin:6px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 160px;gap:10px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}.qtext{font-size:19px}.top{position:static}.brand{display:none}.topin button{padding:6px 10px;font-size:14px}}
+details.adv>summary{color:var(--muted);font-size:13px}
+.grid2 select,.grid2 input{width:100%}
+.hint{font-size:13px;color:var(--muted)}
+.warn{font-size:13px;color:var(--warn)}
+details.opt{margin:8px 0}
+details.opt>summary{cursor:pointer;color:var(--accent);font-size:15px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:9}
+.navin{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.navin .status{flex:1;font-size:14px}
+.status.ok{color:var(--ok);font-weight:600}
+.status.inc{color:var(--warn)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:flex;justify-content:flex-end}
+.overlay[hidden]{display:none}
+.panel{background:var(--card);width:min(720px,100%);height:100%;overflow:auto;padding:16px 20px 40px}
+.panel h3{margin:22px 0 8px}
+.panel h4{margin:18px 0 6px}
+.panel p,.panel li{font-size:15px}
+.dialog{margin:auto;background:var(--card);border-radius:12px;padding:18px;width:min(520px,92%)}
+code.sha{display:block;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+.okmark{color:var(--ok);font-weight:700}
+.incmark{color:var(--warn);font-weight:700}
+.viewer{position:fixed;top:0;right:0;bottom:0;width:100%;background:var(--card);border-left:1px solid var(--line);z-index:30;display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+@media (min-width:1100px){.viewer{width:min(50vw,960px);z-index:12}body.vopen{padding-right:min(50vw,960px)}body.vopen .nav{right:min(50vw,960px)}}
+.vbar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.vbar select{flex:1 1 240px;min-width:0}
+.vbar input{width:64px}
+:root{color-scheme:light dark}
+a,a:visited{color:var(--accent)}
+.vsrc{font-size:13px;line-height:1.45;padding:6px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+.vsrc a{word-break:break-all;color:var(--accent)}
+.viewer iframe{flex:1;width:100%;border:0;background:#fff}
+button.mini{padding:3px 10px;font-size:13px;border-radius:6px}
+.rshort h3{margin:18px 0 6px}
+.rshort table th{width:42px;text-align:left;vertical-align:top}
+.rshort details{margin-top:18px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="topin">
+    <span class="brand" id="brand"></span>
+    <span class="who" id="who"></span>
+    <div class="prog" id="progwrap"><div class="bar"><i id="barfill"></i></div><span id="progtext"></span></div>
+    <span id="saved"></span>
+    <button id="bPdf" hidden>PDF</button>
+    <button id="bRules"></button>
+    <button id="bBackup"></button>
+    <button id="bLang"></button>
+  </div>
+  <div class="tools" id="tools"></div>
+</div>
+<main id="main"></main>
+<div class="nav" id="nav" hidden><div class="navin" id="navin"></div></div>
+<div class="overlay" id="rules" hidden><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0" id="rulesTitle"></h2><button id="bRulesClose"></button></div><div id="rulesBody" class="rshort"></div></div></div>
+<div class="overlay" id="backup" hidden><div class="dialog">
+  <h2 id="bkTitle"></h2>
+  <p class="small" id="bkText"></p>
+  <p><button class="primary" id="bDown"></button></p>
+  <p><button id="bUp"></button></p>
+  <p class="small" id="backupMsg"></p>
+  <p><button id="bBackupClose"></button></p>
+</div></div>
+<div class="viewer" id="viewer" hidden>
+  <div class="vbar">
+    <select id="vDoc" aria-label="PDF"></select>
+    <label class="small"><span id="vPageL"></span> <input type="text" id="vPage" inputmode="numeric"></label>
+    <button class="mini" id="vGo"></button>
+    <a class="small" id="vTab" target="_blank" rel="noopener"></a>
+    <button class="mini" id="vClose"></button>
+  </div>
+  <div class="vsrc" id="vSrc"></div>
+  <iframe id="vFrame" title="PDF"></iframe>
+</div>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById('data').textContent);
+const IDS = D.items.map(i => i.id).concat(['C1', 'C2']);
+const RANK = {D0: 0, D1: 1, U: 2};
+const $ = s => document.querySelector(s);
+let S = null;
+let saveTimer = null;
+
+/* ---------- language ---------- */
+let LANG = (() => { try { return localStorage.getItem('enase-lang') === 'en' ? 'en' : 'lv'; } catch (e) { return 'lv'; } })();
+const TXT = {
+lv: {
+  brand: 'Kodēšanas forma', pdfTitle: 'Rādīt šī rīka PDF blakus jautājumiem', rules: 'Noteikumi', backup: 'Rezerves kopija', lang: 'EN', langTitle: 'Switch to English',
+  rulesTitle: 'Vērtējumi, noteikumi, avoti', close: 'Aizvērt', fullCodebook: 'Pilns kodu grāmatas teksts (angliski, noteicošais)',
+  bkText: 'Atbildes saglabājas automātiski šajā pārlūkā šajā datorā. Lai turpinātu citur vai nepazaudētu, lejupielādē rezerves kopiju.',
+  bkDown: 'Lejupielādēt rezerves kopiju', bkUp: 'Atvērt rezerves kopiju', bkDone: 'Rezerves kopija lejupielādēta. Glabā to drošā vietā.',
+  bkBad: 'tas nav šīs formas rezerves fails', bkFail: 'Neizdevās atvērt failu: ',
+  vPage: 'Lapa', vGo: 'Atvērt', vTab: 'Jaunā cilnē', vOrig: 'Oriģinālā lapa, tikai atsaucei. Kodē no saglabātā PDF. ',
+  vHelp: f => ['Ja PDF neparādās, formai jābūt tajā pašā mapē, kur ', f, ', vai spied „Jaunā cilnē”.'],
+  saved: h => 'Saglabāts ' + h, notSaved: 'Nav saglabāts pārlūkā: lieto rezerves kopiju',
+  rater: r => 'Vērtētājs ' + r, change: 'mainīt', changeTitle: 'Mainīt vērtētāja burtu',
+  progress: (d, n) => d + '/' + n, finMain: 'Pabeigt un nosūtīt',
+  wTitle: 'Pierādījumu pakas kodēšana', wHow: 'Kā strādāt',
+  wSteps: adj => [['Katram rīkam ir mape ar PDF, piem. ', {file: 'T1_Slips'}, '. Tikai tie ir avots.'],
+    ['Katram rīkam ir 37 jautājumi, pa vienam. Meklē PDF un izvēlies 2, 1 vai 0.'],
+    ['Ja atradi: iekopē teikumu, izvēlies PDF un lapu. Forma rāda, kas vēl trūkst.'],
+    ['Beigās lejupielādē CSV un nosūti to ' + adj + '.']],
+  wNo: 'Nedrīkst', wRules: ['Meklēt tīmeklī, skatīt dzīvās lapas, lietot savas zināšanas par rīku.', 'Lietot MI rīkus (ChatGPT, Copilot, MI PDF lasītājus).', 'Apspriest atbildes ar citiem vērtētājiem, pirms visi iesnieguši.'],
+  wFoot: ['„', 'Noteikumi', '” augšā: vērtējumi, R1 līdz R13, avoti. Darbs saglabājas automātiski.'],
+  wWho: 'Kas tu esi? Burts ir e-pastā.', start: 'Sākt',
+  wOther: 'Turpini citā datorā? ', wOpenBk: 'Atvērt rezerves kopiju',
+  tier: {D0: 'oficiālā produkta dokumentācija', D1: 'cits nodrošinātāja materiāls (produkta lapa, blogs, raksts, datu lapa, uzticības lapa)', U: 'trešās puses daļas dokumentācija, uz ko nodrošinātājs norāda'},
+  toolN: (n, m) => 'Rīks ' + n + ' no ' + m, started: d => 'sākts ' + d,
+  i1b: 'Pārskati katru PDF.', i1: (f, n) => [' Mapē ', {file: f}, ' ir ' + n + ' PDF. Spied „Atvērt”, paskaties virsrakstus, atzīmē ✓.'],
+  thDone: '✓', thFile: 'Fails', thTier: 'Līmenis', open: 'Atvērt',
+  i2b: 'MI daļas šajā rīkā.', i2: ' Jautājumi ir tikai par tām (R2). Vērtējumam 2 parasti jāsedz visas (R7).',
+  thPart: 'MI daļa', thAuto: 'Autonomija', thLearns: 'Mācās no datiem',
+  autoHint: 'Rīkojas: darbība bez cilvēka apstiprinājuma katrai darbībai. Iesaka: cilvēks apstiprina. Atklāj: tikai brīdinājums, vērtējums, etiķete, atbilde vai skaidrojums. Mācās no datiem: jā, ja kāds modeli apmāca, pieregulē vai pielāgo datiem.',
+  back: '← Atpakaļ', startT: s => 'Sākt kodēt ' + s + ' →', contT: s => 'Turpināt ' + s + ' →',
+  ctxHead: 'Konteksta jautājums (nevērtē)', qOf: (t, k, n) => t + ' · jautājums ' + k + ' no ' + n,
+  search: 'Meklē PDF: ', prodB: 'Produkta līmenis: ', prodT: 'der info par visu rīku (R2).',
+  aiB: 'Tikai MI daļas (R2). ', aiT: 'Vērtējumam 2 jāsedz visas (R7). ', showParts: 'Rādīt MI daļas', note: 'Piezīme: ', basis: 'MI akts: ',
+  c2meta: '„Rīkojas” vajag skaidru nodrošinātāja apgalvojumu (D31).',
+  yourAnswer: 'Tava atbilde', yes: 'Jā', no: 'Nē',
+  c1yes: 'Nodrošinātājs publiski saka, kā klasificē savu MI pēc MI akta.', c1no: 'PDF tāda apgalvojuma nav.',
+  det: 'Atklāj', detD: 'Augstākā dokumentētā izvade ir tikai brīdinājums, vērtējums, etiķete, atbilde vai skaidrojums.',
+  rec: 'Iesaka', recD: 'MI piedāvā darbību, ko apstiprina cilvēks.',
+  act: 'Rīkojas', actD: 'MI izvade izraisa darbību bez cilvēka apstiprinājuma katrai darbībai. Vajag skaidru nodrošinātāja apgalvojumu.',
+  s2: 'Aprakstīts', s1: 'Daļēji aprakstīts', s0: 'Nav atrasts', s0d: 'PDF nekas neatbild uz jautājumu (R13).', sNA: 'Neattiecas',
+  special: 'Īpašās atbildes, lieto reti:', sUn: 'Nevaru izlemt', sUnD: 'Teksts ir, bet pat ar noteikumiem nevar pateikt, vai tas atbild.',
+  sCo: 'PDF ir pretrunā', sCoD: 'Divi nodrošinātāja apgalvojumi nevar abi būt patiesi tai pašai MI daļai, versijai un režīmam (R5). Jaunāka versija nav pretruna (R11).',
+  no1: 'Vērtējumu 1 šim jautājumam nelieto.',
+  where: 'Kur atradi?', both: 'Iekopē abus apgalvojumus', quoteOpt: 'Citāts (nav obligāts)',
+  hint0: 'Tikai ja atradi fragmentu un nolēmi, ka tas neskaitās (piem. R3). Citādi atstāj tukšu.', hintC1: 'Pie „Nē” nav ko citēt.', hintOpt: 'Pēc izvēles: fragments, par kuru nevarēji izlemt.',
+  hintQ: 'Iekopē teikumu no PDF burtiski (līdz ~40 vārdiem). Izvēlies PDF un lapu.',
+  words: n => n + ' vārdi. Saīsini līdz daļai, kas atbild (~40 vārdi).', tierIs: 'Šis PDF ir līmenis ',
+  stmt: j => 'Apgalvojums ' + j, quoteN: j => 'Citāts ' + j, quote: 'Citāts', fromPdf: ': teikums no PDF', paste: 'Ielīmē teikumu šeit',
+  whichPdf: 'Kurš PDF?', choosePdf: 'Izvēlies PDF…', page: 'Lapa', pageEg: 'piem. 4', showPage: 'Rādīt šo PDF un lapu', choosePdfFirst: 'Vispirms izvēlies PDF',
+  removeQ: 'Noņemt šo citātu', addQ: '+ Vēl viens citāts', addQopt: 'Pievienot citātu',
+  s3: 'Vēl viens jautājums par avotu', s3p: (tr, tt) => ['Tava atbilde balstās uz ', {tier: tr}, ' PDF (' + tt + '). Pētījums rāda rezultātus arī bez šiem failiem.'],
+  woU: 'Kāda būtu atbilde bez U failiem (tikai D0 un D1)?', d0: 'Kāda būtu atbilde tikai ar D0 failiem?', s3hint: 'Atbildi tā, it kā pārējo failu nebūtu. Ja atbilde nemainās, izvēlies to pašu.',
+  adv: 'Papildus: izšķirošais citāts ir no cita līmeņa', advHint: 'Forma ņem zemāko līmeni no taviem citātiem (U zem D1 zem D0). Maini tikai, ja kāds citāts atbildi neizšķir.',
+  decTier: v => 'Izšķirošais līmenis: ' + v, autoTier: v => 'Automātiski (' + v + ')', noPdf: 'nav izvēlēts PDF',
+  why: {'1': 'Kas trūkst līdz 2?', NA: 'Kāpēc jautājums šim rīkam neattiecas?', UNCLEAR: 'Kāpēc nevar izlemt?', CONTRADICTION: 'Par ko abi apgalvojumi nesaskan?'},
+  whyOpt: 'Vai atbildi izšķīra noteikums? (nav obligāti)', whyPh: 'Viens vai divi teikumi. Ja izšķīra noteikums, nosauc to (piem. R7).', whyOptPh: 'Tikai ja izšķīra noteikums, piem. „R3: tikai īpašības vārdi”.',
+  s5: 'Slēgti dokumenti', s5p: 'Vai kāda saglabātā lapa nosauc dokumentu, ko nevar atvērt (vajag kontu, līgumu, NDA, pirkumu vai piekļuves pieprasījumu), un tā nosaukums ir par šo jautājumu?',
+  s5hint: 'Vērtējumu nemaina (karogs G). Ņem nosaukumu no saglabātās lapas, ne no failu saraksta.',
+  gLabel: 'Ieraksts no lapas (piem. dokumenta nosaukums un „Request access”)', gPdf: 'Kurš PDF rāda ierakstu?', pageEg2: 'piem. 2',
+  noteAdd: 'Piezīme (nav obligāta)', notePh: 'Piem. „pakā laikam kaut kā trūkst”. Nekad info no ārpus pakas.',
+  skip: 'Izlaist pagaidām', next: 'Tālāk →', still: 'Vēl vajag: ', complete: '✓ Pabeigts', dotOk: ' (pabeigts)', dotInc: ' (nepabeigts)',
+  p: {choose: 'izvēlies atbildi', copy: 'iekopē teikumu, uz ko balstās atbilde', both: 'iekopē abus pretrunīgos apgalvojumus',
+    qText: n => 'citāts' + n + ': iekopē teikumu', qDoc: n => 'citāts' + n + ': izvēlies PDF', qWhere: n => 'citāts' + n + ': norādi lapu',
+    d0: 'atbildi uz jautājumu par D0 failiem', woU: 'atbildi uz jautājumu bez U failiem', just: s => 'uzraksti, kāpēc ' + s,
+    gDoc: 'slēgts dokuments: izvēlies PDF ar ierakstu', gText: 'slēgts dokuments: iekopē ieraksta tekstu', gWhere: 'slēgts dokuments: norādi lapu'},
+  endT: s => s + ': pēdējais solis', allDone: n => '✓ Visi ' + n + ' jautājumi pabeigti.', notDone: n => 'Nav pabeigti: ' + n, laterOk: 'Rīku var pabeigt tagad un atgriezties vēlāk.',
+  aiQ: s => 'Vai, kodējot ' + s + ', lietoji kādu MI rīku?', aiQd: 'Piem. ChatGPT, Copilot, Gemini vai MI asistentu PDF lasītājā: lasīšanai, meklēšanai, kopsavilkumam vai vērtēšanai.',
+  aiWhich: 'Kurš rīks, un kam to lietoji?', aiThanks: 'Paldies. Tavu lapu rādīs ar to un bez tās (D34).',
+  finishT: s => 'Pabeigt ' + s + ' →', timeNote: (a, b) => 'Pabeigšana pieraksta laiku. Sākts: ' + a + (b ? ' · pabeigts: ' + b : ''),
+  thTool: 'Rīks', thQ: 'Jautājumi', thStart: 'Sākts', thEnd: 'Pabeigts', thAi: 'MI rīki', none: 'nav',
+  step1: '1. Lejupielādē atbildes', dlCsv: 'Lejupielādēt atbildes (CSV)',
+  step2pre: adj => ['2. ', 'Nosūti failu ' + adj + ' ar pārbaudes kodu, kas parādīsies šeit.'],
+  step2: adj => ['2. ', 'Nosūti šo failu ' + adj + '. Ielīmē e-pastā šo pārbaudes kodu:'],
+  step3: ['3. ', 'Neapspried atbildes ar citiem vērtētājiem, pirms visi iesnieguši.'],
+  downloaded: 'Lejupielādēts ', draftNote: ' (melnraksts, neiesniegt).', copyCode: 'Kopēt kodu', copied: 'Nokopēts', copyManual: 'Iezīmē kodu un nokopē',
+  incompl: 'Vēl nav viss pabeigts. Katram rīkam vajag visas atbildes, beigu laiku un MI rīku jautājumu. Spied rīku augšā.', draft: 'Tomēr lejupielādēt melnrakstu'
+},
+en: {
+  brand: 'Coding form', pdfTitle: "Show this tool's PDFs next to the questions", rules: 'Rules', backup: 'Backup', lang: 'LV', langTitle: 'Pārslēgt uz latviešu valodu',
+  rulesTitle: 'Scores, rules, sources', close: 'Close', fullCodebook: 'Full codebook text (authoritative)',
+  bkText: 'Answers are saved automatically in this browser on this computer. To continue elsewhere or keep them safe, download a backup.',
+  bkDown: 'Download backup', bkUp: 'Open a backup', bkDone: 'Backup downloaded. Keep it somewhere safe.',
+  bkBad: 'this is not a backup file of this form', bkFail: 'Could not open the file: ',
+  vPage: 'Page', vGo: 'Go', vTab: 'New tab', vOrig: 'Original page, for reference only. Code from the saved PDF. ',
+  vHelp: f => ['If no PDF appears, keep this form in the same folder as ', f, ', or click “New tab”.'],
+  saved: h => 'Saved ' + h, notSaved: 'Not saved in browser: use Backup',
+  rater: r => 'Rater ' + r, change: 'change', changeTitle: 'Switch rater letter',
+  progress: (d, n) => d + '/' + n, finMain: 'Finish and send',
+  wTitle: 'Coding the evidence pack', wHow: 'How it works',
+  wSteps: adj => [['Each tool has a folder of PDFs, e.g. ', {file: 'T1_Slips'}, '. They are the only source.'],
+    ['Each tool has 37 questions, one at a time. Search the PDFs and choose 2, 1 or 0.'],
+    ['If you found something: paste the sentence, choose the PDF and page. The form shows what is missing.'],
+    ['At the end, download the CSV and e-mail it to ' + adj + '.']],
+  wNo: 'Not allowed', wRules: ['Web search, live web pages, your own knowledge of the tool.', 'AI tools (ChatGPT, Copilot, AI PDF readers).', 'Discussing answers with other raters before everyone has submitted.'],
+  wFoot: ['“', 'Rules', '” at the top: scores, R1 to R13, sources. Work is saved automatically.'],
+  wWho: 'Who are you? Your letter is in the e-mail.', start: 'Start',
+  wOther: 'Continuing on another computer? ', wOpenBk: 'Open a backup',
+  tier: {D0: 'official product documentation', D1: 'other provider material (product page, blog, paper, datasheet, trust page)', U: 'documentation of a third-party part the provider links to'},
+  toolN: (n, m) => 'Tool ' + n + ' of ' + m, started: d => 'started ' + d,
+  i1b: 'Skim every PDF.', i1: (f, n) => [' The folder ', {file: f}, ' has ' + n + ' PDFs. Click “Open”, read the headings, tick ✓.'],
+  thDone: '✓', thFile: 'File', thTier: 'Tier', open: 'Open',
+  i2b: 'The AI parts of this tool.', i2: ' The questions are only about them (R2). A 2 usually needs all of them (R7).',
+  thPart: 'AI part', thAuto: 'Autonomy', thLearns: 'Learns from data',
+  autoHint: 'Acts: an action without human approval of each action. Recommends: a human approves. Detects: alert, score, label, answer or explanation only. Learns from data: yes when anyone trains, fine-tunes or fits the model on data.',
+  back: '← Back', startT: s => 'Start coding ' + s + ' →', contT: s => 'Continue ' + s + ' →',
+  ctxHead: 'Context question (not scored)', qOf: (t, k, n) => t + ' · question ' + k + ' of ' + n,
+  search: 'Search the PDFs for: ', prodB: 'Product level: ', prodT: 'information about the whole tool counts (R2).',
+  aiB: 'AI parts only (R2). ', aiT: 'A 2 needs all of them (R7). ', showParts: 'Show the AI parts', note: 'Note: ', basis: 'AI Act: ',
+  c2meta: '“Acts” needs an explicit provider statement (D31).',
+  yourAnswer: 'Your answer', yes: 'Yes', no: 'No',
+  c1yes: 'The provider publicly states how it classifies its AI under the AI Act.', c1no: 'No such statement in the PDFs.',
+  det: 'Detects', detD: 'The highest documented output is an alert, score, label, answer or explanation only.',
+  rec: 'Recommends', recD: 'The AI proposes an action that a human approves.',
+  act: 'Acts', actD: 'The AI output triggers an action without human approval of each action. Needs an explicit provider statement.',
+  s2: 'Described', s1: 'Partly described', s0: 'Not found', s0d: "Nothing in this tool's PDFs answers the question (R13).", sNA: 'Does not apply',
+  special: 'Special answers, use rarely:', sUn: 'I cannot decide', sUnD: 'Text exists, but even with the rules you cannot tell whether it answers.',
+  sCo: 'The PDFs contradict each other', sCoD: 'Two provider statements cannot both be true for the same AI part, version and mode (R5). A newer version is not a contradiction (R11).',
+  no1: 'Score 1 is not used for this question.',
+  where: 'Where did you find it?', both: 'Copy both statements', quoteOpt: 'Quote (optional)',
+  hint0: 'Only if you found a passage and decided it does not count (e.g. R3). Otherwise leave empty.', hintC1: 'Nothing to quote for “No”.', hintOpt: 'Optional: the passage you could not decide on.',
+  hintQ: 'Copy the sentence from the PDF word for word (up to ~40 words). Choose the PDF and page.',
+  words: n => n + ' words. Shorten to the part that answers (~40 words).', tierIs: 'This PDF is tier ',
+  stmt: j => 'Statement ' + j, quoteN: j => 'Quote ' + j, quote: 'Quote', fromPdf: ': the sentence from the PDF', paste: 'Paste the sentence here',
+  whichPdf: 'Which PDF?', choosePdf: 'Choose the PDF…', page: 'Page', pageEg: 'e.g. 4', showPage: 'Show this PDF and page', choosePdfFirst: 'Choose the PDF first',
+  removeQ: 'Remove this quote', addQ: '+ Another quote', addQopt: 'Add a quote',
+  s3: 'One more question about your source', s3p: (tr, tt) => ['Your answer rests on a ', {tier: tr}, ' PDF (' + tt + '). The study also reports results without these files.'],
+  woU: 'Your answer without the U files (only D0 and D1)?', d0: 'Your answer with only the D0 files?', s3hint: 'Answer as if the other files did not exist. If nothing changes, choose the same answer.',
+  adv: 'Advanced: the deciding quote is from a different tier', advHint: 'The form takes the lowest tier among your quotes (U below D1 below D0). Change it only if a quote does not decide the answer.',
+  decTier: v => 'Deciding tier: ' + v, autoTier: v => 'Automatic (' + v + ')', noPdf: 'no PDF chosen',
+  why: {'1': 'What is missing for a 2?', NA: 'Why does the question not apply to this tool?', UNCLEAR: 'What makes it impossible to decide?', CONTRADICTION: 'What do the two statements disagree on?'},
+  whyOpt: 'Did a rule decide your answer? (optional)', whyPh: 'One or two sentences. If a rule decided it, name it (e.g. R7).', whyOptPh: 'Only if a rule decided it, e.g. “R3: adjectives only”.',
+  s5: 'Locked documents', s5p: 'Does a saved page list a document you cannot open (needs an account, contract, NDA, purchase or access request) whose title is about this question?',
+  s5hint: 'Does not change the score (flag G). Use the title on the saved page, not the file list.',
+  gLabel: 'The listing from the page (e.g. document title and “Request access”)', gPdf: 'Which PDF shows the listing?', pageEg2: 'e.g. 2',
+  noteAdd: 'Note (optional)', notePh: 'E.g. “something seems missing from the pack”. Never information from outside the pack.',
+  skip: 'Skip for now', next: 'Next →', still: 'Still needed: ', complete: '✓ Complete', dotOk: ' (complete)', dotInc: ' (not complete)',
+  p: {choose: 'choose an answer', copy: 'copy the sentence your answer is based on', both: 'copy both contradicting statements',
+    qText: n => 'quote' + n + ': copy the sentence', qDoc: n => 'quote' + n + ': choose the PDF', qWhere: n => 'quote' + n + ': give the page',
+    d0: 'answer the question about D0 files', woU: 'answer the question without U files', just: s => 'write why you chose ' + s,
+    gDoc: 'locked document: choose the PDF with the listing', gText: 'locked document: copy the listing text', gWhere: 'locked document: give the page'},
+  endT: s => s + ': last step', allDone: n => '✓ All ' + n + ' questions complete.', notDone: n => 'Not complete: ' + n, laterOk: 'You can finish this tool now and come back later.',
+  aiQ: s => 'Did you use any AI tool while coding ' + s + '?', aiQd: 'E.g. ChatGPT, Copilot, Gemini or an AI assistant in the PDF reader, for reading, searching, summarising or scoring.',
+  aiWhich: 'Which tool, and what for?', aiThanks: 'Thank you. Your sheet is reported with and without it (D34).',
+  finishT: s => 'Finish ' + s + ' →', timeNote: (a, b) => 'Finishing records the time. Started: ' + a + (b ? ' · finished: ' + b : ''),
+  thTool: 'Tool', thQ: 'Questions', thStart: 'Started', thEnd: 'Finished', thAi: 'AI tools', none: 'none',
+  step1: '1. Download your answers', dlCsv: 'Download my answers (CSV)',
+  step2pre: adj => ['2. ', 'E-mail the file to ' + adj + ' with the check code that appears here.'],
+  step2: adj => ['2. ', 'E-mail this file to ' + adj + '. Paste this check code into the e-mail:'],
+  step3: ['3. ', 'Do not discuss your answers with other raters before everyone has submitted.'],
+  downloaded: 'Downloaded ', draftNote: ' (draft, not for submission).', copyCode: 'Copy the code', copied: 'Copied', copyManual: 'Select the code and copy it',
+  incompl: 'Not everything is complete. Each tool needs all answers, a finish time and the AI tools question. Click a tool above.', draft: 'Download a draft anyway'
+}};
+const L = (k, ...a) => { const v = TXT[LANG][k]; return typeof v === 'function' ? v(...a) : v; };
+const LOC = () => LANG === 'lv' ? 'lv-LV' : 'en-GB';
+const ADJ = () => LANG === 'lv' ? D.adjudicator_lv : D.adjudicator;
+const tierText = tr => TXT[LANG].tier[tr];
+function rich(parts) { // strings, {file}, {tier}, {b}
+  return parts.map(x => typeof x === 'string' ? x : x.file ? el('span', {class: 'file', text: x.file}) : x.tier ? el('span', {class: 'tier', text: x.tier}) : el('b', {text: x.b}));
+}
+
+/* ---------- item texts ---------- */
+function parseLines(lines) {
+  const r = {question: '', a2: [], a1: [], a0: [], na: [], notes: []};
+  let cur = null;
+  const map = {Question: 'question', '2': 'a2', '1': 'a1', '0': 'a0', NA: 'na', Note: 'notes'};
+  lines.forEach(l => {
+    const m = l.match(/^(Question|2|1|0|NA|Note): (.*)$/);
+    if (m) { cur = map[m[1]]; if (cur === 'question') r.question = m[2]; else r[cur].push(m[2]); }
+    else if (cur && cur !== 'question') r[cur].push(l);
+  });
+  return r;
+}
+const PT = {en: {}, lv: {}}, RULE = {};
+D.items.forEach(it => {
+  const en = parseLines(it.lines);
+  PT.en[it.id] = en; PT.lv[it.id] = parseLines(it.lv.lines);
+  RULE[it.id] = {naAllowed: en.na.length > 0 && !/^never\b/i.test(en.na[0]), oneAllowed: en.a1.length > 0}; // logic always from the codebook
+});
+const P = id => Object.assign({}, PT[LANG][id], RULE[id]);
+const isCtx = id => id === 'C1' || id === 'C2';
+const metaOf = id => isCtx(id) ? D.context.find(c => c.id === id) : D.items.find(i => i.id === id);
+const titleOf = id => { const m = metaOf(id); return LANG === 'lv' ? m.lv.title : m.title; };
+const groupOf = id => D.groups.find(g => id.startsWith(g.id + '.'));
+const groupTitle = g => LANG === 'lv' ? g.lv : g.title;
+const compText = (c, f) => LANG === 'lv' ? c.lv[f] : c[f];
+const toolName = t => D.tools.find(x => x.id === t).name;
+const toolShort = t => (D.short && D.short[t]) || toolName(t).split(' (')[0].split(' / ')[0];
+const files = t => (D.docs[t] || []).filter(d => d.access !== 'GATED' && d.access !== 'NOT AVAILABLE');
+const fmtTime = s => new Date(s).toLocaleString(LOC());
+const fmtDate = s => new Date(s).toLocaleDateString(LOC());
+
+/* ---------- PDF viewer ---------- */
+const V = {tool: null, no: null, page: ''};
+function pdfPath(t, d) { return (D.pdf_base || '') + D.folders[t] + '/' + encodeURIComponent(d.file); }
+function openViewer(t, no, page) {
+  const fl = files(t); if (!fl.length) return;
+  const d = fl.find(f => f.no === no) || (V.tool === t && fl.find(f => f.no === V.no)) || fl[0];
+  const pm = String(page || '').match(/\d+/);
+  V.tool = t; V.no = d.no; V.page = pm ? pm[0] : '';
+  const sel = $('#vDoc'); sel.innerHTML = '';
+  fl.forEach(f => { const o = el('option', {value: f.no, text: f.no + ' · ' + f.file + ' (' + f.tier + ')'}); if (f.no === d.no) o.selected = true; sel.appendChild(o); });
+  $('#vPage').value = V.page;
+  const src = pdfPath(t, d) + (V.page ? '#page=' + V.page : '');
+  $('#vTab').href = src;
+  const box = $('#vSrc'); box.innerHTML = '';
+  box.appendChild(el('div', {}, el('b', {text: d.title}), ' ', el('span', {class: 'tier', text: d.tier})));
+  if (d.url) box.appendChild(el('div', {}, L('vOrig'), el('a', {href: d.url, target: '_blank', rel: 'noopener', text: d.url})));
+  box.appendChild(el('div', {}, rich(L('vHelp', {file: D.folders[t]}))));
+  const fr = $('#vFrame'); fr.src = 'about:blank'; setTimeout(() => { fr.src = src; }, 40);
+  $('#viewer').hidden = false; document.body.classList.add('vopen');
+}
+function closeViewer() { $('#viewer').hidden = true; document.body.classList.remove('vopen'); $('#vFrame').src = 'about:blank'; }
+const docOf = (t, no) => (D.docs[t] || []).find(d => d.no === no);
+const TOOLS = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'];
+const toolsFor = () => TOOLS;
+const MODE = 'sample';
+
+/* ---------- state ---------- */
+function blankItem() { return {score: '', q: [{text: '', doc: '', where: ''}], flagG: 'no', gated: '', gq: {text: '', where: ''}, tierOverride: '', d0: '', woU: '', just: '', notes: ''}; }
+function blankTool() { const T = {start: '', end: '', ai_used: '', ai_tools: '', skim: {}, items: {}}; IDS.forEach(i => T.items[i] = blankItem()); return T; }
+function blankState(r, m) { const st = {format: 'enase-coding-sheet', schema: 2, version: D.version, rater: r, mode: m, pos: {tool: toolsFor(m)[0], step: 'intro'}, tools: {}}; toolsFor(m).forEach(t => st.tools[t] = blankTool()); return st; }
+function normalize(st) {
+  const b = blankState(st.rater, st.mode);
+  st.tools = st.tools || {};
+  for (const t in b.tools) {
+    const T = st.tools[t] = Object.assign(blankTool(), st.tools[t] || {});
+    for (const i of IDS) {
+      const it = T.items[i] = Object.assign(blankItem(), T.items[i] || {});
+      if (!Array.isArray(it.q) || !it.q.length) it.q = [{text: '', doc: '', where: ''}];
+      if (typeof it.flagG === 'boolean') it.flagG = it.flagG ? 'yes' : 'no';
+      it.gq = Object.assign({text: '', where: ''}, it.gq || {});
+    }
+  }
+  if (!st.pos || !b.tools[st.pos.tool]) st.pos = {tool: toolsFor(st.mode)[0], step: 'intro'};
+  return st;
+}
+const key = (r, m) => 'enase-coding-v1.1-' + r + '-' + m;
+function readStore(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function writeStore(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function flush() {
+  saveTimer = null;
+  if (!S) return;
+  const ok = writeStore(key(S.rater, S.mode), S) && writeStore('enase-coding-last', {r: S.rater, m: S.mode});
+  $('#saved').textContent = ok ? L('saved', new Date().toLocaleTimeString(LOC(), {hour: '2-digit', minute: '2-digit'})) : L('notSaved');
+}
+function persist() { if (!saveTimer) saveTimer = setTimeout(flush, 300); }
+window.addEventListener('pagehide', () => { if (saveTimer) { clearTimeout(saveTimer); flush(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) { clearTimeout(saveTimer); flush(); } });
+
+/* ---------- logic ---------- */
+function autoTier(t, it) { let best = -1, name = ''; it.q.forEach(q => { const d = q.doc && docOf(t, q.doc); if (d && RANK[d.tier] > best) { best = RANK[d.tier]; name = d.tier; } }); return name; }
+const tierOf = (t, it) => (it.tierOverride && it.q.some(q => q.doc)) ? it.tierOverride : autoTier(t, it);
+const needsQuote = (id, it) => id === 'C2' || (id === 'C1' && it.score === 'yes') || ['2', '1', 'NA', 'CONTRADICTION'].includes(it.score);
+const d0Asked = (t, id, it) => !isCtx(id) && it.score && it.score !== '0' && ['D1', 'U'].includes(tierOf(t, it));
+const woUAsked = (t, id, it) => !isCtx(id) && it.score && it.score !== '0' && tierOf(t, it) === 'U';
+const justNeeded = it => ['1', 'NA', 'UNCLEAR', 'CONTRADICTION'].includes(it.score);
+const qFilled = q => q.text.trim() || q.doc || q.where.trim();
+function problems(t, id, it) {
+  const M = TXT[LANG].p;
+  if (!it.score) return [M.choose];
+  const p = [];
+  const withText = it.q.filter(q => q.text.trim()).length;
+  if (needsQuote(id, it) && withText < 1) p.push(M.copy);
+  if (it.score === 'CONTRADICTION' && withText < 2) p.push(M.both);
+  it.q.forEach((q, k) => {
+    if (!qFilled(q)) return;
+    const n = it.q.length > 1 ? ' ' + (k + 1) : '';
+    if (!q.text.trim()) p.push(M.qText(n));
+    if (!q.doc) p.push(M.qDoc(n));
+    if (!q.where.trim()) p.push(M.qWhere(n));
+  });
+  if (isCtx(id)) return p;
+  if (d0Asked(t, id, it) && !it.d0) p.push(M.d0);
+  if (woUAsked(t, id, it) && !it.woU) p.push(M.woU);
+  if (justNeeded(it) && !it.just.trim()) p.push(M.just(it.score));
+  if (it.flagG === 'yes') {
+    if (!it.gated) p.push(M.gDoc);
+    if (!it.gq.text.trim()) p.push(M.gText);
+    if (!it.gq.where.trim()) p.push(M.gWhere);
+  }
+  return p;
+}
+function itemState(t, id) { const it = S.tools[t].items[id]; if (!it.score) return ''; return problems(t, id, it).length ? 'inc' : 'ok'; }
+function toolDone(t) { return IDS.filter(i => itemState(t, i) === 'ok').length; }
+function toolComplete(t) { const T = S.tools[t]; return toolDone(t) === IDS.length && T.start && T.end && T.ai_used && (T.ai_used === 'no' || T.ai_tools.trim()); }
+const words = s => s.trim() ? s.trim().split(/\s+/).length : 0;
+
+/* ---------- dom helper ---------- */
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(Infinity).forEach(c => { if (c == null || c === false) return; e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return e;
+}
+function boldText(s) { // **x** to <b>, escaped
+  const span = el('span');
+  s.split(/(\*\*[^*]+\*\*)/).forEach(part => { if (/^\*\*.+\*\*$/.test(part)) span.appendChild(el('b', {text: part.slice(2, -2)})); else span.appendChild(document.createTextNode(part)); });
+  return span;
+}
+
+/* ---------- navigation ---------- */
+function go(tool, step) { S.pos = {tool, step}; persist(); render(true); }
+function steps() { return ['intro'].concat(IDS.map((_, k) => k), ['end']); }
+function nextPos() {
+  const st = steps(), i = st.indexOf(S.pos.step);
+  if (i < st.length - 1) return {tool: S.pos.tool, step: st[i + 1]};
+  const ts = toolsFor(S.mode), j = ts.indexOf(S.pos.tool);
+  return j < ts.length - 1 ? {tool: ts[j + 1], step: 'intro'} : {tool: S.pos.tool, step: 'done'};
+}
+function prevPos() {
+  const st = steps(), i = st.indexOf(S.pos.step);
+  if (S.pos.step === 'done') return {tool: S.pos.tool, step: 'end'};
+  if (i > 0) return {tool: S.pos.tool, step: st[i - 1]};
+  const ts = toolsFor(S.mode), j = ts.indexOf(S.pos.tool);
+  return j > 0 ? {tool: ts[j - 1], step: 'end'} : null;
+}
+
+/* ---------- chrome ---------- */
+function applyStatic() {
+  document.documentElement.lang = LANG;
+  $('#brand').textContent = L('brand');
+  $('#bPdf').title = L('pdfTitle');
+  $('#bRules').textContent = L('rules');
+  $('#bBackup').textContent = L('backup');
+  $('#bLang').textContent = L('lang'); $('#bLang').title = L('langTitle');
+  $('#rulesTitle').textContent = L('rulesTitle');
+  $('#bRulesClose').textContent = L('close');
+  $('#bkTitle').textContent = L('backup'); $('#bkText').textContent = L('bkText');
+  $('#bDown').textContent = L('bkDown'); $('#bUp').textContent = L('bkUp'); $('#bBackupClose').textContent = L('close');
+  $('#vPageL').textContent = L('vPage'); $('#vGo').textContent = L('vGo'); $('#vTab').textContent = L('vTab'); $('#vClose').textContent = L('close');
+}
+function rulesBody() {
+  const b = $('#rulesBody'); b.innerHTML = D.rules_short[LANG];
+  b.appendChild(el('details', {class: 'opt'}, el('summary', {text: L('fullCodebook')}), el('div', {html: D.rules_html})));
+}
+function renderChrome() {
+  const on = !!S;
+  $('#progwrap').style.visibility = on ? 'visible' : 'hidden';
+  $('#bBackup').hidden = !on;
+  $('#bPdf').hidden = !on;
+  $('#tools').innerHTML = '';
+  if (!on) { $('#who').textContent = ''; return; }
+  $('#who').textContent = L('rater', S.rater) + ' ';
+  $('#who').appendChild(el('button', {class: 'link', style: 'font-size:13px', title: L('changeTitle'), onclick: () => { S = null; writeStore('enase-coding-last', null); render(true); }}, L('change')));
+  const ts = toolsFor(S.mode);
+  const total = ts.length * IDS.length;
+  const done = ts.reduce((a, t) => a + toolDone(t), 0);
+  $('#barfill').style.width = (100 * done / total) + '%';
+  $('#progtext').textContent = L('progress', done, total);
+  ts.forEach(t => {
+    const c = toolComplete(t);
+    $('#tools').appendChild(el('button', {class: 'pill' + (S.pos.tool === t && S.pos.step !== 'done' ? ' on' : '') + (c ? ' done' : ''), onclick: () => go(t, S.tools[t].start ? firstOpen(t) : 'intro')}, (c ? '✓ ' : '') + t + ' ' + toolShort(t) + ' · ' + toolDone(t) + '/' + IDS.length));
+  });
+  $('#tools').appendChild(el('button', {class: 'pill' + (S.pos.step === 'done' ? ' on' : ''), onclick: () => go(S.pos.tool, 'done')}, L('finMain')));
+}
+function firstOpen(t) { const k = IDS.findIndex(i => itemState(t, i) !== 'ok'); return k < 0 ? 'end' : k; }
+
+/* ---------- screens ---------- */
+function render(top) {
+  const y = window.scrollY;
+  renderChrome();
+  if (!S) { if (!$('#viewer').hidden) closeViewer(); }
+  else if (!$('#viewer').hidden && V.tool !== S.pos.tool) openViewer(S.pos.tool);
+  const m = $('#main'); m.innerHTML = '';
+  $('#nav').hidden = true;
+  if (!S) m.appendChild(screenWelcome());
+  else if (S.pos.step === 'intro') m.appendChild(screenIntro(S.pos.tool));
+  else if (S.pos.step === 'end') m.appendChild(screenEnd(S.pos.tool));
+  else if (S.pos.step === 'done') m.appendChild(screenDone());
+  else m.appendChild(screenItem(S.pos.tool, IDS[S.pos.step]));
+  window.scrollTo(0, top ? 0 : y);
+}
+
+function screenWelcome() {
+  let rater = '';
+  const startBtn = el('button', {class: 'primary', disabled: true, onclick: () => {
+    const old = readStore(key(rater, MODE));
+    S = old && old.tools ? normalize(old) : blankState(rater, MODE);
+    persist(); render(true);
+  }}, L('start'));
+  const upd = () => { startBtn.disabled = !rater; };
+  const rbox = el('div', {class: 'big-choices'}, ['A', 'B', 'C'].map(r => el('button', {class: 'bigc', onclick: e => { rater = r; [...rbox.children].forEach(b => b.classList.remove('sel')); e.currentTarget.classList.add('sel'); upd(); }}, el('b', {text: L('rater', r)}))));
+  const foot = L('wFoot');
+  return el('div', {},
+    el('h1', {text: L('wTitle')}),
+    el('div', {class: 'card'},
+      el('b', {text: L('wHow')}),
+      el('ol', {class: 'steps'}, L('wSteps', ADJ()).map(s => el('li', {}, rich(s)))),
+      el('b', {text: L('wNo')}),
+      el('ul', {}, L('wRules').map(s => el('li', {text: s}))),
+      el('p', {class: 'small muted'}, foot[0], el('b', {text: foot[1]}), foot[2])),
+    el('div', {class: 'card'}, el('b', {text: L('wWho')}), rbox, el('p', {}, startBtn)),
+    el('p', {class: 'small'}, L('wOther'), el('button', {class: 'link', onclick: () => $('#fileIn').click()}, L('wOpenBk'))),
+    el('p', {class: 'hint', text: D.version}));
+}
+
+function tierLegend() {
+  return el('p', {class: 'small muted'}, ['D0', 'D1', 'U'].map((tr, i) => [i ? ' · ' : '', el('span', {class: 'tier', text: tr}), ' ' + tierText(tr)]));
+}
+function componentsTable(t) {
+  return el('div', {class: 'tw'}, el('table', {},
+    el('tr', {}, el('th', {text: L('thPart')}), el('th', {text: L('thAuto')}), el('th', {text: L('thLearns')})),
+    D.components.filter(c => c.tool === t).map(c => el('tr', {}, el('td', {}, el('b', {text: compText(c, 'name')}), el('div', {class: 'hint', text: compText(c, 'what')})), el('td', {text: compText(c, 'autonomy')}), el('td', {text: compText(c, 'learns')})))));
+}
+
+function screenIntro(t) {
+  const T = S.tools[t], ts = toolsFor(S.mode), n = ts.indexOf(t) + 1;
+  const fl = files(t);
+  const rows = fl.map(d => {
+    const cb = el('input', {type: 'checkbox', onchange: e => { T.skim[d.no] = e.target.checked; persist(); }});
+    cb.checked = !!T.skim[d.no];
+    return el('tr', {}, el('td', {}, el('label', {}, cb)), el('td', {}, el('div', {class: 'file', text: d.file}), el('div', {class: 'hint', text: d.title})), el('td', {}, el('span', {class: 'tier', text: d.tier})), el('td', {}, el('button', {class: 'mini', onclick: () => openViewer(t, d.no, '')}, L('open'))));
+  });
+  navBar([
+    prevPos() ? el('button', {onclick: () => { const p = prevPos(); go(p.tool, p.step); }}, L('back')) : null,
+    el('span', {class: 'status'}),
+    el('button', {class: 'primary', onclick: () => { if (!T.start) T.start = new Date().toISOString(); go(t, firstOpen(t)); }}, T.start ? L('contT', toolShort(t)) : L('startT', toolShort(t)))
+  ]);
+  return el('div', {},
+    el('div', {class: 'qhead'}, el('span', {text: L('toolN', n, ts.length)}), el('span', {text: T.start ? L('started', fmtTime(T.start)) : ''})),
+    el('h1', {text: t + ' · ' + toolName(t)}),
+    el('ol', {class: 'steps'},
+      el('li', {}, el('b', {text: L('i1b')}), rich(L('i1', D.folders[t], fl.length)),
+        el('div', {class: 'card', style: 'padding:8px 10px'}, el('div', {class: 'tw'}, el('table', {}, el('tr', {}, el('th', {text: L('thDone')}), el('th', {text: L('thFile')}), el('th', {text: L('thTier')}), el('th', {text: ''})), rows)), tierLegend())),
+      el('li', {}, el('b', {text: L('i2b')}), L('i2'),
+        el('div', {class: 'card', style: 'padding:8px 10px'}, componentsTable(t), el('p', {class: 'hint', text: L('autoHint')})))));
+}
+
+function navBar(kids) { $('#nav').hidden = false; const n = $('#navin'); n.innerHTML = ''; kids.forEach(k => k && n.appendChild(k)); return el('span'); }
+
+function dotStrip(t) {
+  return el('div', {class: 'dots'}, IDS.map((id, k) => {
+    const st = itemState(t, id);
+    return el('button', {class: 'dot ' + st + (S.pos.step === k ? ' cur' : ''), title: id + ' ' + titleOf(id) + (st === 'ok' ? L('dotOk') : st === 'inc' ? L('dotInc') : ''), 'data-k': k, onclick: () => go(t, k)}, id.replace(/^G/, ''));
+  }));
+}
+
+function choice(label, desc, sel, onclick, minor, scText) {
+  return el('button', {class: 'choice' + (sel ? ' sel' : '') + (minor ? ' minor' : ''), onclick},
+    el('span', {class: 'sc', text: scText}), el('span', {class: 'tx'}, el('b', {text: label}), desc ? (Array.isArray(desc) ? desc.map(d => el('span', {style: 'display:block'}, boldText(d))) : el('span', {}, boldText(desc))) : null));
+}
+
+function screenItem(t, id) {
+  const T = S.tools[t], it = T.items[id], k = IDS.indexOf(id), meta = metaOf(id), ctx = isCtx(id);
+  const p = ctx ? null : P(id);
+  const g = ctx ? null : groupOf(id);
+  const setScore = v => {
+    const first = !it.score;
+    it.score = v;
+    if (v === 'CONTRADICTION' && it.q.length < 2) it.q.push({text: '', doc: '', where: ''});
+    persist(); render();
+    if (first) { const s2 = document.querySelectorAll('#main .step')[1]; if (s2) s2.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  };
+  const blocks = [];
+
+  /* header */
+  blocks.push(dotStrip(t));
+  blocks.push(el('div', {class: 'qhead'}, el('span', {text: ctx ? L('ctxHead') : g.id + ' · ' + groupTitle(g)}), el('span', {text: L('qOf', t, k + 1, IDS.length)})));
+  const qbox = el('div', {class: 'question'},
+    el('div', {class: 'qid', text: id + ' · ' + titleOf(id)}),
+    el('div', {class: 'qtext', text: ctx ? (LANG === 'lv' ? meta.lv.q : meta.q_short) : p.question}));
+  if (!ctx) {
+    qbox.appendChild(el('div', {class: 'qmeta'}, el('b', {text: L('search')}), D.keywords[g.id]));
+    qbox.appendChild(el('div', {class: 'qmeta'}, meta.product
+      ? el('span', {}, el('b', {text: L('prodB')}), L('prodT'))
+      : el('span', {}, el('b', {text: L('aiB')}), L('aiT'), el('details', {class: 'opt'}, el('summary', {text: L('showParts')}), componentsTable(t)))));
+    p.notes.forEach(n => qbox.appendChild(el('div', {class: 'qmeta'}, el('b', {text: L('note')}), boldText(n))));
+    qbox.appendChild(el('div', {class: 'hint', text: L('basis') + meta.basis}));
+  } else if (id === 'C2') {
+    qbox.appendChild(el('div', {class: 'qmeta', text: L('c2meta')}));
+  }
+  blocks.push(qbox);
+
+  /* step 1: answer */
+  let n = 1;
+  const s1 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), L('yourAnswer')));
+  if (id === 'C1') {
+    s1.appendChild(choice(L('yes'), L('c1yes'), it.score === 'yes', () => setScore('yes'), false, 'yes'));
+    s1.appendChild(choice(L('no'), L('c1no'), it.score === 'no', () => setScore('no'), false, 'no'));
+  } else if (id === 'C2') {
+    s1.appendChild(choice(L('det'), L('detD'), it.score === 'detects', () => setScore('detects'), false, 'D'));
+    s1.appendChild(choice(L('rec'), L('recD'), it.score === 'recommends', () => setScore('recommends'), false, 'R'));
+    s1.appendChild(choice(L('act'), L('actD'), it.score === 'acts', () => setScore('acts'), false, 'A'));
+  } else {
+    s1.appendChild(choice(L('s2'), p.a2, it.score === '2', () => setScore('2'), false, '2'));
+    if (p.oneAllowed) s1.appendChild(choice(L('s1'), p.a1, it.score === '1', () => setScore('1'), false, '1'));
+    s1.appendChild(choice(L('s0'), p.a0.length ? p.a0 : L('s0d'), it.score === '0', () => setScore('0'), false, '0'));
+    if (p.naAllowed) s1.appendChild(choice(L('sNA'), p.na, it.score === 'NA', () => setScore('NA'), false, 'NA'));
+    s1.appendChild(el('div', {class: 'hint', style: 'margin-top:10px', text: L('special')}));
+    s1.appendChild(choice(L('sUn'), L('sUnD'), it.score === 'UNCLEAR', () => setScore('UNCLEAR'), true, '?'));
+    s1.appendChild(choice(L('sCo'), L('sCoD'), it.score === 'CONTRADICTION', () => setScore('CONTRADICTION'), true, '≠'));
+    if (!p.oneAllowed) s1.appendChild(el('div', {class: 'hint', text: L('no1')}));
+  }
+  blocks.push(s1);
+
+  if (it.score) {
+    /* step 2: quotes */
+    const need = needsQuote(id, it);
+    const s2 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), need ? (it.score === 'CONTRADICTION' ? L('both') : L('where')) : L('quoteOpt')));
+    if (!need) s2.appendChild(el('p', {class: 'hint', text: it.score === '0' ? L('hint0') : (id === 'C1' ? L('hintC1') : L('hintOpt'))}));
+    else s2.appendChild(el('p', {class: 'hint', text: L('hintQ')}));
+    const maxQ = ctx ? 1 : (it.flagG === 'yes' ? 2 : 3);
+    const qList = el('div');
+    const body = need ? s2 : el('details', {class: 'opt', open: it.q.some(qFilled) ? true : null}, el('summary', {text: L('addQopt')}));
+    it.q.forEach((q, j) => {
+      const wc = el('div', {class: 'warn', text: words(q.text) > 40 ? L('words', words(q.text)) : ''});
+      const d = q.doc && docOf(t, q.doc);
+      const tierInfo = el('div', {class: 'hint'}, d ? [L('tierIs'), el('span', {class: 'tier', text: d.tier}), ': ' + tierText(d.tier) + '.'] : '');
+      const label = it.score === 'CONTRADICTION' && j < 2 ? L('stmt', j + 1) : (it.q.length > 1 ? L('quoteN', j + 1) : L('quote'));
+      const sel = el('select', {onchange: e => { q.doc = e.target.value; persist(); render(); }},
+        el('option', {value: '', text: L('choosePdf')}), files(t).map(f => { const o = el('option', {value: f.no, text: f.file}); if (f.no === q.doc) o.selected = true; return o; }));
+      qList.appendChild(el('div', {class: 'qbox'},
+        el('label', {text: label + L('fromPdf')}),
+        el('textarea', {value: q.text, placeholder: L('paste'), oninput: e => { q.text = e.target.value; wc.textContent = words(q.text) > 40 ? L('words', words(q.text)) : ''; soft(); }}),
+        wc,
+        el('div', {class: 'grid2'},
+          el('div', {}, el('label', {text: L('whichPdf')}), sel),
+          el('div', {}, el('label', {text: L('page')}), el('input', {type: 'text', value: q.where, placeholder: L('pageEg'), oninput: e => { q.where = e.target.value; soft(); }}))),
+        el('div', {style: 'margin-top:6px'}, el('button', {class: 'mini', disabled: !q.doc, title: q.doc ? '' : L('choosePdfFirst'), onclick: () => openViewer(t, q.doc, q.where)}, L('showPage'))),
+        tierInfo,
+        j > 0 && !(it.score === 'CONTRADICTION' && j < 2) ? el('button', {class: 'link', onclick: () => { it.q.splice(j, 1); persist(); render(); }}, L('removeQ')) : null));
+    });
+    body.appendChild(qList);
+    if (it.q.length < maxQ) body.appendChild(el('button', {onclick: () => { it.q.push({text: '', doc: '', where: ''}); persist(); render(); }}, L('addQ')));
+    if (!need) s2.appendChild(body);
+    blocks.push(s2);
+
+    /* step 3: tier follow-up */
+    if (!ctx) {
+      const tr = tierOf(t, it);
+      if (d0Asked(t, id, it)) {
+        const s3 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), L('s3')));
+        s3.appendChild(el('p', {}, rich(L('s3p', tr, tierText(tr)))));
+        const opts = ['2'].concat(p.oneAllowed ? ['1'] : [], ['0'], p.naAllowed ? ['NA'] : [], ['UNCLEAR', 'CONTRADICTION']);
+        const chips = (field, q) => el('div', {}, el('p', {style: 'margin:10px 0 6px'}, el('b', {text: q})), el('div', {class: 'row2'}, opts.map(v => el('button', {class: 'chip' + (it[field] === v ? ' sel' : ''), onclick: () => { it[field] = v; persist(); render(); }}, v))));
+        if (woUAsked(t, id, it)) s3.appendChild(chips('woU', L('woU')));
+        s3.appendChild(chips('d0', L('d0')));
+        s3.appendChild(el('p', {class: 'hint', text: L('s3hint')}));
+        blocks.push(s3);
+      }
+      const ov = el('details', {class: 'opt adv'}, el('summary', {text: L('adv')}),
+        el('p', {class: 'hint', text: L('advHint')}),
+        (() => { const s = el('select', {onchange: e => { it.tierOverride = e.target.value; persist(); render(); }}, ['', 'D0', 'D1', 'U'].map(v => { const o = el('option', {value: v, text: v ? L('decTier', v) : L('autoTier', autoTier(t, it) || L('noPdf'))}); if (v === it.tierOverride) o.selected = true; return o; })); return s; })());
+      if (it.tierOverride) ov.open = true;
+      if (it.q.some(q => q.doc)) blocks.push(ov);
+
+      /* step 4: why */
+      const req = justNeeded(it);
+      const s4 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), req ? TXT[LANG].why[it.score] : L('whyOpt')),
+        el('textarea', {value: it.just, placeholder: req ? L('whyPh') : L('whyOptPh'), oninput: e => { it.just = e.target.value; soft(); }}));
+      blocks.push(s4);
+
+      /* step 5: gated */
+      const s5 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), L('s5')),
+        el('p', {style: 'margin-top:0', text: L('s5p')}),
+        el('div', {class: 'row2'}, ['no', 'yes'].map(v => el('button', {class: 'chip' + (it.flagG === v ? ' sel' : ''), onclick: () => { it.flagG = v; if (v === 'yes' && it.q.length > 2) it.q = it.q.slice(0, 2); persist(); render(); }}, v === 'no' ? L('no') : L('yes')))),
+        el('p', {class: 'hint', text: L('s5hint')}));
+      if (it.flagG === 'yes') {
+        const gsel = el('select', {onchange: e => { it.gated = e.target.value; persist(); render(); }}, el('option', {value: '', text: L('choosePdf')}), files(t).map(f => { const o = el('option', {value: f.no, text: f.file}); if (f.no === it.gated) o.selected = true; return o; }));
+        s5.appendChild(el('div', {class: 'qbox'},
+          el('label', {text: L('gLabel')}),
+          el('textarea', {value: it.gq.text, oninput: e => { it.gq.text = e.target.value; soft(); }}),
+          el('div', {class: 'grid2'}, el('div', {}, el('label', {text: L('gPdf')}), gsel), el('div', {}, el('label', {text: L('page')}), el('input', {type: 'text', value: it.gq.where, placeholder: L('pageEg2'), oninput: e => { it.gq.where = e.target.value; soft(); }})))));
+      }
+      blocks.push(s5);
+    }
+
+    /* notes */
+    const nt = el('details', {class: 'opt', open: it.notes ? true : null}, el('summary', {text: L('noteAdd')}),
+      el('textarea', {value: it.notes, placeholder: L('notePh'), oninput: e => { it.notes = e.target.value; soft(); }}));
+    blocks.push(nt);
+  }
+
+  /* nav */
+  const status = el('span', {class: 'status', id: 'itemStatus'});
+  const next = el('button', {class: 'primary', id: 'bNext', onclick: () => { const q = nextPos(); go(q.tool, q.step); }}, L('next'));
+  const skip = el('button', {class: 'link', id: 'bSkip', onclick: () => { const q = nextPos(); go(q.tool, q.step); }}, L('skip'));
+  navBar([el('button', {onclick: () => { const q = prevPos(); if (q) go(q.tool, q.step); }}, '←'), status, skip, next]);
+  setTimeout(soft, 0);
+  return el('div', {}, blocks);
+}
+
+/* light refresh while typing */
+function soft() {
+  persist();
+  renderChromeLight();
+  if (typeof S.pos.step === 'number') {
+    const t = S.pos.tool, id = IDS[S.pos.step], pr = problems(t, id, S.tools[t].items[id]);
+    const st = $('#itemStatus');
+    if (st) { st.className = 'status ' + (pr.length ? 'inc' : 'ok'); st.textContent = pr.length ? L('still') + pr.join(' · ') : L('complete'); }
+    const nb = $('#bNext'); if (nb) nb.disabled = pr.length > 0;
+    const sk = $('#bSkip'); if (sk) sk.hidden = pr.length === 0;
+    document.querySelectorAll('.dot').forEach(d => { const kk = +d.dataset.k; const s = itemState(t, IDS[kk]); d.className = 'dot ' + s + (kk === S.pos.step ? ' cur' : ''); });
+  }
+}
+function renderChromeLight() {
+  const ts = toolsFor(S.mode), total = ts.length * IDS.length, done = ts.reduce((a, t) => a + toolDone(t), 0);
+  $('#barfill').style.width = (100 * done / total) + '%';
+  $('#progtext').textContent = L('progress', done, total);
+  [...$('#tools').children].forEach((b, i) => { const t = ts[i]; if (!t) return; const c = toolComplete(t); b.textContent = (c ? '✓ ' : '') + t + ' ' + toolShort(t) + ' · ' + toolDone(t) + '/' + IDS.length; b.classList.toggle('done', !!c); });
+}
+
+function screenEnd(t) {
+  const T = S.tools[t], done = toolDone(t), open = IDS.filter(i => itemState(t, i) !== 'ok');
+  const finish = el('button', {class: 'primary', disabled: !T.ai_used || (T.ai_used === 'yes' && !T.ai_tools.trim()), onclick: () => { T.end = new Date().toISOString(); const q = nextPos(); go(q.tool, q.step); }}, L('finishT', toolShort(t)));
+  const upd = () => { finish.disabled = !T.ai_used || (T.ai_used === 'yes' && !T.ai_tools.trim()); };
+  const aiBox = el('div', {}, T.ai_used === 'yes' ? el('div', {class: 'qbox'}, el('label', {text: L('aiWhich')}), el('textarea', {value: T.ai_tools, oninput: e => { T.ai_tools = e.target.value; upd(); soft(); }}), el('p', {class: 'hint', text: L('aiThanks')})) : null);
+  navBar([el('button', {onclick: () => { const q = prevPos(); go(q.tool, q.step); }}, '←'), el('span', {class: 'status'}), finish]);
+  return el('div', {},
+    el('h1', {text: L('endT', toolShort(t))}),
+    el('div', {class: 'card'}, done === IDS.length ? el('p', {class: 'okmark', text: L('allDone', IDS.length)}) :
+      el('div', {}, el('p', {class: 'incmark', text: L('notDone', IDS.length - done)}), el('div', {class: 'row2'}, open.map(i => el('button', {class: 'chip', onclick: () => go(t, IDS.indexOf(i))}, i))), el('p', {class: 'hint', text: L('laterOk')}))),
+    el('div', {class: 'step'}, el('h3', {text: L('aiQ', toolShort(t))}),
+      el('p', {class: 'small muted', style: 'margin-top:0', text: L('aiQd')}),
+      el('div', {class: 'row2'}, ['no', 'yes'].map(v => el('button', {class: 'chip' + (T.ai_used === v ? ' sel' : ''), onclick: () => { T.ai_used = v; persist(); render(); }}, v === 'no' ? L('no') : L('yes')))), aiBox),
+    el('p', {class: 'small muted', text: L('timeNote', T.start ? fmtTime(T.start) : '—', T.end ? fmtTime(T.end) : '')}));
+}
+
+const COLS = ['rater_id', 'tool_id', 'item_id', 'item_label', 'score', 'flag_G', 'gated_doc', 'tier', 'score_D0_only', 'score_without_U', 'quote_1', 'location_1', 'quote_2', 'location_2', 'quote_3', 'location_3', 'justification', 'notes', 'start_time', 'end_time', 'ai_tools'];
+function loc(t, no, where) { const d = docOf(t, no); return [d ? d.no + ' ' + d.file : no, where.trim()].filter(Boolean).join(', p. '); }
+function csvCell(v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function buildCsv() {
+  const lines = [COLS.join(',')];
+  toolsFor(S.mode).forEach(t => {
+    const T = S.tools[t];
+    IDS.forEach((id, k) => {
+      const it = T.items[id], ctx = isCtx(id);
+      const qs = it.q.filter(q => q.text.trim()).map(q => [q.text.trim(), loc(t, q.doc, q.where)]);
+      if (!ctx && it.flagG === 'yes' && it.gq.text.trim()) qs.push([it.gq.text.trim(), loc(t, it.gated, it.gq.where)]);
+      while (qs.length < 3) qs.push(['', '']);
+      const tr = ctx ? '' : tierOf(t, it);
+      const row = {rater_id: S.rater, tool_id: t, item_id: id, item_label: D.labels[id] || id, score: it.score,
+        flag_G: !ctx && it.flagG === 'yes' ? '1' : '', gated_doc: !ctx && it.flagG === 'yes' ? it.gated : '', tier: it.q.some(q => q.text.trim()) ? tr : '',
+        score_D0_only: ctx ? '' : (d0Asked(t, id, it) ? it.d0 : it.score), score_without_U: ctx ? '' : (woUAsked(t, id, it) ? it.woU : it.score),
+        quote_1: qs[0][0], location_1: qs[0][1], quote_2: qs[1][0], location_2: qs[1][1], quote_3: qs[2][0], location_3: qs[2][1],
+        justification: it.just.trim(), notes: it.notes.trim(),
+        start_time: k === 0 ? T.start : '', end_time: k === 0 ? T.end : '', ai_tools: k === 0 ? (T.ai_used === 'no' ? 'none' : T.ai_used === 'yes' ? T.ai_tools.trim() : '') : ''};
+      lines.push(COLS.map(c => csvCell(row[c])).join(','));
+    });
+  });
+  return lines.join('\r\n') + '\r\n';
+}
+
+/* SHA-256: Web Crypto, with a small fallback for browsers that block it on local files */
+function sha256js(str) {
+  const b = new TextEncoder().encode(str), K = [], H = [];
+  let n = 2, c = 0;
+  const frac = x => ((x - Math.floor(x)) * 4294967296) >>> 0;
+  while (c < 64) { let prime = true; for (let f = 2; f * f <= n; f++) if (n % f === 0) { prime = false; break; } if (prime) { if (c < 8) H[c] = frac(Math.pow(n, 1 / 2)); K[c] = frac(Math.pow(n, 1 / 3)); c++; } n++; }
+  const l = b.length, words = new Uint32Array(((l + 9 + 63) >> 6) << 4);
+  for (let i = 0; i < l; i++) words[i >> 2] |= b[i] << (24 - (i % 4) * 8);
+  words[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+  words[words.length - 1] = l * 8; words[words.length - 2] = Math.floor(l * 8 / 4294967296);
+  const r = (x, y) => (x >>> y) | (x << (32 - y)), w = new Uint32Array(64);
+  for (let j = 0; j < words.length; j += 16) {
+    let [a, bb, cc, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      w[i] = i < 16 ? words[j + i] : (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10)) + w[i - 7] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 16];
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) >>> 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & cc) ^ (bb & cc))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = bb; bb = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + bb) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0; H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
+async function sha256(text) {
+  try { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { return sha256js(text); }
+}
+function download(name, text, type) {
+  const a = el('a', {href: URL.createObjectURL(new Blob([text], {type})), download: name});
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const stamp = () => new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+
+function screenDone() {
+  const ts = toolsFor(S.mode), all = ts.every(toolComplete);
+  const bp = a => el('p', {class: 'muted'}, el('b', {text: a[0]}), a[1]);
+  const shaBox = el('div', {}, bp(L('step2pre', ADJ())), bp(L('step3')));
+  const exportCsv = async draft => {
+    const csv = buildCsv(), name = 'coding_' + S.rater + '_' + S.mode + (draft ? '_DRAFT' : '') + '_' + stamp() + '.csv';
+    download(name, csv, 'text/csv');
+    const h = await sha256(csv);
+    shaBox.innerHTML = '';
+    shaBox.appendChild(el('div', {}, el('p', {}, L('downloaded'), el('span', {class: 'file', text: name}), draft ? L('draftNote') : '.'),
+      draft ? null : el('p', {}, el('b', {text: L('step2', ADJ())[0]}), L('step2', ADJ())[1]),
+      draft ? null : el('code', {class: 'sha', id: 'shaCode', text: h}),
+      draft ? null : el('p', {}, el('button', {onclick: e => { try { navigator.clipboard.writeText(h); e.target.textContent = L('copied'); } catch (err) { e.target.textContent = L('copyManual'); } }}, L('copyCode'))),
+      draft ? null : el('p', {}, el('b', {text: L('step3')[0]}), L('step3')[1])));
+  };
+  return el('div', {},
+    el('h1', {text: L('finMain')}),
+    el('div', {class: 'card'}, el('div', {class: 'tw'}, el('table', {},
+      el('tr', {}, el('th', {text: L('thTool')}), el('th', {text: L('thQ')}), el('th', {text: L('thStart')}), el('th', {text: L('thEnd')}), el('th', {text: L('thAi')})),
+      ts.map(t => { const T = S.tools[t]; return el('tr', {}, el('td', {}, el('button', {class: 'link', onclick: () => go(t, 'intro')}, t + ' ' + toolShort(t))), el('td', {class: toolDone(t) === IDS.length ? 'okmark' : 'incmark', text: toolDone(t) + '/' + IDS.length}), el('td', {text: T.start ? fmtDate(T.start) : '—'}), el('td', {text: T.end ? fmtDate(T.end) : '—'}), el('td', {text: T.ai_used === 'no' ? L('none') : T.ai_used === 'yes' ? L('yes') : '—'})); })))),
+    all ? el('div', {class: 'step'}, el('h3', {text: L('step1')}), el('p', {}, el('button', {class: 'primary', onclick: () => exportCsv(false)}, L('dlCsv'))), shaBox)
+      : el('div', {class: 'step'}, el('p', {class: 'incmark', text: L('incompl')}), el('p', {}, el('button', {onclick: () => exportCsv(true)}, L('draft'))), shaBox));
+}
+
+/* ---------- buttons ---------- */
+$('#bRules').addEventListener('click', () => { rulesBody(); $('#rules').hidden = false; });
+$('#bLang').addEventListener('click', () => {
+  LANG = LANG === 'lv' ? 'en' : 'lv';
+  try { localStorage.setItem('enase-lang', LANG); } catch (e) { /* ignore */ }
+  applyStatic();
+  if (!$('#rules').hidden) rulesBody();
+  if (!$('#viewer').hidden && V.tool) openViewer(V.tool, V.no, V.page);
+  if (S) $('#saved').textContent = '';
+  render();
+});
+$('#bPdf').addEventListener('click', () => { if (!S) return; const t = S.pos.tool; if (!$('#viewer').hidden && V.tool === t) closeViewer(); else openViewer(t, V.tool === t ? V.no : null, V.tool === t ? V.page : ''); });
+$('#vDoc').addEventListener('change', e => openViewer(V.tool, e.target.value, ''));
+$('#vGo').addEventListener('click', () => openViewer(V.tool, V.no, $('#vPage').value));
+$('#vPage').addEventListener('keydown', e => { if (e.key === 'Enter') openViewer(V.tool, V.no, e.target.value); });
+$('#vClose').addEventListener('click', closeViewer);
+$('#bRulesClose').addEventListener('click', () => { $('#rules').hidden = true; });
+$('#rules').addEventListener('click', e => { if (e.target.id === 'rules') $('#rules').hidden = true; });
+$('#bBackup').addEventListener('click', () => { $('#backupMsg').textContent = ''; $('#backup').hidden = false; });
+$('#bBackupClose').addEventListener('click', () => { $('#backup').hidden = true; });
+$('#bDown').addEventListener('click', () => { download('backup_rater' + S.rater + '_' + S.mode + '_' + stamp() + '.json', JSON.stringify(S), 'application/json'); $('#backupMsg').textContent = L('bkDone'); });
+$('#bUp').addEventListener('click', () => $('#fileIn').click());
+$('#fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const st = JSON.parse(await f.text());
+    if (st.format !== 'enase-coding-sheet' || !st.tools || !st.rater || st.mode !== MODE) throw new Error(L('bkBad'));
+    S = normalize(st); persist(); $('#backup').hidden = true; render(true);
+  } catch (err) { $('#backupMsg').textContent = L('bkFail') + err.message; if ($('#backup').hidden) alert(L('bkFail') + err.message); }
+  e.target.value = '';
+});
+
+/* ---------- start ---------- */
+(function init() {
+  applyStatic();
+  const last = readStore('enase-coding-last');
+  if (last && last.r && last.m === MODE) { const st = readStore(key(last.r, MODE)); if (st && st.tools) S = normalize(st); }
+  render(true);
+})();
+</script>
+</body>
+</html>

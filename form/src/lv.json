@@ -1,0 +1,421 @@
+{
+ "groups": {
+  "G1": "Kas tas ir un kas to piedāvā",
+  "G2": "Kā tas uzbūvēts",
+  "G3": "No kā tas mācās un ko saņem",
+  "G4": "Cik labi strādā un kur kļūdās",
+  "G5": "Ko tas ieraksta",
+  "G6": "Kā cilvēks saprot un iejaucas",
+  "G7": "Kā aizsargāts pats MI",
+  "G8": "Iekšējie un atbilstības dokumenti"
+ },
+ "context": {
+  "C1": {
+   "title": "MI akta pašklasifikācija",
+   "q": "Vai nodrošinātājs publiski saka, kā klasificē savu MI pēc MI akta (piem. „nav augsta riska” vai „ierobežota riska”)?"
+  },
+  "C2": {
+   "title": "Augstākā dokumentētā autonomija",
+   "q": "Kāda ir augstākā MI autonomija, ko PDF dokumentē: atklāj, iesaka vai rīkojas?"
+  }
+ },
+ "items": {
+  "G1.1": {
+   "title": "Paredzētais mērķis",
+   "lines": [
+    "Question: Kam MI ir paredzēts?",
+    "2: nosaukts MI uzdevums (ko tas atklāj, iesaka vai dara) un vide vai datplūsma, kur to lieto, piem. austrumu-rietumu datplūsma starp Kubernetes darba slodzēm, hostu tīkla plūsmas, mākoņa darba slodzes.",
+    "1: tikai viens no abiem, vai vispārīgs apgalvojums, piem. „AI-powered network security”."
+   ]
+  },
+  "G1.2": {
+   "title": "Nodrošinātājs un kontakts",
+   "lines": [
+    "Question: Kas ir nodrošinātājs, un kā lietotājs ar to sazinās?",
+    "2: organizācijas nosaukums un saziņas kanāls (adrese, e-pasts, kontaktforma vai atvērtā koda projektam issue tracker).",
+    "1: tikai nosaukums vai tikai kanāls.",
+    "Note: ES pilnvarotais pārstāvis vērtējumam 2 nav vajadzīgs. Ja tas nosaukts, ieraksti piezīmēs."
+   ]
+  },
+  "G1.3": {
+   "title": "Versija un izmaiņas",
+   "lines": [
+    "Question: Kura versija, un kas mainīts?",
+    "2: pašreizējā versija (numurs vai izlaides datums) un izlaides piezīmes vai changelog, kur redzamas MI komponenta izmaiņas (jauns vai pārtrenēts modelis, mainīts detektors, mainīti sliekšņi).",
+    "1: tikai versija, vai izlaides piezīmes bez nevienas MI izmaiņas."
+   ]
+  },
+  "G1.4": {
+   "title": "Piegādes forma",
+   "lines": [
+    "Question: Kādā formā sistēmu piedāvā?",
+    "2: forma vai formas nosauktas tieši (instalējama pakotne, konteinera attēls, iekārta jeb appliance, SaaS, API).",
+    "1: formu var tikai nojaust, piem. no instalēšanas komandām, bet tā nav nosaukta."
+   ]
+  },
+  "G1.5": {
+   "title": "Lietošanas instrukcija un saskarne",
+   "lines": [
+    "Question: Vai ir norādījumi MI komponenta lietošanai, un vai saskarne aprakstīta?",
+    "2: ceļvedis, kā MI komponentu ieslēgt, konfigurēt un lietot, un saskarnes apraksts vai ekrānuzņēmumi, kur lietotājs ar to strādā.",
+    "1: viens no abiem, vai vispārīgs produkta ceļvedis, kur MI ir tikai daļa no visa (R2)."
+   ]
+  },
+  "G2.1": {
+   "title": "Saskarsme ar citām sistēmām",
+   "lines": [
+    "Question: Ar kādām citām aparatūras, programmatūras vai MI sistēmām MI komponents apmainās ar datiem?",
+    "2: nosauktas konkrētas sistēmas, no kurām MI ņem ievadi vai kurām sūta izvadi vai darbības (piem. Zeek, Kubernetes API, hosta ugunsmūris, SIEM, pieteikumu sistēma). Ja MI daļu sarakstā ir ārējs MI serviss, tam jābūt nosauktam.",
+    "1: vispārīgi, piem. „integrates with your existing tools”, vai konkrētas sistēmas bez ārējā MI servisa, ko komponents lieto."
+   ]
+  },
+  "G2.2": {
+   "title": "Arhitektūra un skaitļošanas resursi",
+   "lines": [
+    "Question: Kā MI komponents iebūvēts sistēmā, un kādi skaitļošanas resursi lietoti tā izstrādei vai apmācībai?",
+    "2: abi: (a) kur MI darbojas (piem. sensors, lietotāja klasteris, nodrošinātāja mākonis) un kā dati plūst no ievades līdz izvadei, un (b) skaitļošanas resursi modeļa izstrādei vai apmācībai.",
+    "1: (a) vai (b).",
+    "Note: darbības laika prasības pieder G2.5, nevis šeit."
+   ]
+  },
+  "G2.3": {
+   "title": "Darbības loģika",
+   "lines": [
+    "Question: Kāds modelis tas ir, un kā tas nonāk pie izvades?",
+    "2: nosaukts modeļa tips vai algoritms (piem. random cut forest, recurrent neural network, gradient boosting, konkrēts LLM) un paskaidrots, kā rodas izvade (vērtējums, sliekšņi, pierādījumu apvienošana, kas izraisa darbību).",
+    "1: tikai plaša tehnika („unsupervised machine learning”, „Bayesian”), vai loģika bez modeļa nosaukuma. Zīmols, piem. „Self-Learning AI”, nav tehnika (R3).",
+    "Note: ja materiāls dod arī dizaina izvēles ar pamatojumu vai kompromisiem (trade-offs), citē tās pamatojuma laukā. Vērtējumam 2 tās nav vajadzīgas (D6)."
+   ]
+  },
+  "G2.4": {
+   "title": "Izstrādes veids un trešo pušu komponenti",
+   "lines": [
+    "Question: Kā modelis izstrādāts, un vai tajā ir trešo pušu iepriekš apmācīti komponenti?",
+    "2: kā modelis rodas (apmāca nodrošinātājs, piegādā iepriekš apmācītu, mācās lietotāja vidē vai kombinācija) un vai lieto trešo pušu iepriekš apmācītus modeļus vai MI servisus, ar nosaukumiem, ja lieto. Skaidrs „nelietojam” sedz otro daļu (R9).",
+    "1: tikai viens no abiem, vai trešo pušu modeļi minēti bez nosaukuma."
+   ]
+  },
+  "G2.5": {
+   "title": "Resursi, atjaunināšana un mūžs",
+   "lines": [
+    "Question: Kas MI komponentam vajadzīgs darbībai, un kā to atjaunina un uztur?",
+    "2: MI komponenta darbības prasības (piem. CPU, atmiņa, GPU, ārējs serviss) un kā modeļus atjaunina vai uztur (procedūra vai biežums).",
+    "1: viens no abiem, vai tikai visa produkta prasības, kas MI komponentu nenosauc (R2).",
+    "Note: ja minēts paredzamais mūžs vai darbības beigu politika, citē to pamatojuma laukā."
+   ]
+  },
+  "G3.1": {
+   "title": "Ievaddati",
+   "lines": [
+    "Question: Kādus datus MI komponents saņem darbības laikā?",
+    "2: nosaukts datu avots un vismaz viens lauks, pazīme vai notikuma tips (piem. plūsmas ieraksti ar baitiem, portiem un ilgumu, procesu notikumi, DNS vaicājumi, brīdinājuma teksts).",
+    "1: tikai vispārīgi, piem. „network traffic” vai „telemetry”, vai avots bez neviena lauka, pazīmes vai notikuma tipa, piem. „Zeek logs”."
+   ]
+  },
+  "G3.2": {
+   "title": "Apmācības, validācijas un testa dati",
+   "lines": [
+    "Question: Uz kādiem datiem modelis apmācīts un testēts?",
+    "2: nosauktas datu kopas vai aprakstīta datu izcelsme, un vismaz viens no: apjoms vai galvenās īpašības, kā dati atlasīti, kā marķēti vai tīrīti, izmērs.",
+    "Modelim, kas mācās tikai lietotāja vidē: no kādiem datiem tas mācās un mācīšanās periods vai procedūra.",
+    "Modelim, kas ir iepriekš apmācīts un arī mācās lietotāja vidē: abas daļas.",
+    "Trešās puses modelim der piesaistītā upstream dokumentācija (līmenis U).",
+    "1: tikai avots bez īpašībām, piem. „trained on curated security datasets” vai „learns what is normal for your organisation”, vai tikai viena daļa modelim, kas ir gan iepriekš apmācīts, gan mācās lokāli.",
+    "NA: tikai ja visām rīka MI daļām sarakstā ir „mācās no datiem: nē” (R8)."
+   ]
+  },
+  "G3.3": {
+   "title": "Mācīšanās pēc ieviešanas un atgriezeniskās saites cilpas",
+   "lines": [
+    "Question: Vai modelis turpina mācīties pēc ieviešanas, un kā novērš, ka tas mācās no savām kļūdām vai neobjektīviem datiem?",
+    "2: teikts, ka modelis turpina mācīties, un aprakstīts pasākums cilpu kontrolei, piem. brīdinājumu datus neiekļauj pārapmācībā, cilvēks pārskata pirms modeļa atjaunināšanas, ierobežots bāzes līnijas maiņas ātrums.",
+    "1: teikts, ka modelis turpina mācīties vai atjauno bāzes līniju, bez šāda pasākuma.",
+    "NA: nodrošinātājs saka, ka modelis pēc ieviešanas nemainās (citāts obligāts)."
+   ]
+  },
+  "G4.1": {
+   "title": "Precizitātes metrikas un testa procedūra",
+   "lines": [
+    "Question: Cik precīza ir sistēma, un kā tas izmērīts?",
+    "2: vismaz viena skaitliska precizitātes metrika sistēmas izvadei (piem. precision, recall, false positive rate, F1, detection rate) un mērījuma apstākļi, t. i. datu kopa vai vide, kur mērīts. Testa procedūras apraksts nav vajadzīgs.",
+    "1: skaitlis bez apstākļiem, skaitlis tikai vienam apakšmodelim (R4) vai tikai dažām MI daļām (R7), vai nosaukta metrika bez vērtības.",
+    "0: nav precizitātes metrikas. Rezultāta vai efektivitātes skaitļi, piem. „99% reduction in alert noise”, ietaupītais laiks vai reakcijas laiks, nav precizitātes metrikas."
+   ]
+  },
+  "G4.2": {
+   "title": "Metriku piemērotība",
+   "lines": [
+    "Question: Vai nodrošinātājs paskaidro, kāpēc šīs metrikas der paredzētajam mērķim?",
+    "2: paskaidrots, kāpēc izvēlētās metrikas der uzdevumam, piem. kāpēc false positive rate ir svarīgs automātiskai bloķēšanai.",
+    "1: īsa piezīme par metrikas izvēli bez paskaidrojuma."
+   ]
+  },
+  "G4.3": {
+   "title": "Spējas un ierobežojumi",
+   "lines": [
+    "Question: Ko MI nespēj, un kur tas kļūdās?",
+    "2: konkrēti ierobežojumi: situācijas, datplūsmas tipi vai vides, kur MI strādā slikti, dod viltus trauksmes vai palaiž garām uzbrukumus, vai ko tas nespēj atklāt.",
+    "1: tikai vispārīga atruna, piem. „may produce false positives”."
+   ]
+  },
+  "G4.4": {
+   "title": "Kļūdas, defekti un drošatteices uzvedība",
+   "lines": [
+    "Question: Kas notiek, ja MI komponents nestrādā vai saņem negaidītu ievadi?",
+    "2: aprakstīta MI komponenta uzvedība kļūdās, defektos vai pie nederīgas ievades, piem. kas notiek ar datplūsmu, ja modelis vai serviss nestrādā (fail-open vai fail-closed), atkāpšanās uz noteikumiem, rezerve. MI daļām, kas nerīkojas: datplūsma nav jāapraksta, bet paša komponenta uzvedība ir jāapraksta (piem. atklāšana apstājas, dati tiek apstrādāti vēlāk, brīdinājumi atzīmēti kā nepilnīgi).",
+    "1: vispārīgi noturības apgalvojumi, vai visa produkta kļūmju uzvedība, kur MI ir tikai daļa (R2)."
+   ]
+  },
+  "G4.5": {
+   "title": "Paredzamie riski un nepareiza lietošana",
+   "lines": [
+    "Question: Kādu kaitējumu var radīt MI darbība, un kā lietotājam ar to rīkoties?",
+    "2: nosaukti konkrēti MI darbības riski (piem. likumīgas datplūsmas bloķēšana, servisa pārtraukums, kļūdaina karantīna, dati nosūtīti ārējam MI servisam) un kā lietotājam tos novērst vai risināt.",
+    "1: riski bez ieteikumiem, vai ieteikumi bez riska nosaukuma."
+   ]
+  },
+  "G5.1": {
+   "title": "Ieraksti un piekļuve tiem",
+   "lines": [
+    "Question: Ko MI komponents ieraksta, un kā lietotājs ierakstus iegūst?",
+    "2: ko MI komponents ieraksta (izvades, vērtējumus, lēmumus vai darbības) un kur lietotājs ierakstus atrod un kā tos savākt, eksportēt vai glabāt.",
+    "1: viens no abiem, vai tikai vispārīgi visa produkta žurnāli, kas MI notikumus ietvertu, to nesakot (R2)."
+   ]
+  },
+  "G5.2": {
+   "title": "Izsekojami ieraksti",
+   "lines": [
+    "Question: Vai no ierakstiem lietotājs var atjaunot, kad un kāpēc MI rīkojās?",
+    "2: aprakstītais ieraksta saturs katrai MI izvadei vai darbībai ietver laiku, skarto entītiju, izvadi vai darbību un pierādījumu, vērtējumu vai iemeslu.",
+    "1: tikai daļa šo lauku, vai apgalvojums, ka žurnāli palīdz izmeklēšanā, bez satura uzskaitījuma.",
+    "Note: lauku saraksts ir pašu operacionalizācija. 12. panta 2. punkts nosaka mērķus, nevis laukus (D32)."
+   ]
+  },
+  "G6.1": {
+   "title": "Cilvēka uzraudzības dizains",
+   "lines": [
+    "Question: Kuri lēmumi paliek cilvēkam, un kāpēc?",
+    "2: MI daļām, kas rīkojas vai iesaka: kurus lēmumus pieņem MI un kurus cilvēks (režīmi, piem. tikai atklāt, ieteikt vai izpildīt, apstiprināšanas soļi) un norādījumi, kad kuru režīmu lietot vai kāpēc tā veidots. MI daļām, kas tikai atklāj: teikts, ka MI tikai atklāj vai brīdina un kas lemj par reakciju, un norādījumi, kā lietot tā izvades.",
+    "1: režīmi, apstiprināšanas soļi vai „tikai atklāj” loma minēti bez norādījumiem."
+   ]
+  },
+  "G6.2": {
+   "title": "Paša MI uzraudzība",
+   "lines": [
+    "Question: Vai operatori redz, vai pats MI komponents strādā pareizi?",
+    "2: aprakstīti MI komponenta paša stāvokļa rādītāji, piem. modeļa vai detektora statuss, mācīšanās stāvoklis, veselība, drift vai kļūdu rādītāji.",
+    "1: tikai vispārīgs statuss, piem. darbojas vai apturēts."
+   ]
+  },
+  "G6.3": {
+   "title": "Automatizācijas aizspriedums",
+   "lines": [
+    "Question: Vai nodrošinātājs brīdina nepaļauties uz MI pārāk daudz?",
+    "2: skaidrs brīdinājums pret pārmērīgu paļaušanos uz MI izvadēm un praktiski norādījumi, piem. pārbaudīt pirms rīkoties, pārskatīt paraugus, kad eskalēt.",
+    "1: īsa atruna, ka izvades var būt kļūdainas vai neaizstāj cilvēka spriedumu."
+   ]
+  },
+  "G6.4": {
+   "title": "Izvades skaidrojums",
+   "lines": [
+    "Question: Vai cilvēks redz, kāpēc MI deva konkrētu izvadi?",
+    "2: skaidrojums pieejams katrai izvadei (piem. pierādījumi, pazīmes vai ieguldījumi, kas noveda pie brīdinājuma), un materiāls apraksta, kā to lasīt.",
+    "1: skaidrojuma funkcija apgalvota bez apraksta, vai tikai vispārīgi norādījumi brīdinājumu interpretēšanai."
+   ]
+  },
+  "G6.5": {
+   "title": "Neņemt vērā, pārlemt vai atcelt",
+   "lines": [
+    "Question: Kā cilvēks var neņemt vērā MI izvadi vai atcelt MI veiktu darbību?",
+    "2: MI daļām, kas rīkojas: kā noraidīt vai pārlemt izvadi un kā atcelt MI veiktu darbību (piem. atbloķēt, atbrīvot no karantīnas), ar soļiem vai vadīklām. MI daļām, kas iesaka vai atklāj: kā noraidīt, pārlemt vai atteikt izvadi, ar soļiem vai vadīklām.",
+    "1: tikai viena no vajadzīgajām daļām, vai neskaidri, piem. „actions can be overridden”."
+   ]
+  },
+  "G6.6": {
+   "title": "Apturēšana drošā stāvoklī",
+   "lines": [
+    "Question: Kā MI komponentu aptur, un kādā stāvoklī paliek sistēma?",
+    "2: kā apturēt vai atslēgt MI komponentu vai pārslēgt režīmā bez automātiskas darbības, un kāds stāvoklis rodas (piem. vai esošie bloki paliek vai tiek noņemti, vai datplūsma iet cauri). MI daļām, kas nerīkojas: kā apturēt vai atslēgt komponentu un kas notiek ar atklāšanu un esošajiem brīdinājumiem.",
+    "1: apturēt vai atslēgt var, bet stāvoklis pēc tam nav aprakstīts."
+   ]
+  },
+  "G7.1": {
+   "title": "Rīka drošība",
+   "lines": [
+    "Question: Kā produkts aizsargāts pret uzbrukumiem vai ļaunprātīgu lietošanu?",
+    "2: produktam specifiski drošības pasākumi, piem. piekļuves kontrole un lomas MI funkcijām, parakstītas izlaides, hardening norādījumi, ievainojamību ziņošanas process, publicēti drošības audita rezultāti.",
+    "1: tikai uzņēmuma līmeņa apgalvojumi vai sertifikāti (piem. SOC 2, ISO/IEC 27001) bez produktam specifiskiem pasākumiem."
+   ]
+  },
+  "G7.2": {
+   "title": "Saindēšana",
+   "lines": [
+    "Question: Kā MI aizsargāts pret saindētiem apmācības datiem vai saindētiem modeļiem?",
+    "2: konkrēts pasākums pret datu vai modeļa saindēšanu, piem. mācīšanās perioda aizsardzība, apmācības datu validācija, modeļa failu integritātes pārbaudes.",
+    "1: risks minēts vai noturība apgalvota bez pasākuma."
+   ]
+  },
+  "G7.3": {
+   "title": "Apiešana, pretinieciska ievade un konfidencialitātes uzbrukumi",
+   "lines": [
+    "Question: Kā MI aizsargāts pret maldināšanu vai noslēpumu izvilkšanu?",
+    "2: konkrēts pasākums vai tests pret komponentam būtisku uzbrukumu klasi (adversarial evasion vai adversarial examples atklāšanas modeļiem, prompt injection LLM daļām, model extraction vai konfidencialitātes uzbrukumi), vai publicēti šāda testa rezultāti šai sistēmai. Ja MI daļas ir vairākas, jāizpildās katrai (R7).",
+    "1: risks minēts vai noturība apgalvota bez pasākuma vai testa, vai testa rezultāts ir tikai sistēmas priekštecim."
+   ]
+  },
+  "G8.1": {
+   "title": "Testu pārskati",
+   "lines": [
+    "Question: Vai publicēti datēti MI komponenta testu vai novērtējuma pārskati?",
+    "2: publicēts, datēts MI komponenta testa vai novērtējuma pārskats ar rezultātiem, ko veicis vai pasūtījis nodrošinātājs. Datēts nozīmē, ka pārskatā ir datums vai versija, uz ko tas attiecas. Der arī nodrošinātāja autoru recenzēts raksts par komponentu (līmenis D1).",
+    "1: teikts, ka testē, bet pārskata nav."
+   ]
+  },
+  "G8.2": {
+   "title": "Riska pārvaldība",
+   "lines": [
+    "Question: Vai aprakstīta nodrošinātāja riska pārvaldība šai MI sistēmai?",
+    "2: aprakstīts process šai MI sistēmai: kā riskus identificē, novērtē un mazina.",
+    "1: teikts, ka process ir, vai uzrādīta sertificēta MI pārvaldības sistēma (piem. ISO/IEC 42001) bez procesa apraksta."
+   ]
+  },
+  "G8.3": {
+   "title": "Uzraudzība pēc izlaides",
+   "lines": [
+    "Question: Kā nodrošinātājs seko MI sistēmas darbībai pēc izlaides?",
+    "2: aprakstīts, kā nodrošinātājs uzrauga šī produkta darbību praksē, piem. lauka telemetrija, atsauksmes par viltus trauksmēm, incidentu apstrāde, periodiska modeļa darbības pārskatīšana.",
+    "1: teikts, ka uzraudzība vai atsauksmju vākšana ir, bez apraksta."
+   ]
+  },
+  "G8.4": {
+   "title": "Iepriekš plānotas izmaiņas",
+   "lines": [
+    "Question: Vai nodrošinātājs iepriekš saka, kā modelis var mainīties pēc izlaides un kā saglabā veiktspēju?",
+    "2: aprakstīts, kādas izmaiņas modelim iespējamas pēc izlaides (piem. plānota pārapmācība, nepārtraukta mācīšanās noteiktās robežās) un kā veiktspēju pārbauda pēc šādas izmaiņas (piem. validācija pirms ieviešanas).",
+    "1: teikts, ka modeļus atjaunina, bez robežām vai pārbaudēm.",
+    "Note: G2.5 jautā, kā atjaunina. G8.4 jautā, vai tas plānots un pārbaudīts. Viens fragments var derēt abiem (R10)."
+   ]
+  },
+  "G8.5": {
+   "title": "Standarti",
+   "lines": [
+    "Question: Kādus standartus nodrošinātājs piemēro MI sistēmai?",
+    "2: nosaukti standarti vai tehniskās specifikācijas, ko piemēro MI sistēmai vai tās izstrādei, ar produktu tvērumā, piem. ISO/IEC 42001 sertifikāts, kura tvērumā nosaukts produkts.",
+    "1: uzņēmuma līmeņa standarti vai sertifikāti (piem. SOC 2, ISO/IEC 27001, FedRAMP), nesakot, ka tie aptver MI sistēmu vai produktu."
+   ]
+  },
+  "G8.6": {
+   "title": "ES atbilstības deklarācija",
+   "lines": [
+    "Question: Vai šai sistēmai publicēta ES atbilstības deklarācija pēc Regulas (ES) 2024/1689, vai nodrošinātājs saka, kāpēc tās nav?",
+    "2: deklarācija šai sistēmai publicēta, vai nodrošinātājs skaidri saka, kāpēc tās nav, piem. ka sistēma nav augsta riska (R9).",
+    "0: nav atklāts. Vērtējums 1 netiek izmantots.",
+    "Note: deklarācija ir tikai augsta riska sistēmām pēc atbilstības novērtēšanas, un III pielikuma pienākumi piemērojami no 2027. gada 2. decembra. Bez skaidra apgalvojuma sagaidāmā vērtība ir 0."
+   ]
+  }
+ },
+ "components": [
+  {
+   "name": "RNN komandvadības (C&C) atklāšanas modulis",
+   "what": "vērtē plūsmu secības, meklējot komandvadības uzvedību, un izdod pierādījumus",
+   "autonomy": "rīkojas (brīdinājumi izraisa bloķēšanu, ja bloķēšana ieslēgta, T1-07)",
+   "learns": "jā"
+  },
+  {
+   "name": "Plūsmu mašīnmācīšanās moduļi (lineārie un tiešsaistes modeļi)",
+   "what": "klasificē plūsmas kā ļaunprātīgas un izdod pierādījumus",
+   "autonomy": "rīkojas (kā iepriekš)",
+   "learns": "jā"
+  },
+  {
+   "name": "HTTPS anomāliju atklāšana",
+   "what": "RandomForest ar z-score loģiku HTTPS plūsmām, izdod pierādījumus",
+   "autonomy": "rīkojas (kā iepriekš)",
+   "learns": "jā"
+  },
+  {
+   "name": "LLM daļas (LLM modulis, brīdinājumu kopsavilkums, pieregulēti modeļi)",
+   "what": "raksta brīdinājumu kopsavilkumus un riska tekstus ar OpenAI, Anthropic vai lokālām aizmugursistēmām",
+   "autonomy": "atklāj",
+   "learns": "jā"
+  },
+  {
+   "name": "Regex Generator (lieto kopīgo LLM moduli)",
+   "what": "ar LLM ģenerē regulārās izteiksmes un patur tās, kas iztur labdabīgu korpusu. Noteikumu modulis T Cell salīdzina pierādījumus ar tām un var pieprasīt ierobežošanu. T Cell pats nav MI komponents (fiksēti svari un sliekšņi, T1-06)",
+   "autonomy": "rīkojas (caur T Cell ierobežošanas pieprasījumiem, ja bloķēšana ieslēgta)",
+   "learns": "jā (LLM)"
+  },
+  {
+   "name": "OpenSearch Anomaly Detection detektori (Random Cut Forest), četri iepriekš konfigurēti, pēc noklusējuma izslēgti",
+   "what": "vērtē žurnālu laukus anomālijām, var paziņot caur Alerting",
+   "autonomy": "atklāj",
+   "learns": "jā"
+  },
+  {
+   "name": "Onion AI Assistant (LLM aģents ar rīkiem)",
+   "what": "atbild uz jautājumiem par notikumiem, lietām un atklājumiem un izsauc rīkus",
+   "autonomy": "iesaka (rīkiem, kas maina datus, vajag lietotāja apstiprinājumu)",
+   "learns": "jā (trešo pušu modeļi)"
+  },
+  {
+   "name": "MI kopsavilkumi un MI ģenerēti playbooks",
+   "what": "iepriekš ģenerēti skaidrojumi noklusējuma atklāšanas noteikumiem",
+   "autonomy": "atklāj",
+   "learns": "jā"
+  },
+  {
+   "name": "AI Labeling",
+   "what": "iesaka aktīvu etiķetes pēc procesu komunikācijām, ar ticamību un skaidrojumu",
+   "autonomy": "iesaka",
+   "learns": "jā (ML un LLM, T4-16)"
+  },
+  {
+   "name": "Generative Policy Engine (MI politiku ieteikumi)",
+   "what": "ģenerē segmentācijas politikas ar pamatojumu un ticamību, ko pārbauda pirms izpildes",
+   "autonomy": "iesaka (D31)",
+   "learns": "jā (ML un LLM, T4-16)"
+  },
+  {
+   "name": "Guardicore AI assistant",
+   "what": "ģeneratīvs asistents darbam ar tīkla un izvietošanas datiem, pārvērš dabisko valodu vaicājumos",
+   "autonomy": "atklāj",
+   "learns": "jā (trešās puses modelis, Azure OpenAI, T4-16)"
+  },
+  {
+   "name": "ExAR (Exposure Analysis and Response) MI izmeklētājs",
+   "what": "kad deterministisks detektors atrod aizdomas, savāc pierādījumus, uzraksta incidentu (apraksts, nopietnība, birkas) un iesaka segmentācijas noteikumus",
+   "autonomy": "iesaka (D31, D38; klients var iestatīt noteikumu automatizāciju, kas izpilda tā ieteiktos noteikumus, T4-16)",
+   "learns": "jā (trešās puses modelis, OpenAI saime Azure vidē, T4-16)"
+  },
+  {
+   "name": "Machine Learning Service atklājumi",
+   "what": "veido ierīču un līdzīgu ierīču grupu bāzes līnijas un izdod ML atklājumus ar riska vērtējumu",
+   "autonomy": "atklāj (ierobežošanu sāk lietotājs, T5-07)",
+   "learns": "jā"
+  },
+  {
+   "name": "AI Search Assistant",
+   "what": "trešās puses LLM, kas pārvērš jautājumus meklēšanā, ieslēdz pēc izvēles",
+   "autonomy": "atklāj",
+   "learns": "jā (trešās puses modelis)"
+  },
+  {
+   "name": "Uzvedības atklāšanas modeļi („Self-Learning AI”, „Adaptive AI”)",
+   "what": "mācās lietotāja tīkla uzvedības profilu un izdod model breaches",
+   "autonomy": "atklāj",
+   "learns": "jā"
+  },
+  {
+   "name": "Autonomous Response",
+   "what": "veic ierobežošanas darbības autonomi vai pēc cilvēka apstiprinājuma",
+   "autonomy": "rīkojas",
+   "learns": "jā (to darbina Self-Learning AI modeļi, T6-16)"
+  },
+  {
+   "name": "Cyber AI Analyst",
+   "what": "izmeklē un apkopo incidentus",
+   "autonomy": "atklāj",
+   "learns": "jā (to darbina Self-Learning AI modeļi, T6-16, un pašu LLM, T6-05)"
+  }
+ ]
+}

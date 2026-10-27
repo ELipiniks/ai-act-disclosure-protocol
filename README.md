@@ -1,0 +1,25 @@
+# Replication package: AI Act information disclosure of AI-based inter-service defences
+
+**Status:** working copy before the freeze. The frozen state is the commit tagged `freeze-2026-10-30` (planned for 30 October 2026, before independent coding starts). After that tag, the files in `codebook/`, `form/`, `sample/` and `evidence_pack/` change only as logged in the codebook's change log.
+
+## Contents
+
+| Path | Content |
+| --- | --- |
+| `codebook/codebook_v1.1.md` | Coding protocol: scope, frozen AI component list, procedure, sources and tiers, scores and flags, decision rules R1 to R13, the 35 items with anchors, reconciliation and agreement plan, decision log |
+| `form/kodesanas_riks_v1.1.html` | Offline rater form (Latvian by default, English toggle). It must sit next to the tool folders of the evidence pack to show the PDFs |
+| `form/src/` | Form sources. Build: `python3 build.py CODEBOOK.md OUT.html [--anonymous] [--pdf-base=../]` |
+| `sample/PROTOCOL_population_v2.md` | Population frames, inclusion criteria, autonomy levels and selection rule |
+| `sample/population_2026-10-25.csv` | Screened population (407 rows) with criteria, levels, verbatim quotes and popularity |
+| `sample/scripts/`, `sample/data/` | GitHub search, documentation grep and merge scripts, with their raw outputs |
+| `evidence_pack/evidence_pack_urls.csv` | URL, tier, access and notes for every document of the evidence pack |
+| `evidence_pack/manifest.csv` | File name, save date, size and SHA-256 of every saved file |
+| `evidence_pack/make_manifest.py` | Script that produced the manifest |
+
+## Evidence pack files
+
+The saved provider documents (PDF) are not in this repository, because the rights to redistribute them were not checked. Each document can be retrieved from its URL. `manifest.csv` gives the SHA-256 of the exact copy the raters used. Rows for C0 belong to a calibration tool that was dropped before coding (codebook decision D35) and are kept only for completeness.
+
+## Added after coding
+
+Coding sheets, the agreement scripts and their outputs.
