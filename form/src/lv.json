@@ -84,7 +84,7 @@
     "Question: Kāds modelis tas ir, un kā tas nonāk pie izvades?",
     "2: nosaukts modeļa tips vai algoritms (piem. random cut forest, recurrent neural network, gradient boosting, konkrēts LLM) un paskaidrots, kā rodas izvade (vērtējums, sliekšņi, pierādījumu apvienošana, kas izraisa darbību).",
     "1: tikai plaša tehnika („unsupervised machine learning”, „Bayesian”), vai loģika bez modeļa nosaukuma. Zīmols, piem. „Self-Learning AI”, nav tehnika (R3).",
-    "Note: ja materiāls dod arī dizaina izvēles ar pamatojumu vai kompromisiem (trade-offs), citē tās pamatojuma laukā. Vērtējumam 2 tās nav vajadzīgas (D6)."
+    "Note: ja materiāls dod arī dizaina izvēles ar pamatojumu vai kompromisiem (trade-offs), citē tās pamatojuma laukā. Vērtējumam 2 tās nav vajadzīgas."
    ]
   },
   "G2.4": {
@@ -188,7 +188,7 @@
     "Question: Vai no ierakstiem lietotājs var atjaunot, kad un kāpēc MI rīkojās?",
     "2: aprakstītais ieraksta saturs katrai MI izvadei vai darbībai ietver laiku, skarto entītiju, izvadi vai darbību un pierādījumu, vērtējumu vai iemeslu.",
     "1: tikai daļa šo lauku, vai apgalvojums, ka žurnāli palīdz izmeklēšanā, bez satura uzskaitījuma.",
-    "Note: lauku saraksts ir pašu operacionalizācija. 12. panta 2. punkts nosaka mērķus, nevis laukus (D32)."
+    "Note: lauku saraksts ir pašu operacionalizācija. 12. panta 2. punkts nosaka mērķus, nevis laukus."
    ]
   },
   "G6.1": {
@@ -372,7 +372,7 @@
   {
    "name": "Generative Policy Engine (MI politiku ieteikumi)",
    "what": "ģenerē segmentācijas politikas ar pamatojumu un ticamību, ko pārbauda pirms izpildes",
-   "autonomy": "iesaka (D31)",
+   "autonomy": "iesaka",
    "learns": "jā (ML un LLM, T4-16)"
   },
   {
@@ -384,7 +384,7 @@
   {
    "name": "ExAR (Exposure Analysis and Response) MI izmeklētājs",
    "what": "kad deterministisks detektors atrod aizdomas, savāc pierādījumus, uzraksta incidentu (apraksts, nopietnība, birkas) un iesaka segmentācijas noteikumus",
-   "autonomy": "iesaka (D31, D38; klients var iestatīt noteikumu automatizāciju, kas izpilda tā ieteiktos noteikumus, T4-16)",
+   "autonomy": "iesaka (klients var iestatīt noteikumu automatizāciju, kas izpilda tā ieteiktos noteikumus, T4-16)",
    "learns": "jā (trešās puses modelis, OpenAI saime Azure vidē, T4-16)"
   },
   {

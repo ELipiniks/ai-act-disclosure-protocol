@@ -95,7 +95,7 @@
     "Question: What kind of model is it, and how does it reach an output?",
     "2: names the model type or algorithm (for example random cut forest, recurrent neural network, gradient boosting, a named LLM) and explains how an output is produced (scoring, thresholds, aggregation of evidence, what triggers an action).",
     "1: names only a broad technique (“unsupervised machine learning”, “Bayesian”), or explains the logic without naming the model. A brand name such as “Self-Learning AI” is not a technique (R3).",
-    "Note: if the material also gives design choices with their rationale or trade-offs, quote them in the justification. They are not required for 2 (decision D6).",
+    "Note: if the material also gives design choices with their rationale or trade-offs, quote them in the justification. They are not required for 2.",
     "NA: never."
    ]
   },
@@ -245,7 +245,7 @@
     "Question: Do the records let a deployer reconstruct when and why the AI acted?",
     "2: the described record content includes, for each AI output or action, the time, the affected entity, the output or action and the evidence, score or reason behind it.",
     "1: only some of these fields, or a statement that logs support investigation without listing their content.",
-    "Note: the list of fields is an own operationalisation. Art. 12(2) states purposes, not fields (decision D32).",
+    "Note: the list of fields is an own operationalisation. Art. 12(2) states purposes, not fields.",
     "NA: never."
    ]
   },
@@ -543,7 +543,7 @@
    "tool": "T4",
    "name": "Generative Policy Engine (AI policy recommendations)",
    "what": "generates segmentation policies with rationale and confidence for validation before enforcement",
-   "autonomy": "recommends (D31)",
+   "autonomy": "recommends",
    "learns": "yes (ML and LLM, T4-16)",
    "docs": "T4-01, T4-02, T4-03, T4-07, T4-16"
   },
@@ -559,7 +559,7 @@
    "tool": "T4",
    "name": "ExAR (Exposure Analysis and Response) AI investigator",
    "what": "after a deterministic detector raises a lead, assembles the evidence, writes the incident (narrative, severity, tags) and suggests segmentation rules",
-   "autonomy": "recommends (D31, D38; the customer can configure rule-based automation that enforces its suggested rules, T4-16)",
+   "autonomy": "recommends (the customer can configure rule-based automation that enforces its suggested rules, T4-16)",
    "learns": "yes (third-party model, OpenAI family on Azure, T4-16)",
    "docs": "T4-16, T4-01"
   },
@@ -1384,7 +1384,7 @@
   {
    "id": "C2",
    "title": "Highest documented autonomy",
-   "q": "Highest documented autonomy of the AI: detects, recommends (for human approval) or acts (automatically). Quote the passage. An explicit provider statement is needed for acts (D31).",
+   "q": "Highest documented autonomy of the AI: detects, recommends (for human approval) or acts (automatically). Quote the passage. An explicit provider statement is needed for acts.",
    "options": [
     "detects",
     "recommends",
@@ -1392,5 +1392,5 @@
    ]
   }
  ],
- "version": "Codebook v1.1 amended 27.10.2026 (D35–D38) · LV/EN form T1–T6"
+ "version": "Codebook v1.1 (27.10.2026) · LV/EN form T1–T6"
 }
