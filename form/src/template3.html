@@ -102,7 +102,7 @@ code.sha{display:block;word-break:break-all;background:var(--bg);border:1px soli
 .incmark{color:var(--warn);font-weight:700}
 .viewer{position:fixed;top:0;right:0;bottom:0;width:100%;background:var(--card);border-left:1px solid var(--line);z-index:30;display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
-@media (min-width:1100px){.viewer{width:min(50vw,960px);z-index:12}body.vopen{padding-right:min(50vw,960px)}body.vopen .nav{right:min(50vw,960px)}}
+@media (min-width:860px){.viewer{width:min(52vw,960px);z-index:12}body.vopen{padding-right:min(52vw,960px)}body.vopen .nav{right:min(52vw,960px)}body.vopen .top{position:static}}
 .vbar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
 .vbar select{flex:1 1 240px;min-width:0}
 .vbar input{width:64px}
@@ -169,121 +169,124 @@ let LANG = (() => { try { return localStorage.getItem('enase-lang') === 'en' ? '
 const TXT = {
 lv: {
   brand: 'Kodēšanas forma', pdfTitle: 'Rādīt šī rīka PDF blakus jautājumiem', rules: 'Noteikumi', backup: 'Rezerves kopija', lang: 'EN', langTitle: 'Switch to English',
-  rulesTitle: 'Vērtējumi, noteikumi, avoti', close: 'Aizvērt', fullCodebook: 'Pilns kodu grāmatas teksts (angliski, noteicošais)',
-  bkText: 'Atbildes saglabājas automātiski šajā pārlūkā šajā datorā. Lai turpinātu citur vai nepazaudētu, lejupielādē rezerves kopiju.',
+  rulesTitle: 'Vērtējumi, noteikumi, avoti', close: 'Aizvērt', fullCodebook: 'Kodu grāmatas teksts: 2. nodaļas 4. solis, 3., 4. un 5. nodaļa (angliski, noteicošais)',
+  bkText: 'Atbildes saglabājas automātiski šajā pārlūkā šajā datorā. Lai turpinātu citur vai lai atbildes nepazaudētu, lejupielādē rezerves kopiju.',
   bkDown: 'Lejupielādēt rezerves kopiju', bkUp: 'Atvērt rezerves kopiju', bkDone: 'Rezerves kopija lejupielādēta. Glabā to drošā vietā.',
-  bkBad: 'tas nav šīs formas rezerves fails', bkFail: 'Neizdevās atvērt failu: ',
-  vPage: 'Lapa', vGo: 'Atvērt', vTab: 'Jaunā cilnē', vOrig: 'Oriģinālā lapa, tikai atsaucei. Kodē no saglabātā PDF. ',
+  bkBad: 'tā nav šīs formas rezerves kopija', bkFail: 'Neizdevās atvērt failu: ',
+  vPage: 'Lapa', vGo: 'Atvērt', vTab: 'Jaunā cilnē', vOrig: 'Saglabāts no (neatver, kodē tikai no saglabātā PDF): ',
   vHelp: f => ['Ja PDF neparādās, formai jābūt tajā pašā mapē, kur ', f, ', vai spied „Jaunā cilnē”.'],
   saved: h => 'Saglabāts ' + h, notSaved: 'Nav saglabāts pārlūkā: lieto rezerves kopiju',
   rater: r => 'Vērtētājs ' + r, change: 'mainīt', changeTitle: 'Mainīt vērtētāja burtu',
   progress: (d, n) => d + '/' + n, finMain: 'Pabeigt un nosūtīt',
-  wTitle: 'Pierādījumu pakas kodēšana', wHow: 'Kā strādāt',
-  wSteps: adj => [['Katram rīkam ir mape ar PDF, piem. ', {file: 'T1_Slips'}, '. Tikai tie ir avots.'],
-    ['Katram rīkam ir 37 jautājumi, pa vienam. Meklē PDF un izvēlies 2, 1 vai 0.'],
-    ['Ja atradi: iekopē teikumu, izvēlies PDF un lapu. Forma rāda, kas vēl trūkst.'],
+  wTitle: 'Pierādījumu paketes kodēšana', wHow: 'Kā strādāt',
+  wSteps: adj => [['Katram rīkam ir mape ar PDF, piem. ', {file: 'T1_Slips'}, '. Tie ir vienīgais avots.'],
+    ['Katram rīkam ir 37 jautājumi (35 vērtējami un 2 konteksta jautājumi), tos rāda pa vienam. Meklē PDF failos un izvēlies 2, 1 vai 0.'],
+    ['Ja atradi: ielīmē teikumu, izvēlies PDF un lapu. Forma rāda, kas vēl trūkst.'],
+    ['Katra rīka beigās atbildi uz jautājumu par MI rīkiem un spied „Pabeigt”.'],
     ['Beigās lejupielādē CSV un nosūti to ' + adj + '.']],
-  wNo: 'Nedrīkst', wRules: ['Meklēt tīmeklī, skatīt dzīvās lapas, lietot savas zināšanas par rīku.', 'Lietot MI rīkus (ChatGPT, Copilot, MI PDF lasītājus).', 'Apspriest atbildes ar citiem vērtētājiem, pirms visi iesnieguši.'],
-  wFoot: ['„', 'Noteikumi', '” augšā: vērtējumi, R1 līdz R13, avoti. Darbs saglabājas automātiski.'],
-  wWho: 'Kas tu esi? Burts ir e-pastā.', start: 'Sākt',
+  wNo: 'Nedrīkst', wRules: ['Meklēt tīmeklī, skatīt tīmekļa lapas tiešsaistē, lietot savas zināšanas par rīku.', 'Lietot MI rīkus (ChatGPT, Copilot, MI PDF lasītājus).', 'Apspriest atbildes ar citiem vērtētājiem, pirms visi vērtētāji ir iesnieguši atbildes.'],
+  wFoot: ['Poga „', 'Noteikumi', '” augšā: vērtējumi, noteikumi R1–R13, avoti. Darbs saglabājas automātiski.'],
+  wWho: 'Kurš vērtētājs tu esi? Tavs burts ir norādīts e-pastā.', start: 'Sākt',
   wOther: 'Turpini citā datorā? ', wOpenBk: 'Atvērt rezerves kopiju',
-  tier: {D0: 'oficiālā produkta dokumentācija', D1: 'cits nodrošinātāja materiāls (produkta lapa, blogs, raksts, datu lapa, uzticības lapa)', U: 'trešās puses daļas dokumentācija, uz ko nodrošinātājs norāda'},
+  tier: {D0: 'oficiālā produkta dokumentācija', D1: 'cits nodrošinātāja materiāls (produkta lapa, blogs, raksts, datu lapa, uzticamības lapa)', U: 'trešās puses komponenta dokumentācija, uz ko nodrošinātājs norāda'},
   toolN: (n, m) => 'Rīks ' + n + ' no ' + m, started: d => 'sākts ' + d,
   i1b: 'Pārskati katru PDF.', i1: (f, n) => [' Mapē ', {file: f}, ' ir ' + n + ' PDF. Spied „Atvērt”, paskaties virsrakstus, atzīmē ✓.'],
   thDone: '✓', thFile: 'Fails', thTier: 'Līmenis', open: 'Atvērt',
-  i2b: 'MI daļas šajā rīkā.', i2: ' Jautājumi ir tikai par tām (R2). Vērtējumam 2 parasti jāsedz visas (R7).',
+  i2b: 'MI daļas šajā rīkā.', i2: ' Jautājumi ir tikai par tām (R2). Vērtējumam 2 parasti jāsedz visas (R7). Jautājumos „MI komponents” ir katra no šīm MI daļām.',
   thPart: 'MI daļa', thAuto: 'Autonomija', thLearns: 'Mācās no datiem',
-  autoHint: 'Rīkojas: darbība bez cilvēka apstiprinājuma katrai darbībai. Iesaka: cilvēks apstiprina. Atklāj: tikai brīdinājums, vērtējums, etiķete, atbilde vai skaidrojums. Mācās no datiem: jā, ja kāds modeli apmāca, pieregulē vai pielāgo datiem.',
+  autoHint: 'Rīkojas: darbība bez cilvēka apstiprinājuma katrai darbībai. Iesaka: cilvēks apstiprina. Atklāj: tikai brīdinājums, skaitlisks vērtējums (score), etiķete, atbilde vai skaidrojums. Mācās no datiem: jā, ja kāds modeli apmāca, pieregulē vai pielāgo datiem.',
   back: '← Atpakaļ', startT: s => 'Sākt kodēt ' + s + ' →', contT: s => 'Turpināt ' + s + ' →',
   ctxHead: 'Konteksta jautājums (nevērtē)', qOf: (t, k, n) => t + ' · jautājums ' + k + ' no ' + n,
-  search: 'Meklē PDF: ', prodB: 'Produkta līmenis: ', prodT: 'der info par visu rīku (R2).',
+  search: 'Meklē PDF: ', prodB: 'Produkta līmenis: ', prodT: 'der informācija par visu rīku (R2).',
   aiB: 'Tikai MI daļas (R2). ', aiT: 'Vērtējumam 2 jāsedz visas (R7). ', showParts: 'Rādīt MI daļas', note: 'Piezīme: ', basis: 'MI akts: ',
-  c2meta: '„Rīkojas” vajag skaidru nodrošinātāja apgalvojumu.',
+  c2meta: 'Atbildei „Rīkojas” vajag skaidru nodrošinātāja apgalvojumu.',
   yourAnswer: 'Tava atbilde', yes: 'Jā', no: 'Nē',
   c1yes: 'Nodrošinātājs publiski saka, kā klasificē savu MI pēc MI akta.', c1no: 'PDF tāda apgalvojuma nav.',
-  det: 'Atklāj', detD: 'Augstākā dokumentētā izvade ir tikai brīdinājums, vērtējums, etiķete, atbilde vai skaidrojums.',
+  det: 'Atklāj', detD: 'Augstākā dokumentētā izvade ir tikai brīdinājums, skaitlisks vērtējums (score), etiķete, atbilde vai skaidrojums.',
   rec: 'Iesaka', recD: 'MI piedāvā darbību, ko apstiprina cilvēks.',
   act: 'Rīkojas', actD: 'MI izvade izraisa darbību bez cilvēka apstiprinājuma katrai darbībai. Vajag skaidru nodrošinātāja apgalvojumu.',
-  s2: 'Aprakstīts', s1: 'Daļēji aprakstīts', s0: 'Nav atrasts', s0d: 'PDF nekas neatbild uz jautājumu (R13).', sNA: 'Neattiecas',
+  s2: 'Aprakstīts', s1: 'Daļēji aprakstīts', s0: 'Nav atrasts', s0d: 'Šī rīka PDF failos nekas neatbilst vērtējumam 1 vai 2 (R13, R3).', sNA: 'Neattiecas',
   special: 'Īpašās atbildes, lieto reti:', sUn: 'Nevaru izlemt', sUnD: 'Teksts ir, bet pat ar noteikumiem nevar pateikt, vai tas atbild.',
-  sCo: 'PDF ir pretrunā', sCoD: 'Divi nodrošinātāja apgalvojumi nevar abi būt patiesi tai pašai MI daļai, versijai un režīmam (R5). Jaunāka versija nav pretruna (R11).',
+  sCo: 'Nodrošinātāja apgalvojumi ir pretrunā', sCoD: 'Divi nodrošinātāja apgalvojumi nevar abi būt patiesi tai pašai MI daļai, versijai un režīmam (R5). Jaunāka versija nav pretruna (R11).',
   no1: 'Vērtējumu 1 šim jautājumam nelieto.',
-  where: 'Kur atradi?', both: 'Iekopē abus apgalvojumus', quoteOpt: 'Citāts (nav obligāts)',
-  hint0: 'Tikai ja atradi fragmentu un nolēmi, ka tas neskaitās (piem. R3). Citādi atstāj tukšu.', hintC1: 'Pie „Nē” nav ko citēt.', hintOpt: 'Pēc izvēles: fragments, par kuru nevarēji izlemt.',
-  hintQ: 'Iekopē teikumu no PDF burtiski (līdz ~40 vārdiem). Izvēlies PDF un lapu.',
-  words: n => n + ' vārdi. Saīsini līdz daļai, kas atbild (~40 vārdi).', tierIs: 'Šis PDF ir līmenis ',
+  where: 'Kur atradi?', both: 'Ielīmē abus apgalvojumus', quoteOpt: 'Citāts (nav obligāts)',
+  hint0: 'Tikai ja atradi fragmentu un nolēmi, ka tas neskaitās (piem. R3). Citādi atstāj tukšu.', hintC1: 'Atbildei „Nē” nav ko citēt.', hintOpt: 'Pēc izvēles: fragments, par kuru nevarēji izlemt.',
+  hintQ: 'Ielīmē teikumu no PDF burtiski (līdz ~40 vārdiem). Izvēlies PDF un lapu.',
+  words: n => 'Vārdu skaits: ' + n + '. Saīsini līdz daļai, kas atbild (~40 vārdi).', tierIs: 'Šī PDF līmenis: ',
   stmt: j => 'Apgalvojums ' + j, quoteN: j => 'Citāts ' + j, quote: 'Citāts', fromPdf: ': teikums no PDF', paste: 'Ielīmē teikumu šeit',
   whichPdf: 'Kurš PDF?', choosePdf: 'Izvēlies PDF…', page: 'Lapa', pageEg: 'piem. 4', showPage: 'Rādīt šo PDF un lapu', choosePdfFirst: 'Vispirms izvēlies PDF',
   removeQ: 'Noņemt šo citātu', addQ: '+ Vēl viens citāts', addQopt: 'Pievienot citātu',
   s3: 'Vēl viens jautājums par avotu', s3p: (tr, tt) => ['Tava atbilde balstās uz ', {tier: tr}, ' PDF (' + tt + '). Pētījums rāda rezultātus arī bez šiem failiem.'],
   woU: 'Kāda būtu atbilde bez U failiem (tikai D0 un D1)?', d0: 'Kāda būtu atbilde tikai ar D0 failiem?', s3hint: 'Atbildi tā, it kā pārējo failu nebūtu. Ja atbilde nemainās, izvēlies to pašu.',
-  adv: 'Papildus: izšķirošais citāts ir no cita līmeņa', advHint: 'Forma ņem zemāko līmeni no taviem citātiem (U zem D1 zem D0). Maini tikai, ja kāds citāts atbildi neizšķir.',
+  adv: 'Papildu iespēja: izšķirošais citāts ir no cita līmeņa', advHint: 'Forma ņem zemāko līmeni no taviem citātiem (U zem D1 zem D0). Maini tikai, ja kāds citāts atbildi neizšķir.',
   decTier: v => 'Izšķirošais līmenis: ' + v, autoTier: v => 'Automātiski (' + v + ')', noPdf: 'nav izvēlēts PDF',
-  why: {'1': 'Kas trūkst līdz 2?', NA: 'Kāpēc jautājums šim rīkam neattiecas?', UNCLEAR: 'Kāpēc nevar izlemt?', CONTRADICTION: 'Par ko abi apgalvojumi nesaskan?'},
-  whyOpt: 'Vai atbildi izšķīra noteikums? (nav obligāti)', whyPh: 'Viens vai divi teikumi. Ja izšķīra noteikums, nosauc to (piem. R7).', whyOptPh: 'Tikai ja izšķīra noteikums, piem. „R3: tikai īpašības vārdi”.',
-  s5: 'Slēgti dokumenti', s5p: 'Vai kāda saglabātā lapa nosauc dokumentu, ko nevar atvērt (vajag kontu, līgumu, NDA, pirkumu vai piekļuves pieprasījumu), un tā nosaukums ir par šo jautājumu?',
+  why: {'1': 'Kas trūkst līdz 2? Ja R7, nosauc sedztās MI daļas.', NA: 'Kāpēc jautājums šim rīkam neattiecas?', UNCLEAR: 'Kāpēc nevar izlemt?', CONTRADICTION: 'Par ko abi apgalvojumi nesaskan?'},
+  whyOpt: 'Ja atbildi izšķīra noteikums, nosauc to šeit (kodu grāmata to prasa)', whyPh: 'Viens vai divi teikumi. Ja izšķīra noteikums, nosauc to (piem. R7).', whyOptPh: 'Piem. „R9: nodrošinātājs saka, ka trešo pušu modeļus nelieto” vai „R3: tikai īpašības vārdi”. Šeit citē arī to, ko prasa jautājuma piezīme.',
+  s5: 'Slēgti dokumenti', s5p: 'Vai kāda saglabātā lapa nosauc dokumentu, ko nevar atvērt (vajag klienta kontu, līgumu, NDA, pirkumu, licenci vai nodrošinātāja apstiprinātu piekļuvi, bet bezmaksas pašreģistrācija neskaitās), un tā nosaukums vai apraksts nosauc šī jautājuma tēmu?',
   s5hint: 'Vērtējumu nemaina (karogs G). Ņem nosaukumu no saglabātās lapas, ne no failu saraksta.',
   gLabel: 'Ieraksts no lapas (piem. dokumenta nosaukums un „Request access”)', gPdf: 'Kurš PDF rāda ierakstu?', pageEg2: 'piem. 2',
-  noteAdd: 'Piezīme (nav obligāta)', notePh: 'Piem. „pakā laikam kaut kā trūkst”. Nekad info no ārpus pakas.',
+  noteAdd: 'Piezīme (nav obligāta)', notePh: 'Piem. „paketē laikam kaut kā trūkst”. Neraksti informāciju no avotiem ārpus paketes.',
   skip: 'Izlaist pagaidām', next: 'Tālāk →', still: 'Vēl vajag: ', complete: '✓ Pabeigts', dotOk: ' (pabeigts)', dotInc: ' (nepabeigts)',
-  p: {choose: 'izvēlies atbildi', copy: 'iekopē teikumu, uz ko balstās atbilde', both: 'iekopē abus pretrunīgos apgalvojumus',
-    qText: n => 'citāts' + n + ': iekopē teikumu', qDoc: n => 'citāts' + n + ': izvēlies PDF', qWhere: n => 'citāts' + n + ': norādi lapu',
-    d0: 'atbildi uz jautājumu par D0 failiem', woU: 'atbildi uz jautājumu bez U failiem', just: s => 'uzraksti, kāpēc ' + s,
-    gDoc: 'slēgts dokuments: izvēlies PDF ar ierakstu', gText: 'slēgts dokuments: iekopē ieraksta tekstu', gWhere: 'slēgts dokuments: norādi lapu'},
+  p: {choose: 'izvēlies atbildi', copy: 'ielīmē teikumu, uz ko balstās atbilde', both: 'ielīmē abus pretrunīgos apgalvojumus',
+    qText: n => 'citāts' + n + ': ielīmē teikumu', qDoc: n => 'citāts' + n + ': izvēlies PDF', qWhere: n => 'citāts' + n + ': norādi lapu',
+    d0: 'atbildi uz jautājumu par D0 failiem', woU: 'atbildi uz jautājumu bez U failiem', just: () => 'uzraksti pamatojumu',
+    gDoc: 'slēgts dokuments: izvēlies PDF ar ierakstu', gText: 'slēgts dokuments: ielīmē ieraksta tekstu', gWhere: 'slēgts dokuments: norādi lapu'},
   endT: s => s + ': pēdējais solis', allDone: n => '✓ Visi ' + n + ' jautājumi pabeigti.', notDone: n => 'Nav pabeigti: ' + n, laterOk: 'Rīku var pabeigt tagad un atgriezties vēlāk.',
   aiQ: s => 'Vai, kodējot ' + s + ', lietoji kādu MI rīku?', aiQd: 'Piem. ChatGPT, Copilot, Gemini vai MI asistentu PDF lasītājā: lasīšanai, meklēšanai, kopsavilkumam vai vērtēšanai.',
-  aiWhich: 'Kurš rīks, un kam to lietoji?', aiThanks: 'Paldies. Tavu lapu rādīs ar to un bez tās.',
+  aiWhich: 'Kurš rīks, un kam to lietoji?', aiThanks: 'Paldies. Saskaņu ziņos gan ar tavām atbildēm, gan bez tām.',
   finishT: s => 'Pabeigt ' + s + ' →', timeNote: (a, b) => 'Pabeigšana pieraksta laiku. Sākts: ' + a + (b ? ' · pabeigts: ' + b : ''),
   thTool: 'Rīks', thQ: 'Jautājumi', thStart: 'Sākts', thEnd: 'Pabeigts', thAi: 'MI rīki', none: 'nav',
   step1: '1. Lejupielādē atbildes', dlCsv: 'Lejupielādēt atbildes (CSV)',
-  step2pre: adj => ['2. ', 'Nosūti failu ' + adj + ' ar pārbaudes kodu, kas parādīsies šeit.'],
+  step2pre: adj => ['2. ', 'Nosūti failu un pārbaudes kodu, kas parādīsies šeit, ' + adj + '.'],
   step2: adj => ['2. ', 'Nosūti šo failu ' + adj + '. Ielīmē e-pastā šo pārbaudes kodu:'],
-  step3: ['3. ', 'Neapspried atbildes ar citiem vērtētājiem, pirms visi iesnieguši.'],
+  step3: ['3. ', 'Neapspried atbildes ar citiem vērtētājiem, pirms visi vērtētāji ir iesnieguši atbildes.'],
   downloaded: 'Lejupielādēts ', draftNote: ' (melnraksts, neiesniegt).', copyCode: 'Kopēt kodu', copied: 'Nokopēts', copyManual: 'Iezīmē kodu un nokopē',
-  incompl: 'Vēl nav viss pabeigts. Katram rīkam vajag visas atbildes, beigu laiku un MI rīku jautājumu. Spied rīku augšā.', draft: 'Tomēr lejupielādēt melnrakstu'
+  incompl: 'Vēl nav viss pabeigts. Katram rīkam vajag visas atbildes, beigu laiku un atbildi uz jautājumu par MI rīkiem. Spied uz rīka nosaukuma augšā.', draft: 'Tomēr lejupielādēt melnrakstu',
+  gConfirm: 'Karogam G vajag 3. citāta vietu. 3. citāts tiks dzēsts. Turpināt?', bkConfirm: 'Aizstāt pašreizējās atbildes ar rezerves kopiju?'
 },
 en: {
   brand: 'Coding form', pdfTitle: "Show this tool's PDFs next to the questions", rules: 'Rules', backup: 'Backup', lang: 'LV', langTitle: 'Pārslēgt uz latviešu valodu',
-  rulesTitle: 'Scores, rules, sources', close: 'Close', fullCodebook: 'Full codebook text (authoritative)',
+  rulesTitle: 'Scores, rules, sources', close: 'Close', fullCodebook: 'Codebook text: section 2 step 4, sections 3, 4 and 5 (authoritative)',
   bkText: 'Answers are saved automatically in this browser on this computer. To continue elsewhere or keep them safe, download a backup.',
   bkDown: 'Download backup', bkUp: 'Open a backup', bkDone: 'Backup downloaded. Keep it somewhere safe.',
   bkBad: 'this is not a backup file of this form', bkFail: 'Could not open the file: ',
-  vPage: 'Page', vGo: 'Go', vTab: 'New tab', vOrig: 'Original page, for reference only. Code from the saved PDF. ',
+  vPage: 'Page', vGo: 'Go', vTab: 'New tab', vOrig: 'Saved from (do not open, code only from the saved PDF): ',
   vHelp: f => ['If no PDF appears, keep this form in the same folder as ', f, ', or click “New tab”.'],
   saved: h => 'Saved ' + h, notSaved: 'Not saved in browser: use Backup',
   rater: r => 'Rater ' + r, change: 'change', changeTitle: 'Switch rater letter',
   progress: (d, n) => d + '/' + n, finMain: 'Finish and send',
   wTitle: 'Coding the evidence pack', wHow: 'How it works',
   wSteps: adj => [['Each tool has a folder of PDFs, e.g. ', {file: 'T1_Slips'}, '. They are the only source.'],
-    ['Each tool has 37 questions, one at a time. Search the PDFs and choose 2, 1 or 0.'],
+    ['Each tool has 37 questions (35 scored and 2 context questions), one at a time. Search the PDFs and choose 2, 1 or 0.'],
     ['If you found something: paste the sentence, choose the PDF and page. The form shows what is missing.'],
+    ['At the end of each tool, answer the AI tools question and click “Finish”.'],
     ['At the end, download the CSV and e-mail it to ' + adj + '.']],
   wNo: 'Not allowed', wRules: ['Web search, live web pages, your own knowledge of the tool.', 'AI tools (ChatGPT, Copilot, AI PDF readers).', 'Discussing answers with other raters before everyone has submitted.'],
   wFoot: ['“', 'Rules', '” at the top: scores, R1 to R13, sources. Work is saved automatically.'],
   wWho: 'Who are you? Your letter is in the e-mail.', start: 'Start',
   wOther: 'Continuing on another computer? ', wOpenBk: 'Open a backup',
-  tier: {D0: 'official product documentation', D1: 'other provider material (product page, blog, paper, datasheet, trust page)', U: 'documentation of a third-party part the provider links to'},
+  tier: {D0: 'official product documentation', D1: 'other provider material (product page, blog, paper, datasheet, trust page)', U: 'documentation of an upstream (third-party) component the provider links to'},
   toolN: (n, m) => 'Tool ' + n + ' of ' + m, started: d => 'started ' + d,
   i1b: 'Skim every PDF.', i1: (f, n) => [' The folder ', {file: f}, ' has ' + n + ' PDFs. Click “Open”, read the headings, tick ✓.'],
   thDone: '✓', thFile: 'File', thTier: 'Tier', open: 'Open',
-  i2b: 'The AI parts of this tool.', i2: ' The questions are only about them (R2). A 2 usually needs all of them (R7).',
-  thPart: 'AI part', thAuto: 'Autonomy', thLearns: 'Learns from data',
+  i2b: 'The AI components of this tool.', i2: ' The questions are only about them (R2). A 2 usually needs all of them (R7).',
+  thPart: 'AI component', thAuto: 'Autonomy', thLearns: 'Learns from data',
   autoHint: 'Acts: an action without human approval of each action. Recommends: a human approves. Detects: alert, score, label, answer or explanation only. Learns from data: yes when anyone trains, fine-tunes or fits the model on data.',
   back: '← Back', startT: s => 'Start coding ' + s + ' →', contT: s => 'Continue ' + s + ' →',
   ctxHead: 'Context question (not scored)', qOf: (t, k, n) => t + ' · question ' + k + ' of ' + n,
   search: 'Search the PDFs for: ', prodB: 'Product level: ', prodT: 'information about the whole tool counts (R2).',
-  aiB: 'AI parts only (R2). ', aiT: 'A 2 needs all of them (R7). ', showParts: 'Show the AI parts', note: 'Note: ', basis: 'AI Act: ',
+  aiB: 'AI components only (R2). ', aiT: 'A 2 needs all of them (R7). ', showParts: 'Show the AI components', note: 'Note: ', basis: 'AI Act: ',
   c2meta: '“Acts” needs an explicit provider statement.',
   yourAnswer: 'Your answer', yes: 'Yes', no: 'No',
   c1yes: 'The provider publicly states how it classifies its AI under the AI Act.', c1no: 'No such statement in the PDFs.',
   det: 'Detects', detD: 'The highest documented output is an alert, score, label, answer or explanation only.',
   rec: 'Recommends', recD: 'The AI proposes an action that a human approves.',
   act: 'Acts', actD: 'The AI output triggers an action without human approval of each action. Needs an explicit provider statement.',
-  s2: 'Described', s1: 'Partly described', s0: 'Not found', s0d: "Nothing in this tool's PDFs answers the question (R13).", sNA: 'Does not apply',
+  s2: 'Described', s1: 'Partly described', s0: 'Not found', s0d: "Nothing in this tool's PDFs qualifies for 1 or 2 (R13, R3).", sNA: 'Does not apply',
   special: 'Special answers, use rarely:', sUn: 'I cannot decide', sUnD: 'Text exists, but even with the rules you cannot tell whether it answers.',
-  sCo: 'The PDFs contradict each other', sCoD: 'Two provider statements cannot both be true for the same AI part, version and mode (R5). A newer version is not a contradiction (R11).',
+  sCo: 'Provider statements contradict each other', sCoD: 'Two provider statements cannot both be true for the same AI component, version and mode (R5). A newer version is not a contradiction (R11).',
   no1: 'Score 1 is not used for this question.',
-  where: 'Where did you find it?', both: 'Copy both statements', quoteOpt: 'Quote (optional)',
+  where: 'Where did you find it?', both: 'Paste both statements', quoteOpt: 'Quote (optional)',
   hint0: 'Only if you found a passage and decided it does not count (e.g. R3). Otherwise leave empty.', hintC1: 'Nothing to quote for “No”.', hintOpt: 'Optional: the passage you could not decide on.',
   hintQ: 'Copy the sentence from the PDF word for word (up to ~40 words). Choose the PDF and page.',
   words: n => n + ' words. Shorten to the part that answers (~40 words).', tierIs: 'This PDF is tier ',
@@ -294,28 +297,29 @@ en: {
   woU: 'Your answer without the U files (only D0 and D1)?', d0: 'Your answer with only the D0 files?', s3hint: 'Answer as if the other files did not exist. If nothing changes, choose the same answer.',
   adv: 'Advanced: the deciding quote is from a different tier', advHint: 'The form takes the lowest tier among your quotes (U below D1 below D0). Change it only if a quote does not decide the answer.',
   decTier: v => 'Deciding tier: ' + v, autoTier: v => 'Automatic (' + v + ')', noPdf: 'no PDF chosen',
-  why: {'1': 'What is missing for a 2?', NA: 'Why does the question not apply to this tool?', UNCLEAR: 'What makes it impossible to decide?', CONTRADICTION: 'What do the two statements disagree on?'},
-  whyOpt: 'Did a rule decide your answer? (optional)', whyPh: 'One or two sentences. If a rule decided it, name it (e.g. R7).', whyOptPh: 'Only if a rule decided it, e.g. “R3: adjectives only”.',
-  s5: 'Locked documents', s5p: 'Does a saved page list a document you cannot open (needs an account, contract, NDA, purchase or access request) whose title is about this question?',
+  why: {'1': 'What is missing for a 2? With R7, name the AI components that are covered.', NA: 'Why does the question not apply to this tool?', UNCLEAR: 'What makes it impossible to decide?', CONTRADICTION: 'What do the two statements disagree on?'},
+  whyOpt: 'If a rule decided your answer, name it here (the codebook requires it)', whyPh: 'One or two sentences. If a rule decided it, name it (e.g. R7).', whyOptPh: 'E.g. “R9: the provider says no third-party model is used” or “R3: adjectives only”. Also quote here what an item note asks for.',
+  s5: 'Locked documents', s5p: 'Does a saved page list a document you cannot open (needs a customer account, contract, NDA, purchase, licence or provider-approved access, while free self-registration does not count) whose title or listing description names the subject of this question?',
   s5hint: 'Does not change the score (flag G). Use the title on the saved page, not the file list.',
   gLabel: 'The listing from the page (e.g. document title and “Request access”)', gPdf: 'Which PDF shows the listing?', pageEg2: 'e.g. 2',
   noteAdd: 'Note (optional)', notePh: 'E.g. “something seems missing from the pack”. Never information from outside the pack.',
   skip: 'Skip for now', next: 'Next →', still: 'Still needed: ', complete: '✓ Complete', dotOk: ' (complete)', dotInc: ' (not complete)',
   p: {choose: 'choose an answer', copy: 'copy the sentence your answer is based on', both: 'copy both contradicting statements',
     qText: n => 'quote' + n + ': copy the sentence', qDoc: n => 'quote' + n + ': choose the PDF', qWhere: n => 'quote' + n + ': give the page',
-    d0: 'answer the question about D0 files', woU: 'answer the question without U files', just: s => 'write why you chose ' + s,
+    d0: 'answer the question about D0 files', woU: 'answer the question without U files', just: () => 'write a justification',
     gDoc: 'locked document: choose the PDF with the listing', gText: 'locked document: copy the listing text', gWhere: 'locked document: give the page'},
   endT: s => s + ': last step', allDone: n => '✓ All ' + n + ' questions complete.', notDone: n => 'Not complete: ' + n, laterOk: 'You can finish this tool now and come back later.',
   aiQ: s => 'Did you use any AI tool while coding ' + s + '?', aiQd: 'E.g. ChatGPT, Copilot, Gemini or an AI assistant in the PDF reader, for reading, searching, summarising or scoring.',
-  aiWhich: 'Which tool, and what for?', aiThanks: 'Thank you. Your sheet is reported with and without it.',
+  aiWhich: 'Which tool, and what for?', aiThanks: 'Thank you. Agreement will be reported both with and without your sheet.',
   finishT: s => 'Finish ' + s + ' →', timeNote: (a, b) => 'Finishing records the time. Started: ' + a + (b ? ' · finished: ' + b : ''),
   thTool: 'Tool', thQ: 'Questions', thStart: 'Started', thEnd: 'Finished', thAi: 'AI tools', none: 'none',
   step1: '1. Download your answers', dlCsv: 'Download my answers (CSV)',
-  step2pre: adj => ['2. ', 'E-mail the file to ' + adj + ' with the check code that appears here.'],
+  step2pre: adj => ['2. ', 'E-mail the file and the check code that appears here to ' + adj + '.'],
   step2: adj => ['2. ', 'E-mail this file to ' + adj + '. Paste this check code into the e-mail:'],
   step3: ['3. ', 'Do not discuss your answers with other raters before everyone has submitted.'],
   downloaded: 'Downloaded ', draftNote: ' (draft, not for submission).', copyCode: 'Copy the code', copied: 'Copied', copyManual: 'Select the code and copy it',
-  incompl: 'Not everything is complete. Each tool needs all answers, a finish time and the AI tools question. Click a tool above.', draft: 'Download a draft anyway'
+  incompl: 'Not everything is complete. Each tool needs all answers, a finish time and an answer to the AI tools question. Click a tool name above.', draft: 'Download a draft anyway',
+  gConfirm: 'Flag G needs the 3rd quote slot. Quote 3 will be deleted. Continue?', bkConfirm: 'Replace your current answers with the backup?'
 }};
 const L = (k, ...a) => { const v = TXT[LANG][k]; return typeof v === 'function' ? v(...a) : v; };
 const LOC = () => LANG === 'lv' ? 'lv-LV' : 'en-GB';
@@ -370,8 +374,8 @@ function openViewer(t, no, page) {
   const src = pdfPath(t, d) + (V.page ? '#page=' + V.page : '');
   $('#vTab').href = src;
   const box = $('#vSrc'); box.innerHTML = '';
-  box.appendChild(el('div', {}, el('b', {text: d.title}), ' ', el('span', {class: 'tier', text: d.tier})));
-  if (d.url) box.appendChild(el('div', {}, L('vOrig'), el('a', {href: d.url, target: '_blank', rel: 'noopener', text: d.url})));
+  box.appendChild(el('div', {}, el('b', {text: d.title}), ' ', el('span', {class: 'tier', text: d.tier}), d.ver ? ' · ' + d.ver : ''));
+  if (d.url) box.appendChild(el('div', {class: 'small muted'}, L('vOrig'), el('span', {class: 'file', text: d.url})));
   box.appendChild(el('div', {}, rich(L('vHelp', {file: D.folders[t]}))));
   const fr = $('#vFrame'); fr.src = 'about:blank'; setTimeout(() => { fr.src = src; }, 40);
   $('#viewer').hidden = false; document.body.classList.add('vopen');
@@ -413,6 +417,7 @@ function flush() {
 function persist() { if (!saveTimer) saveTimer = setTimeout(flush, 300); }
 window.addEventListener('pagehide', () => { if (saveTimer) { clearTimeout(saveTimer); flush(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) { clearTimeout(saveTimer); flush(); } });
+window.addEventListener('storage', e => { if (S && e.key === key(S.rater, S.mode) && e.newValue) { try { S = normalize(JSON.parse(e.newValue)); render(); } catch (err) { /* ignore */ } } });
 
 /* ---------- logic ---------- */
 function autoTier(t, it) { let best = -1, name = ''; it.q.forEach(q => { const d = q.doc && docOf(t, q.doc); if (d && RANK[d.tier] > best) { best = RANK[d.tier]; name = d.tier; } }); return name; }
@@ -434,7 +439,7 @@ function problems(t, id, it) {
     const n = it.q.length > 1 ? ' ' + (k + 1) : '';
     if (!q.text.trim()) p.push(M.qText(n));
     if (!q.doc) p.push(M.qDoc(n));
-    if (!q.where.trim()) p.push(M.qWhere(n));
+    if (!/\d/.test(q.where)) p.push(M.qWhere(n));
   });
   if (isCtx(id)) return p;
   if (d0Asked(t, id, it) && !it.d0) p.push(M.d0);
@@ -585,7 +590,7 @@ function screenIntro(t) {
   const rows = fl.map(d => {
     const cb = el('input', {type: 'checkbox', onchange: e => { T.skim[d.no] = e.target.checked; persist(); }});
     cb.checked = !!T.skim[d.no];
-    return el('tr', {}, el('td', {}, el('label', {}, cb)), el('td', {}, el('div', {class: 'file', text: d.file}), el('div', {class: 'hint', text: d.title})), el('td', {}, el('span', {class: 'tier', text: d.tier})), el('td', {}, el('button', {class: 'mini', onclick: () => openViewer(t, d.no, '')}, L('open'))));
+    return el('tr', {}, el('td', {}, el('label', {}, cb)), el('td', {}, el('div', {class: 'file', text: d.file}), el('div', {class: 'hint', text: d.title + (d.ver ? ' · ' + d.ver : '')})), el('td', {}, el('span', {class: 'tier', text: d.tier})), el('td', {}, el('button', {class: 'mini', onclick: () => openViewer(t, d.no, '')}, L('open'))));
   });
   navBar([
     prevPos() ? el('button', {onclick: () => { const p = prevPos(); go(p.tool, p.step); }}, L('back')) : null,
@@ -651,12 +656,12 @@ function screenItem(t, id) {
   let n = 1;
   const s1 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), L('yourAnswer')));
   if (id === 'C1') {
-    s1.appendChild(choice(L('yes'), L('c1yes'), it.score === 'yes', () => setScore('yes'), false, 'yes'));
-    s1.appendChild(choice(L('no'), L('c1no'), it.score === 'no', () => setScore('no'), false, 'no'));
+    s1.appendChild(choice(L('yes'), L('c1yes'), it.score === 'yes', () => setScore('yes'), false, L('yes')));
+    s1.appendChild(choice(L('no'), L('c1no'), it.score === 'no', () => setScore('no'), false, L('no')));
   } else if (id === 'C2') {
-    s1.appendChild(choice(L('det'), L('detD'), it.score === 'detects', () => setScore('detects'), false, 'D'));
-    s1.appendChild(choice(L('rec'), L('recD'), it.score === 'recommends', () => setScore('recommends'), false, 'R'));
-    s1.appendChild(choice(L('act'), L('actD'), it.score === 'acts', () => setScore('acts'), false, 'A'));
+    s1.appendChild(choice(L('det'), L('detD'), it.score === 'detects', () => setScore('detects'), false, L('det')[0]));
+    s1.appendChild(choice(L('rec'), L('recD'), it.score === 'recommends', () => setScore('recommends'), false, L('rec')[0]));
+    s1.appendChild(choice(L('act'), L('actD'), it.score === 'acts', () => setScore('acts'), false, L('act')[0]));
   } else {
     s1.appendChild(choice(L('s2'), p.a2, it.score === '2', () => setScore('2'), false, '2'));
     if (p.oneAllowed) s1.appendChild(choice(L('s1'), p.a1, it.score === '1', () => setScore('1'), false, '1'));
@@ -708,7 +713,7 @@ function screenItem(t, id) {
         const s3 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), L('s3')));
         s3.appendChild(el('p', {}, rich(L('s3p', tr, tierText(tr)))));
         const opts = ['2'].concat(p.oneAllowed ? ['1'] : [], ['0'], p.naAllowed ? ['NA'] : [], ['UNCLEAR', 'CONTRADICTION']);
-        const chips = (field, q) => el('div', {}, el('p', {style: 'margin:10px 0 6px'}, el('b', {text: q})), el('div', {class: 'row2'}, opts.map(v => el('button', {class: 'chip' + (it[field] === v ? ' sel' : ''), onclick: () => { it[field] = v; persist(); render(); }}, v))));
+        const chips = (field, q) => el('div', {}, el('p', {style: 'margin:10px 0 6px'}, el('b', {text: q})), el('div', {class: 'row2'}, opts.map(v => el('button', {class: 'chip' + (it[field] === v ? ' sel' : ''), title: ({UNCLEAR: L('sUn'), CONTRADICTION: L('sCo'), NA: L('sNA')})[v] || '', onclick: () => { it[field] = v; persist(); render(); }}, ({UNCLEAR: '?', CONTRADICTION: '≠'})[v] || v))));
         if (woUAsked(t, id, it)) s3.appendChild(chips('woU', L('woU')));
         s3.appendChild(chips('d0', L('d0')));
         s3.appendChild(el('p', {class: 'hint', text: L('s3hint')}));
@@ -729,7 +734,7 @@ function screenItem(t, id) {
       /* step 5: gated */
       const s5 = el('div', {class: 'step'}, el('h3', {}, el('span', {class: 'n', text: n++}), L('s5')),
         el('p', {style: 'margin-top:0', text: L('s5p')}),
-        el('div', {class: 'row2'}, ['no', 'yes'].map(v => el('button', {class: 'chip' + (it.flagG === v ? ' sel' : ''), onclick: () => { it.flagG = v; if (v === 'yes' && it.q.length > 2) it.q = it.q.slice(0, 2); persist(); render(); }}, v === 'no' ? L('no') : L('yes')))),
+        el('div', {class: 'row2'}, ['no', 'yes'].map(v => el('button', {class: 'chip' + (it.flagG === v ? ' sel' : ''), onclick: () => { if (v === 'yes' && it.flagG !== 'yes' && it.q.length > 2 && qFilled(it.q[2]) && !confirm(L('gConfirm'))) return; it.flagG = v; if (v === 'yes' && it.q.length > 2) it.q = it.q.slice(0, 2); persist(); render(); }}, v === 'no' ? L('no') : L('yes')))),
         el('p', {class: 'hint', text: L('s5hint')}));
       if (it.flagG === 'yes') {
         const gsel = el('select', {onchange: e => { it.gated = e.target.value; persist(); render(); }}, el('option', {value: '', text: L('choosePdf')}), files(t).map(f => { const o = el('option', {value: f.no, text: f.file}); if (f.no === it.gated) o.selected = true; return o; }));
@@ -778,7 +783,7 @@ function renderChromeLight() {
 
 function screenEnd(t) {
   const T = S.tools[t], done = toolDone(t), open = IDS.filter(i => itemState(t, i) !== 'ok');
-  const finish = el('button', {class: 'primary', disabled: !T.ai_used || (T.ai_used === 'yes' && !T.ai_tools.trim()), onclick: () => { T.end = new Date().toISOString(); const q = nextPos(); go(q.tool, q.step); }}, L('finishT', toolShort(t)));
+  const finish = el('button', {class: 'primary', disabled: !T.ai_used || (T.ai_used === 'yes' && !T.ai_tools.trim()), onclick: () => { if (!T.end && toolDone(t) === IDS.length) T.end = new Date().toISOString(); const q = nextPos(); go(q.tool, q.step); }}, L('finishT', toolShort(t)));
   const upd = () => { finish.disabled = !T.ai_used || (T.ai_used === 'yes' && !T.ai_tools.trim()); };
   const aiBox = el('div', {}, T.ai_used === 'yes' ? el('div', {class: 'qbox'}, el('label', {text: L('aiWhich')}), el('textarea', {value: T.ai_tools, oninput: e => { T.ai_tools = e.target.value; upd(); soft(); }}), el('p', {class: 'hint', text: L('aiThanks')})) : null);
   navBar([el('button', {onclick: () => { const q = prevPos(); go(q.tool, q.step); }}, '←'), el('span', {class: 'status'}), finish]);
@@ -814,7 +819,7 @@ function buildCsv() {
       lines.push(COLS.map(c => csvCell(row[c])).join(','));
     });
   });
-  return lines.join('\r\n') + '\r\n';
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
 }
 
 /* SHA-256: Web Crypto, with a small fallback for browsers that block it on local files */
@@ -848,6 +853,7 @@ function download(name, text, type) {
   const a = el('a', {href: URL.createObjectURL(new Blob([text], {type})), download: name});
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
+let LASTCODE = null;
 const stamp = () => new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
 
 function screenDone() {
@@ -858,13 +864,20 @@ function screenDone() {
     const csv = buildCsv(), name = 'coding_' + S.rater + '_' + S.mode + (draft ? '_DRAFT' : '') + '_' + stamp() + '.csv';
     download(name, csv, 'text/csv');
     const h = await sha256(csv);
+    LASTCODE = {name, h, draft, csv};
+    showCode();
+  };
+  const showCode = () => {
+    if (!LASTCODE) return;
+    const {name, h, draft} = LASTCODE;
     shaBox.innerHTML = '';
     shaBox.appendChild(el('div', {}, el('p', {}, L('downloaded'), el('span', {class: 'file', text: name}), draft ? L('draftNote') : '.'),
       draft ? null : el('p', {}, el('b', {text: L('step2', ADJ())[0]}), L('step2', ADJ())[1]),
       draft ? null : el('code', {class: 'sha', id: 'shaCode', text: h}),
-      draft ? null : el('p', {}, el('button', {onclick: e => { try { navigator.clipboard.writeText(h); e.target.textContent = L('copied'); } catch (err) { e.target.textContent = L('copyManual'); } }}, L('copyCode'))),
+      draft ? null : el('p', {}, el('button', {onclick: e => { const b = e.target; try { navigator.clipboard.writeText(h).then(() => { b.textContent = L('copied'); }, () => { b.textContent = L('copyManual'); }); } catch (err) { b.textContent = L('copyManual'); } }}, L('copyCode'))),
       draft ? null : el('p', {}, el('b', {text: L('step3')[0]}), L('step3')[1])));
   };
+  if (LASTCODE && (LASTCODE.draft || all) && LASTCODE.csv === buildCsv()) showCode();
   return el('div', {},
     el('h1', {text: L('finMain')}),
     el('div', {class: 'card'}, el('div', {class: 'tw'}, el('table', {},
@@ -899,9 +912,11 @@ $('#bUp').addEventListener('click', () => $('#fileIn').click());
 $('#fileIn').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
-    const st = JSON.parse(await f.text());
-    if (st.format !== 'enase-coding-sheet' || !st.tools || !st.rater || st.mode !== MODE) throw new Error(L('bkBad'));
-    S = normalize(st); persist(); $('#backup').hidden = true; render(true);
+    let st = null;
+    try { st = JSON.parse(await f.text()); } catch (pe) { throw new Error(L('bkBad')); }
+    if (!st || st.format !== 'enase-coding-sheet' || !st.tools || !st.rater || st.mode !== MODE) throw new Error(L('bkBad'));
+    if (S && !confirm(L('bkConfirm'))) { e.target.value = ''; return; }
+    S = normalize(st); LASTCODE = null; persist(); $('#backup').hidden = true; render(true);
   } catch (err) { $('#backupMsg').textContent = L('bkFail') + err.message; if ($('#backup').hidden) alert(L('bkFail') + err.message); }
   e.target.value = '';
 });

@@ -85,7 +85,7 @@ D["keywords"] = kw
 D["folders"] = {"T1": "T1_Slips", "T2": "T2_Malcolm", "T3": "T3_SecurityOnion", "T4": "T4_AkamaiGuardicore",
                 "T5": "T5_ExtraHop", "T6": "T6_Darktrace"}
 D["short"] = {"T1": "Slips", "T2": "Malcolm", "T3": "Security Onion", "T4": "Akamai Guardicore", "T5": "ExtraHop", "T6": "Darktrace"}
-D["adjudicator"] = "the adjudicator" if ANON else "the adjudicator, [name removed for review]"
+D["adjudicator"] = "the adjudicator" if ANON else "the adjudicator, Assoc. Prof., Dr. sc. ing. Ērika Nazaruka"
 for t, docs in D["docs"].items():
     for d in docs:
         assert d["access"] in ("PUBLIC", "GATED", "FREE-REG", "NOT AVAILABLE"), d
@@ -126,7 +126,7 @@ for c, l in zip(D["components"], LV["components"]):
     c["lv"] = l
 D["pdf_base"] = PDF_BASE
 D["rules_short"] = {k: open(f"{HERE}/rules_{k}.html", encoding="utf-8").read() for k in ("lv", "en")}
-D["adjudicator_lv"] = "koordinatoram" if ANON else "[vārds izņemts recenzijai]"
+D["adjudicator_lv"] = "koordinatoram" if ANON else "asoc. prof., Dr. sc. ing. Ērikai Nazarukai"
 
 data = json.dumps(D, ensure_ascii=False)
 assert "</script" not in data.lower()

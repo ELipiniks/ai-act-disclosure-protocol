@@ -2,41 +2,43 @@
 <div class="tw"><table>
 <tr><th>2</th><td><b>Described.</b> Every element of the item's “2” is present, with concrete content a reader could check or act on.</td></tr>
 <tr><th>1</th><td><b>Partly.</b> An element of “2” is missing, or it is only asserted without concrete content.</td></tr>
-<tr><th>0</th><td><b>Not found.</b> After searching, nothing qualifies (R13).</td></tr>
+<tr><th>0</th><td><b>Not found.</b> After searching, nothing qualifies under the item's “2” or “1” (R13).</td></tr>
 <tr><th>NA</th><td><b>Not applicable.</b> Only if the item allows NA and its condition holds (R8).</td></tr>
 <tr><th>?</th><td><b>Cannot decide.</b> Text exists, but even with the rules you cannot tell whether it answers. Rarely. Say why.</td></tr>
-<tr><th>≠</th><td><b>Contradiction.</b> Two provider statements cannot both be true for the same AI part, version and mode (R5). Quote both.</td></tr>
+<tr><th>≠</th><td><b>Contradiction.</b> Two provider statements cannot both be true for the same AI component, version and mode (R5). Quote both.</td></tr>
 </table></div>
-<p class="small">NA, ? and ≠ are not numbers. They are left out of totals and reported separately.</p>
+<p class="small">NA, ? and ≠ are not numbers. They are left out of totals and reported separately. An item is one question of the form.</p>
 
 <h3>Rules</h3>
 <div class="tw"><table>
-<tr><th>R1</th><td><b>No quote, no point.</b> 2, 1 and NA need a verbatim quote (up to ~40 words, at most 3), the PDF and the page. Without a quote the score is 0.</td></tr>
-<tr><th>R2</th><td><b>It must be about the AI.</b> Only information about the listed AI parts counts. Another feature does not count. Whole-product information that does not name the AI part gives at most 1. Exception: G1.1 to G1.4, G7.1 and G8.5 accept whole-product information for 2.</td></tr>
-<tr><th>R3</th><td><b>Adjectives are not content.</b> “highly accurate”, “explainable”, “self-learning” without a mechanism, number, procedure or example never give 2. Unless the item says otherwise, they give 0. Brand names (“Self-Learning AI”) are adjectives. A technique name (“unsupervised machine learning”, “LLM”) is not.</td></tr>
-<tr><th>R4</th><td><b>Part is not whole.</b> If the information covers one sub-model but the AI part's output also depends on others, at most 1.</td></tr>
-<tr><th>R5</th><td><b>Contradiction.</b> Only when both cannot be true for the same AI part, version and mode. Different modes or configurations: R4 and R7. A newer version: R11.</td></tr>
+<tr><th>R1</th><td><b>No quote, no point.</b> 2, 1 and NA need a verbatim quote (each up to ~40 words, at most 3 quotes), the PDF and the page. Without a quote the score is 0.</td></tr>
+<tr><th>R2</th><td><b>It must be about the AI.</b> Only information about the listed AI components counts. Another feature does not count. Whole-product information that necessarily includes the AI component without naming it (“all events are logged”) gives at most 1. Exception: G1.1 to G1.4, G7.1 and G8.5 accept whole-product information for 2.</td></tr>
+<tr><th>R3</th><td><b>Adjectives are not content.</b> “highly accurate”, “explainable”, “self-learning” without a mechanism, number, procedure or example never give 2. Unless the item says otherwise, they give 0. Brand names (“Self-Learning AI”) count as adjectives. A technique name (“unsupervised machine learning”, “LLM”) is not an adjective.</td></tr>
+<tr><th>R4</th><td><b>Part is not whole.</b> If the information covers one sub-model but the AI component's output also depends on others, at most 1. Product-level items (R2) are exempt.</td></tr>
+<tr><th>R5</th><td><b>Contradiction.</b> Only when both statements cannot be true for the same AI component, version and mode. Different modes or configurations: R4 and R7. A newer version: R11.</td></tr>
 <tr><th>R6</th><td><b>A keyword is not evidence.</b> The passage must mean what the item asks.</td></tr>
-<tr><th>R7</th><td><b>Several AI parts.</b> 2 only if the item's “2” holds for every part. If for some, give 1 and name them in the justification. Product-level items (R2) are exempt.</td></tr>
-<tr><th>R8</th><td><b>NA needs a reason.</b> Only if the item allows NA and the condition holds. G3.3: quote the provider. G3.2: read the AI parts list. If unsure, treat the item as applicable.</td></tr>
-<tr><th>R9</th><td><b>A clear “no” is disclosure.</b> If the “no” answers the whole item, 2. If the item has several elements, the “no” covers only its own element. If the item asks for a measure, test or document (G4.4, G7.2, G7.3, G8.1 to G8.4) and the provider says there is none or it was not tested, 1. G3.3 “the model does not change” is NA.</td></tr>
+<tr><th>R7</th><td><b>Several AI components.</b> 2 only if the item's “2” holds for every component. If for some, give 1 and name them in the justification. Product-level items (R2) are exempt.</td></tr>
+<tr><th>R8</th><td><b>NA needs a reason.</b> Only if the item allows NA and the condition holds. G3.3: quote the provider. G3.2: read the AI component list. If unsure, treat the item as applicable.</td></tr>
+<tr><th>R9</th><td><b>A clear “no” is disclosure.</b> If the “no” answers the whole item, 2. If the item has several elements, the “no” covers only its own element. If the item asks for a measure, test or document (G4.4, G7.2, G7.3, G8.1 to G8.4) and the provider says there is none or it was not tested, 1. G3.3 “the model does not change” is NA. Write “R9” in the justification.</td></tr>
 <tr><th>R10</th><td><b>One passage, many items.</b> Allowed. Score each item on its own “2”.</td></tr>
-<tr><th>R11</th><td><b>Versions.</b> If PDFs about different versions disagree, the newer one wins. Use an older one only if no newer one covers the item, and say so in the justification.</td></tr>
+<tr><th>R11</th><td><b>Versions.</b> If PDFs about different versions disagree, this is not a contradiction: the newer one wins. Use an older one only if no newer one covers the item, and say so in the justification. The version or date is in the PDF itself and, where the page shows one, in the PDF title in the form.</td></tr>
 <tr><th>R12</th><td><b>Figures and tables.</b> Count if the text is readable. Quote the text. A figure without text is cited as “figure: file, page, caption” and described in the justification. Videos do not count.</td></tr>
 <tr><th>R13</th><td><b>Not found means 0.</b> Do not raise or lower a score because of what you expect from such a provider.</td></tr>
 </table></div>
+<p class="small">If a rule decided the score, write its number in the justification (e.g. “R3: adjectives only”). The codebook requires it.</p>
 
 <h3>Sources</h3>
 <div class="tw"><table>
 <tr><th>D0</th><td>Official product documentation (documentation site, guides, README, release notes).</td></tr>
 <tr><th>D1</th><td>Other material the provider published (product pages, datasheets, blogs, open trust pages, the provider's papers, patents).</td></tr>
-<tr><th>U</th><td>Documentation of a third-party part that the provider's D0 or D1 links to as the description of its AI part.</td></tr>
+<tr><th>U</th><td>Documentation of an upstream (third-party) component that the provider's D0 or D1 links to as the description of its AI component.</td></tr>
 </table></div>
 <p class="small">The tier of every PDF is fixed. Not counted: source code and configuration files, locked documents (flag G), your own knowledge of the tool.</p>
 
 <h3>Flag G (locked document)</h3>
-<p>If a saved provider page lists a document you cannot open without an account, contract, NDA, purchase or an access request the provider must approve, and its title matches the item, set G. G never changes the score. Free self-registration is not G.</p>
+<p>If a saved provider page lists a document you cannot open without a customer or company account, a contract, an NDA, a purchase, a licence or an access request the provider must approve, and the document's title or listing description names the subject of the item, set G. Quote the listing and choose the page that shows it. G never changes the score. Free self-registration is not G. Do not use titles from the file list.</p>
 
 <h3>How to search</h3>
-<p>For each tool, open every PDF and read its headings. Then for each item search with the keywords (Ctrl+F or Cmd+F) and read the passages you find. Score every item for every tool. No time limit.</p>
-<p class="small">G8.1, G8.2 and G8.3 are coded as usual. 0 is expected there, and they are reported separately. The deployer is the organisation that uses the tool.</p>
+<p>For each tool, open every PDF and read its headings. Then for each item search with the keywords (Ctrl+F or Cmd+F, click inside the PDF first) and read the passages you find. Score every item for every tool. No time limit.</p>
+<p class="small">G8.1, G8.2 and G8.3 are coded as usual. 0 is expected there, and they are reported separately.</p>
+<p class="small">Terms: the deployer is the organisation that uses the tool (AI Act Art. 3(4)). “AI component” in the items means each AI component in the tool's list.</p>

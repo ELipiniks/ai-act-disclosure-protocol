@@ -6,26 +6,28 @@ Version 1.1, 27 October 2026. Author line removed for anonymous review.
 
 **What you measure.** For each tool you decide how much of the information that the EU AI Act requires for high-risk AI systems is disclosed in material the provider has made public. You measure **disclosure**, not compliance. A score of 0 means the information is not disclosed in the evidence pack. It does not mean the provider breaks the law.
 
-**Legal basis.** Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744, consolidated version of 27 July 2026. The items in sections 6 to 9 are derived from Annex IV points 1 to 9, Article 13(3), and the related duties in Articles 12, 14 and 15. Three provisions are excluded: one concerns physical products, one concerns performance for specific persons or groups, and one concerns remote biometric identification.
+**Legal basis.** Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744, consolidated version of 27 July 2026. The items in sections 6 to 9 are derived from Annex IV points 1 to 9, Article 13(3), and the related duties in Articles 12, 14 and 15. Four provisions are excluded: Annex IV 1(f) (photographs of physical products), Art. 13(3)(b)(v) with the related part of Annex IV 3 (performance for specific persons or groups), and Art. 12(3) and Art. 14(5) (both specific to remote biometric identification).
 
-**Unit of analysis.** The AI system as marketed: one product or one separately marketed module, together with all AI components it contains. Included are all AI components that work on security data or traffic, including assistants built into the product. Excluded are help or documentation chatbots on the provider's website that do not access the deployer's data. Each tool is coded as a whole over the components in its frozen component list (below, and rule R7).
+**Unit of analysis.** The AI system as marketed: one product or one separately marketed module, together with all AI components it contains. Included are all AI components that work on security data or traffic, including assistants built into the product. Excluded are help or documentation chatbots on the provider's website that do not access the deployer's data. Each tool is coded as a whole over the components in its frozen component list (below, and rule R7). The deployer is the organisation that uses the tool (AI Act Art. 3(4)).
 
 **Tools.**
 
-| # | Tool | Provider | Role in the study |
+| # | Tool | Provider | Autonomy level, frame and licence |
 | --- | --- | --- | --- |
-| T1 | Slips | Stratosphere Laboratory, CTU Prague | sample, K1a, open source |
-| T2 | Malcolm (OpenSearch Anomaly Detection) | Idaho National Laboratory, CISA | sample, K2, open source |
-| T3 | Security Onion Assistant | Security Onion Solutions | sample, K1b, open-source stratum (GitHub). Licence: source-available (Elastic License 2.0), not open source. The Assistant needs a Pro licence |
-| T4 | Akamai Guardicore Segmentation (AI features) | Akamai Technologies | sample, K1b, commercial |
-| T5 | ExtraHop RevealX | ExtraHop | sample, K2, commercial |
-| T6 | Darktrace / NETWORK (marketed as HYBRID NETWORK) with Autonomous Response | Darktrace | sample, K1a, commercial |
+| T1 | Slips | Stratosphere Laboratory, CTU Prague | K1a, GitHub frame, open source |
+| T2 | Malcolm (OpenSearch Anomaly Detection) | Idaho National Laboratory, CISA | K2, GitHub frame, open source |
+| T3 | Security Onion Assistant | Security Onion Solutions | K1b, GitHub frame. Licence: source-available (Elastic License 2.0), not open source. The Assistant needs a Pro licence |
+| T4 | Akamai Guardicore Segmentation (AI features) | Akamai Technologies | K1b, Gartner frame, proprietary |
+| T5 | ExtraHop RevealX | ExtraHop | K2, Gartner frame, proprietary |
+| T6 | Darktrace / NETWORK (marketed as HYBRID NETWORK) with Autonomous Response | Darktrace | K1a, Gartner frame, proprietary |
 
-**AI components per tool.** The pack builder freezes this list together with the evidence pack on 30 October 2026. Raters do not add or remove components. Rules R2, R4, R7 and R8 and the autonomy variants of items G4.4, G6.1, G6.5 and G6.6 refer to it.
+K1a, K1b and K2 are the autonomy levels used to select the tools (acts, recommends, detects). The GitHub frame and the Gartner frame are the two population frames.
+
+**AI components per tool.** The pack builder freezes this list together with the evidence pack before independent coding. Raters do not add or remove components. Rules R2, R4, R7 and R8, item G2.1 and the autonomy variants of items G4.4, G6.1, G6.5 and G6.6 refer to it.
 
 - Autonomy: **acts** means the output triggers an action without per-action human approval. **Recommends** means the output proposes an action that a human approves. **Detects** means the output is an alert, score, label, answer or explanation only.
 - Learns from data: **yes** when a model of the component is trained, fine-tuned or fitted on data by anyone (the provider, a third party or the component itself in the deployer's environment). **No** when the component consists of rules or fixed thresholds only.
-- Status: confirmed against the saved pack on 27.10.2026.
+- Status: confirmed against the saved pack on 27.10.2026. T6-01 was saved again on 28.10.2026 and checked again.
 
 | Tool | Component | What it does | Autonomy | Learns from data | Supporting doc\_no |
 | --- | --- | --- | --- | --- | --- |
@@ -47,15 +49,15 @@ Version 1.1, 27 October 2026. Author line removed for anonymous review.
 | T6 | Autonomous Response | takes containment actions, autonomously or after human confirmation | acts | yes (powered by the Self-Learning AI models, T6-16) | T6-02, T6-03, T6-16 |
 | T6 | Cyber AI Analyst | investigates and summarises incidents | detects | yes (powered by the Self-Learning AI models, T6-16, and a proprietary LLM, T6-05) | T6-01, T6-03, T6-07, T6-16, T6-05 |
 
-**Status.** Version 1.1 is the version used for coding. It is frozen before independent coding. The freeze record gives the date, the document revision number and the SHA-256 hash of the exported PDF, and the PDF is sent to all raters and the adjudicator before independent coding starts. Nothing changes during independent coding. A problem found then is logged for a later version and does not change any code.
+**Status.** Version 1.1 is the version used for coding. It is frozen before independent coding. The freeze record gives the date, the document revision number and the SHA-256 hash of the exported PDF. The PDF is part of the coding package that the raters and the adjudicator receive before independent coding starts. Nothing changes during independent coding. A problem found then is logged for a later version and does not change any code.
 
 ## 2. Procedure for raters
 
-**Step 1. Read the codebook.** Read sections 1 to 5 in full before you look at any tool. Keep sections 6 to 9 open while coding.
+**Step 1. Read the codebook.** Read sections 1 to 5 of this codebook (the PDF in the coding package) once before you look at any tool. The rater form shows the items of sections 6 to 9 and, under Rules, a short summary and the text of section 2 step 4 and sections 3 to 5. Where the summary and the codebook differ, the codebook decides.
 
-**Step 2. Receive the evidence pack.** The pack builder (the codebook author) prepares the evidence pack, the manifest and the AI component list (section 1) and freezes them on 30 October 2026, before independent coding. For each tool you receive a folder with frozen copies of the provider's public pages and files (PDF), the component list and a manifest. The manifest lists for every file its number (doc\_no), file name, URL, the tier pre-assigned by the pack builder (D0, D1 or U, section 3), the access (PUBLIC, FREE-REG for free self-registration, GATED), the version or date shown on the page, the date saved and the SHA-256 hash. Gated documents (flag G, section 3) are listed but not saved. The source code archives of the open-source tools are kept for reproducibility and are not part of the pack.
+**Step 2. Receive the evidence pack.** The pack builder (the codebook author) prepares the evidence pack, the manifest and the AI component list (section 1) and freezes them before independent coding. For each tool you receive a folder with frozen copies of the provider's public pages and files (PDF). The component list is shown in the rater form, and the manifest is in the folder atsaucei/. The manifest lists for every file its number (doc\_no), file name, URL, the tier pre-assigned by the pack builder (D0, D1 or U, section 3), the access (PUBLIC, FREE-REG for free self-registration, GATED, NOT AVAILABLE for a listed document that could no longer be saved), the version or date shown on the page where the page shows one, the date saved and the SHA-256 hash. Gated documents (flag G, section 3) are listed but not saved. The source code archives of the open-source tools are kept for reproducibility and are not part of the pack.
 
-**Step 3. Use the rater form.** Code in the rater form. It shows each item with its anchors, opens sections 4 and 5 under Rules, and shows the PDFs next to the item.
+**Step 3. Use the rater form.** Code in the rater form. It shows each item with its anchors, opens sections 3, 4 and 5 under Rules, and shows the PDFs next to the item. The form writes the columns of section 10. Where sections 2 to 5 name a column, use the matching form field.
 
 **Step 4. Independent coding.** Each rater codes T1 to T6 alone.
 
@@ -68,17 +70,17 @@ Version 1.1, 27 October 2026. Author line removed for anonymous review.
 
 **Step 5. Submit.** E-mail your completed coding sheet (section 10) to the adjudicator, who coordinates the submissions. The adjudicator forwards the sheets only after all sheets have arrived. Agreement is then computed on the submitted sheets before any discussion.
 
-**Step 6. Reconciliation (in writing).** Disagreements are resolved by the procedure in section 10: each rater may change own disputed cells once after seeing the other raters' codes and quotes, then a strict majority decides, then the adjudicator. Every change is logged (section 10). The agreement reported in the paper is the agreement before reconciliation.
+**Step 6. Reconciliation (in writing).** Disagreements are resolved by the procedure in section 10: each rater may change each of their own disputed cells once after seeing the other raters' codes and quotes, then a strict majority decides, then the adjudicator. Every change is logged (section 10). The agreement reported in the paper is the agreement before reconciliation.
 
 **What you record for each tool and item:** score, flags, source tier, verbatim quotes with their locations, and a short justification when the score is 1, NA, UNCLEAR or CONTRADICTION, or when a rule decided the score. Details are in section 10.
 
 ## 3. Sources and tiers
 
-**Main rule.** Anything the provider has published and anyone can read without identifying themselves counts as disclosure. For every quote you record the tier it comes from.
+**Main rule.** Anything the provider has published that any individual can read without a customer relationship counts as disclosure. Free self-registration is allowed (flag G below). For every quote you record the tier it comes from.
 
 | Tier | What it is | Counts as disclosure? | Examples |
 | --- | --- | --- | --- |
-| D0 | The provider's official product documentation: documentation site, user and admin guides, README and docs/ folder of the repository, model cards, release notes inside the documentation | yes | a readthedocs site, a vendor documentation portal, a repository README |
+| D0 | The provider's official product documentation: documentation site, user and admin guides, README and docs/ folder of the repository, model cards, release notes inside the documentation | yes | a readthedocs site, a provider documentation portal, a repository README |
 | D1 | Anything else the provider itself has published: product pages, whitepapers, datasheets, blog and release announcements, trust or transparency pages that are open, peer-reviewed papers and preprints by the provider's own authors, patents assigned to the provider, slides and talks published by the provider, reports the provider commissioned and published | yes | the provider's own papers, patents, release posts, an AI transparency datasheet |
 | U | Documentation of an upstream component that is not published by the provider, but that the provider's own D0 or D1 material links to as the description of its AI component | yes. Results are also reported without U | an open-source library's documentation linked from the tool's documentation |
 | E | Material written by someone other than the provider: independent papers, press articles (also when they quote the provider's staff), analyst reports, vulnerability databases | no. Not collected and not used | an independent benchmark, a press article |
@@ -94,7 +96,7 @@ The tier of every file is pre-assigned in the manifest. Use that tier.
 **Flag G (gated).** A provider document is gated when you can see that it exists (its title, a listing or a link), but reading it requires any of the following: a customer account, a contract or a company account, an access request that the provider must approve, a non-disclosure agreement, a purchase or a licence. Free self-registration that any individual can complete (an account or a download form) does not make a document gated: the document goes into the evidence pack with access FREE-REG in the manifest. A page with only a cookie banner is not gated.
 
 - You do not code the content of gated documents. You code the item on the public material.
-- You add the flag G to an item when a saved provider page in the pack lists a gated document whose title or listing description names the subject of that item. Quote the listing and give that page's doc\_no in the gated\_doc column. Do not use titles from the manifest. Examples: “ISO 42001 Statement of Applicability” names standards (G8.5) and risk management (G8.2). “Customer portal technical guides” without further description names no item, so it is recorded only in the notes.
+- You add the flag G to an item when a saved provider page in the pack lists a gated document whose title or listing description names the subject of that item. Quote the listing and give that page's doc\_no in the gated\_doc column. Do not use titles from the manifest. Examples: a listing “ISO/IEC 42001 Statement of Applicability” names a standard (G8.5). A listing “AI risk assessment” names risk management (G8.2). “Customer portal technical guides” without further description names no item, so it is recorded only in the notes.
 - G never raises a score. It shows that the information probably exists but is not available to an ordinary reader.
 
 **Upstream documentation (tier U).** Counts only when the provider's D0 or D1 material contains a direct link or explicit reference to that upstream page or document as describing the AI component, and the page is in the evidence pack. General statements such as “based on OpenSearch” without a link do not open tier U.
@@ -116,7 +118,7 @@ The tier of every file is pre-assigned in the manifest. Use that tier.
 
 ## 4. Scores and flags
 
-Every item gets exactly one **score**. It can also get one or more **flags**.
+Every item gets exactly one **score**. It can also get **flag G**.
 
 **Scores.**
 
@@ -124,7 +126,7 @@ Every item gets exactly one **score**. It can also get one or more **flags**.
 | --- | --- | --- |
 | 2 | Described | The evidence pack contains the information the item asks for, with concrete content that a reader could check or act on. All elements listed in the item's anchor for 2 are present. |
 | 1 | Partly described | The information is mentioned, but at least one element of the anchor for 2 is missing, or it is only asserted without concrete content. |
-| 0 | Not disclosed | After the procedure in section 2, step 4, the evidence pack contains no information that qualifies under the item's anchor (R13). |
+| 0 | Not disclosed | After the procedure in section 2, step 4, the evidence pack contains no information that qualifies under the item's anchors for 2 or 1 (R13). |
 | NA | Not applicable | The item cannot apply to this tool and the condition stated in the item holds (rule R8). Each item lists when NA is allowed. If an item says “NA: never”, do not use it. |
 | UNCLEAR | Cannot decide | Text exists, but you cannot tell whether it answers the item, even after applying the rules. Write why in the justification. Use it rarely. |
 | CONTRADICTION | Contradicting disclosure | Two provider statements in the pack cannot both be true for the same component, version and mode (rule R5). Quote both. |
@@ -173,7 +175,7 @@ These rules apply to every item. Item anchors in sections 6 to 9 add to them but
 
 **R10. One passage, many items.** The same passage may answer several items. Code each item on its own anchor.
 
-**R11. Versions.** The manifest shows the version or date of each file. When pack documents that describe different versions disagree, apply R5: the newer version wins. Use a document about an older version only if no newer document covers the item, and say so in the justification.
+**R11. Versions.** Read the version or date from the document itself. The manifest column version\_or\_date gives it where the page shows one, and the rater form shows it with the document title. When pack documents that describe different versions disagree, this is not a contradiction (R5): the newer version wins. Use a document about an older version only if no newer document covers the item, and say so in the justification.
 
 **R12. Figures and tables.** Text in figures, tables and captions counts if it is readable in the evidence pack. Quote the text. A figure without readable text is cited as “figure: file, page, caption” and described in the justification. Videos are not part of the evidence pack and are not coded.
 
@@ -343,7 +345,7 @@ Each item gives the question, its legal basis, whether it is a product-level ite
 - Question: Do the records let a deployer reconstruct when and why the AI acted?
 - 2: the described record content includes, for each AI output or action, the time, the affected entity, the output or action and the evidence, score or reason behind it.
 - 1: only some of these fields, or a statement that logs support investigation without listing their content.
-- Note: the list of fields is an own operationalisation. Art. 12(2) states purposes, not fields.
+- Note: the list of fields is our own operationalisation. Art. 12(2) states purposes, not fields.
 - NA: never.
 
 ### G6. How a human understands and intervenes
@@ -476,7 +478,7 @@ G8.1, G8.2 and G8.3 are documents that the law expects to be kept for authoritie
 
 ### Coding sheet
 
-Each rater fills one sheet (CSV) with one row per tool and item: 6 tools × 35 items, plus rows for C1 and C2 for each tool. Columns:
+Each rater fills one sheet (CSV, UTF-8 with a byte order mark) with one row per tool and item: 6 tools × 35 items, plus rows for C1 and C2 for each tool. Columns:
 
 | Column | Content |
 | --- | --- |
@@ -486,10 +488,10 @@ Each rater fills one sheet (CSV) with one row per tool and item: 6 tools × 35 i
 | item\_label | short item name, prefilled |
 | score | 2, 1, 0, NA, UNCLEAR or CONTRADICTION. For C1: yes or no. For C2: detects, recommends or acts. Never empty |
 | flag\_G | 1 if flag G applies, otherwise empty |
-| gated\_doc | doc\_no of the saved page whose listing names the gated document, when flag\_G is 1 |
-| tier | tier of the quote that decides the score: D0, D1 or U. When a 2 needs quotes from several tiers, the lowest of them (U below D1 below D0) |
-| score\_D0\_only | the score you would give from D0 material alone. Filled in every row. Equal to score when a D0 quote decides |
-| score\_without\_U | the score you would give without tier U material. Filled in every row. Equal to score when no U quote decides |
+| gated\_doc | doc\_no of the saved page whose listing names the gated document, when flag\_G is 1. The quote of the listing is written in the last used quote column with this page as its location, so the cell then has at most two evidence quotes |
+| tier | tier of the quote that decides the score: D0, D1 or U. When the score rests on quotes from several tiers, the lowest of them (U below D1 below D0). Empty when there is no quote |
+| score\_D0\_only | the score you would give from D0 material alone. Filled in every G row, empty for C1 and C2. Equal to score when a D0 quote decides |
+| score\_without\_U | the score you would give without tier U material. Filled in every G row, empty for C1 and C2. Equal to score when no U quote decides |
 | quote\_1, location\_1 | verbatim quote and where it is (doc\_no, page, heading or line). For C1 and C2 the supporting quote |
 | quote\_2, location\_2 | optional second quote, required for CONTRADICTION |
 | quote\_3, location\_3 | optional third quote |
@@ -502,12 +504,12 @@ Each rater fills one sheet (CSV) with one row per tool and item: 6 tools × 35 i
 
 1. The adjudicator forwards the sheets after all have arrived, and agreement is computed on them before any discussion. No code is changed after agreement has been computed, except through the steps below.
 2. Cells where all raters gave the same code are final.
-3. For every other cell, each rater receives a list of own cells that are not unanimous, with the other raters' codes, quotes and locations, without names. Each rater may change each listed cell once and gives a reason, for example a passage the rater missed. The adjudicator forwards the answers only after all have arrived.
+3. For every other cell, each rater receives a list of their own cells that are not unanimous, with the other raters' codes, quotes and locations, without names. Each rater may change each listed cell once and gives a reason, for example a passage the rater missed. The adjudicator forwards the answers only after all have arrived.
 4. Cells that are unanimous after this round are final. There is no meeting.
 5. Otherwise a strict majority decides.
 6. If there is no majority, the adjudicator named before coding decides. The adjudicator is not a rater, chooses only among the codes the raters proposed, and sees the quotes but not who proposed which code. The codebook author has no casting vote.
 7. Only if the adjudicator cannot choose (for example, is unavailable) is a cell reported as unresolved. The results are then shown with its lowest and its highest proposed code.
-8. Every change is logged: tool, item, rater, old code, new code, step (3 to 6), reason (missed passage, misread anchor, unclear rule) and the rule number. Unclear rules found here go to the change log for the next version. The share of changed cells and the share of changes between adjacent codes are reported.
+8. Every change is logged: tool, item, rater, old code, new code, step (3 to 6), reason (missed passage, misread anchor, unclear rule) and the rule number. Unclear rules found here are logged for a later version. The share of changed cells and the share of changes between adjacent codes are reported.
 
 With only two raters: steps 1 to 4 as above, then the adjudicator (step 6). There is no majority step.
 
@@ -518,7 +520,7 @@ With only two raters: steps 1 to 4 as above, then the adjudicator (step 6). Ther
 - Units: tool × item, 210 units. Scores 0, 1, 2 are ordinal. NA, UNCLEAR and CONTRADICTION are treated as missing values and reported as counts. The number of CONTRADICTION codes per tool is reported as a finding.
 - Primary measure: Krippendorff's α with the ordinal metric, computed on the codes before reconciliation, with a 95% confidence interval from a nonparametric percentile bootstrap over units.
 - α ≥ 0.800 is treated as reliable. The threshold applies to the point estimate, and the interval is reported alongside.
-- Robustness: Gwet's AC1, because many codes are expected to be 0 and κ-type measures can then be low despite high agreement. Raw percent agreement is reported alongside.
+- Robustness: Gwet's AC1, because many codes are expected to be 0 and κ-type measures can then be low despite high agreement. Raw percent agreement (the mean pairwise exact agreement) is reported alongside.
 - Granularity: per group G1 to G8, per tool and pooled. Per item only counts are reported (below).
 - Rater subsets: agreement among all raters, and among the raters other than the codebook author.
 - Sensitivity: disclosure results with all tiers, without tier U (score\_without\_U) and with D0 only (score\_D0\_only), and a binary version (score ≥ 1 versus 0) for comparison with binary indices such as FMTI.

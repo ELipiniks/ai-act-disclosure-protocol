@@ -245,7 +245,7 @@
     "Question: Do the records let a deployer reconstruct when and why the AI acted?",
     "2: the described record content includes, for each AI output or action, the time, the affected entity, the output or action and the evidence, score or reason behind it.",
     "1: only some of these fields, or a statement that logs support investigation without listing their content.",
-    "Note: the list of fields is an own operationalisation. Art. 12(2) states purposes, not fields.",
+    "Note: the list of fields is our own operationalisation. Art. 12(2) states purposes, not fields.",
     "NA: never."
    ]
   },
@@ -766,7 +766,8 @@
     "tier": "U",
     "access": "PUBLIC",
     "file": "t2-05_opensearch-ad-index.pdf",
-    "url": "https://docs.opensearch.org/latest/observing-your-data/ad/index/"
+    "url": "https://docs.opensearch.org/latest/observing-your-data/ad/index/",
+    "ver": "OpenSearch docs 3.9"
    },
    {
     "no": "T2-06",
@@ -1050,7 +1051,8 @@
     "tier": "D1",
     "access": "PUBLIC",
     "file": "t4-16_ai-trust-transparency.pdf",
-    "url": "https://trust.akamai.com/"
+    "url": "https://trust.akamai.com/",
+    "ver": "2026-10-08"
    },
    {
     "no": "T4-17",
@@ -1088,11 +1090,12 @@
    },
    {
     "no": "T5-04",
-    "title": "Detections overview (v9.9 PDF, 2025-03-25)",
+    "title": "Detections overview (v9.9 PDF, 2025-05-20)",
     "tier": "D0",
     "access": "PUBLIC",
     "file": "t5-04_detections-overview-9-9.pdf",
-    "url": "https://docs.extrahop.com/9.9/detections-overview/detections-overview.pdf"
+    "url": "https://docs.extrahop.com/9.9/detections-overview/detections-overview.pdf",
+    "ver": "docs 9.9, published 2025-05-20"
    },
    {
     "no": "T5-05",
@@ -1100,7 +1103,8 @@
     "tier": "D0",
     "access": "PUBLIC",
     "file": "t5-05_ai-search-assistant-faq.pdf",
-    "url": "https://docs.extrahop.com/current/ai-search-assistant-faq/ai-search-assistant-faq.pdf"
+    "url": "https://docs.extrahop.com/current/ai-search-assistant-faq/ai-search-assistant-faq.pdf",
+    "ver": "docs 'current', published 2026-07-31"
    },
    {
     "no": "T5-06",
@@ -1108,7 +1112,8 @@
     "tier": "D0",
     "access": "PUBLIC",
     "file": "t5-06_cloud-services.pdf",
-    "url": "https://docs.extrahop.com/9.6/eh-cloud-services"
+    "url": "https://docs.extrahop.com/9.6/eh-cloud-services",
+    "ver": "docs 9.6"
    },
    {
     "no": "T5-07",
@@ -1116,7 +1121,8 @@
     "tier": "D0",
     "access": "PUBLIC",
     "file": "t5-07_crowdstrike-containment.pdf",
-    "url": "https://docs.extrahop.com/9.9/rx360-crowdstrike/rx360-crowdstrike.pdf"
+    "url": "https://docs.extrahop.com/9.9/rx360-crowdstrike/rx360-crowdstrike.pdf",
+    "ver": "docs 9.9, published 2025-01-22"
    },
    {
     "no": "T5-08",
@@ -1124,7 +1130,8 @@
     "tier": "D0",
     "access": "PUBLIC",
     "file": "t5-08_whats-new-25-2.pdf",
-    "url": "https://docs.extrahop.com/25.2/whats-new"
+    "url": "https://docs.extrahop.com/25.2/whats-new",
+    "ver": "ExtraHop 25.2, published 2025-05-23"
    },
    {
     "no": "T5-09",
@@ -1148,7 +1155,8 @@
     "tier": "D0",
     "access": "PUBLIC",
     "file": "t5-11_ml-service-log-export.pdf",
-    "url": "https://docs.extrahop.com/9.9/export-ml-logs/export-ml-logs.pdf"
+    "url": "https://docs.extrahop.com/9.9/export-ml-logs/export-ml-logs.pdf",
+    "ver": "docs 9.9, published 2025-01-29"
    },
    {
     "no": "T5-12",
@@ -1156,7 +1164,8 @@
     "tier": "D0",
     "access": "PUBLIC",
     "file": "t5-12_contain-crowdstrike-from-detection.pdf",
-    "url": "https://docs.extrahop.com/9.9/detections-contain-crowdstrike-devices/detections-contain-crowdstrike-devices.pdf"
+    "url": "https://docs.extrahop.com/9.9/detections-contain-crowdstrike-devices/detections-contain-crowdstrike-devices.pdf",
+    "ver": "docs 9.9, published 2025-03-31"
    }
   ],
   "T6": [
@@ -1234,7 +1243,7 @@
    },
    {
     "no": "T6-11",
-    "title": "Darktrace Trust Center documents (Corporate AI Policy, ISO 42001 certificate and SoA, NETWORK DPIA)",
+    "title": "Darktrace Trust Center locked documents (product DPIAs incl. NETWORK DPIA, policy summaries, penetration test attestation)",
     "tier": "D1",
     "access": "GATED",
     "file": "t6-11_trust-documents-gated.pdf",
@@ -1246,7 +1255,8 @@
     "tier": "D1",
     "access": "PUBLIC",
     "file": "t6-12_master-services-agreement.pdf",
-    "url": "https://cdn.prod.website-files.com/626ff4d25aca2edf4325ff97/6adb79c653817dbef188fce0_Master%20Services%20Agreement%20(MSA)%20v2.5%2020261023.pdf"
+    "url": "https://cdn.prod.website-files.com/626ff4d25aca2edf4325ff97/6adb79c653817dbef188fce0_Master%20Services%20Agreement%20(MSA)%20v2.5%2020261023.pdf",
+    "ver": "v2.5, 2026-10-23"
    },
    {
     "no": "T6-13",
@@ -1368,7 +1378,7 @@
   },
   {
    "id": "T6",
-   "name": "Darktrace / NETWORK with Autonomous Response"
+   "name": "Darktrace / NETWORK (marketed as HYBRID NETWORK) with Autonomous Response"
   }
  ],
  "context": [
@@ -1392,5 +1402,5 @@
    ]
   }
  ],
- "version": "Codebook v1.1 (27.10.2026) · LV/EN form T1–T6"
+ "version": "Codebook v1.1 (27.10.2026) · LV/EN form T1–T6, build 29.10.2026"
 }
