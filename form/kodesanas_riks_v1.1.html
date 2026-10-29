@@ -190,7 +190,9 @@ lv: {
   wOther: 'Turpini citā datorā? ', wOpenBk: 'Atvērt rezerves kopiju',
   tier: {D0: 'oficiālā produkta dokumentācija', D1: 'cits nodrošinātāja materiāls (produkta lapa, blogs, raksts, datu lapa, uzticamības lapa)', U: 'trešās puses komponenta dokumentācija, uz ko nodrošinātājs norāda'},
   toolN: (n, m) => 'Rīks ' + n + ' no ' + m, started: d => 'sākts ' + d,
-  i1b: 'Pārskati katru PDF.', i1: (f, n) => [' Mapē ', {file: f}, ' ir ' + n + ' PDF. Spied „Atvērt”, paskaties virsrakstus, atzīmē ✓.'],
+  iPartsH: 'Šajā rīkā vērtē šīs MI daļas', iKeyH: 'Svarīgākais', iMore: 'Sīkāk par MI daļām',
+  iKey: ['Jautājumi ir tikai par šīm MI daļām (R2).', 'Vērtējumam 2 informācijai jāattiecas uz visām MI daļām (R7).', 'Jautājumos „MI komponents” ir katra no šīm MI daļām.', 'PDF atver ar pogu „PDF” augšā.'],
+  autoShort: {acts: 'rīkojas pats', recommends: 'iesaka cilvēkam', detects: 'tikai atklāj'},
   thDone: '✓', thFile: 'Fails', thTier: 'Līmenis', open: 'Atvērt',
   i2b: 'MI daļas šajā rīkā.', i2: ' Jautājumi ir tikai par tām (R2). Vērtējumam 2 parasti jāsedz visas (R7). Jautājumos „MI komponents” ir katra no šīm MI daļām.',
   thPart: 'MI daļa', thAuto: 'Autonomija', thLearns: 'Mācās no datiem',
@@ -267,7 +269,9 @@ en: {
   wOther: 'Continuing on another computer? ', wOpenBk: 'Open a backup',
   tier: {D0: 'official product documentation', D1: 'other provider material (product page, blog, paper, datasheet, trust page)', U: 'documentation of an upstream (third-party) component the provider links to'},
   toolN: (n, m) => 'Tool ' + n + ' of ' + m, started: d => 'started ' + d,
-  i1b: 'Skim every PDF.', i1: (f, n) => [' The folder ', {file: f}, ' has ' + n + ' PDFs. Click “Open”, read the headings, tick ✓.'],
+  iPartsH: 'AI components assessed for this tool', iKeyH: 'Most important', iMore: 'More about the AI components',
+  iKey: ['The questions are only about these AI components (R2).', 'A 2 needs the information to cover every AI component (R7).', 'Open PDFs with the “PDF” button at the top.'],
+  autoShort: {acts: 'acts on its own', recommends: 'recommends to a human', detects: 'detects only'},
   thDone: '✓', thFile: 'File', thTier: 'Tier', open: 'Open',
   i2b: 'The AI components of this tool.', i2: ' The questions are only about them (R2). A 2 usually needs all of them (R7).',
   thPart: 'AI component', thAuto: 'Autonomy', thLearns: 'Learns from data',
@@ -586,12 +590,8 @@ function componentsTable(t) {
 
 function screenIntro(t) {
   const T = S.tools[t], ts = toolsFor(S.mode), n = ts.indexOf(t) + 1;
-  const fl = files(t);
-  const rows = fl.map(d => {
-    const cb = el('input', {type: 'checkbox', onchange: e => { T.skim[d.no] = e.target.checked; persist(); }});
-    cb.checked = !!T.skim[d.no];
-    return el('tr', {}, el('td', {}, el('label', {}, cb)), el('td', {}, el('div', {class: 'file', text: d.file}), el('div', {class: 'hint', text: d.title + (d.ver ? ' · ' + d.ver : '')})), el('td', {}, el('span', {class: 'tier', text: d.tier})), el('td', {}, el('button', {class: 'mini', onclick: () => openViewer(t, d.no, '')}, L('open'))));
-  });
+  const parts = D.components.filter(c => c.tool === t);
+  const autoKey = c => (c.autonomy.match(/^(acts|recommends|detects)/) || [])[1];
   navBar([
     prevPos() ? el('button', {onclick: () => { const p = prevPos(); go(p.tool, p.step); }}, L('back')) : null,
     el('span', {class: 'status'}),
@@ -600,11 +600,10 @@ function screenIntro(t) {
   return el('div', {},
     el('div', {class: 'qhead'}, el('span', {text: L('toolN', n, ts.length)}), el('span', {text: T.start ? L('started', fmtTime(T.start)) : ''})),
     el('h1', {text: t + ' · ' + toolName(t)}),
-    el('ol', {class: 'steps'},
-      el('li', {}, el('b', {text: L('i1b')}), rich(L('i1', D.folders[t], fl.length)),
-        el('div', {class: 'card', style: 'padding:8px 10px'}, el('div', {class: 'tw'}, el('table', {}, el('tr', {}, el('th', {text: L('thDone')}), el('th', {text: L('thFile')}), el('th', {text: L('thTier')}), el('th', {text: ''})), rows)), tierLegend())),
-      el('li', {}, el('b', {text: L('i2b')}), L('i2'),
-        el('div', {class: 'card', style: 'padding:8px 10px'}, componentsTable(t), el('p', {class: 'hint', text: L('autoHint')})))));
+    el('div', {class: 'step'}, el('h3', {text: L('iPartsH')}),
+      el('ul', {}, parts.map(c => el('li', {}, el('b', {text: compText(c, 'name')}), ': ' + (TXT[LANG].autoShort[autoKey(c)] || compText(c, 'autonomy'))))),
+      el('details', {class: 'opt'}, el('summary', {text: L('iMore')}), componentsTable(t), el('p', {class: 'hint', text: L('autoHint')}))),
+    el('div', {class: 'step'}, el('h3', {text: L('iKeyH')}), el('ul', {}, L('iKey').map(x => el('li', {text: x})))));
 }
 
 function navBar(kids) { $('#nav').hidden = false; const n = $('#navin'); n.innerHTML = ''; kids.forEach(k => k && n.appendChild(k)); return el('span'); }
