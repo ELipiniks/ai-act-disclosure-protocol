@@ -75,7 +75,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .row2{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border-radius:99px;padding:5px 12px;font-size:14px}
 .chip.sel{border:2px solid var(--accent);background:var(--accent-soft);font-weight:700}
-.pdfbar{margin:10px 0 4px}.pdfbar .row2{gap:6px;margin-top:4px}.pdfchip{font-size:13px;padding:4px 10px}
+.pdfbar{margin:12px 0 10px;padding:10px 12px;background:var(--card);border:2px solid var(--accent);border-radius:10px}.pdfh{font-weight:700;font-size:15px;color:var(--accent)}.pdfbar .row2{gap:6px;margin-top:6px}.pdfchip{font-size:13px;padding:4px 10px}
 .tip{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;margin:10px 0 0}
 .qbox{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
 .qbox label{display:block;font-size:14px;font-weight:600;margin:6px 0 4px}
@@ -197,7 +197,7 @@ lv: {
   iHowH: 'Kā strādāt ar šo rīku',
   iHow: n => ['Katra jautājuma lapā ir šī rīka ' + n + ' PDF saraksts. Spied uz PDF, un tas atveras blakus jautājumam. Mapēs failus meklēt nevajag.', 'PDF meklē ar jautājumā dotajiem atslēgvārdiem (Ctrl+F vai Cmd+F, vispirms uzklikšķini uz PDF).', 'Ielīmē atrasto teikumu, norādi PDF un lapu, izvēlies 2, 1 vai 0.'],
   iTip: (k, n) => k === n ? 'Visi šī rīka PDF ir oficiālā produkta dokumentācija (D0). Vērtē pēc visiem PDF.' : k ? 'Padoms: sāc ar oficiālo produkta dokumentāciju (D0, ' + k + ' no ' + n + ' PDF). Pārējie PDF to papildina. Vērtē pēc visiem PDF.' : 'Šim rīkam nav oficiālās produkta dokumentācijas (D0). Visi PDF ir cits nodrošinātāja materiāls (D1). Vērtē pēc visiem PDF.',
-  pdfH: 'Šī rīka PDF. Spied, lai atvērtu blakus jautājumam:',
+  pdfH: 'Šī rīka PDF: spied, lai atvērtu blakus jautājumam',
   autoShort: {acts: 'rīkojas pats', recommends: 'iesaka cilvēkam', detects: 'tikai atklāj'},
   thDone: '✓', thFile: 'Fails', thTier: 'Līmenis', open: 'Atvērt',
   i2b: 'MI daļas šajā rīkā.', i2: ' Jautājumi ir tikai par tām (R2). Vērtējumam 2 parasti jāsedz visas (R7). Jautājumos „MI komponents” ir katra no šīm MI daļām.',
@@ -280,7 +280,7 @@ en: {
   iHowH: 'How to work on this tool',
   iHow: n => ['Each question page lists this tool\'s ' + n + ' PDFs. Click a PDF and it opens next to the question. There is no need to look for files in the folders.', 'Search the PDFs with the keywords given with the question (Ctrl+F or Cmd+F, click inside the PDF first).', 'Paste the sentence you found, give the PDF and page, choose 2, 1 or 0.'],
   iTip: (k, n) => k === n ? 'All PDFs of this tool are official product documentation (D0). Score on all PDFs.' : k ? 'Tip: start with the official product documentation (D0, ' + k + ' of ' + n + ' PDFs). The other PDFs add to it. Score on all PDFs.' : 'This tool has no official product documentation (D0). All PDFs are other provider material (D1). Score on all PDFs.',
-  pdfH: 'This tool\'s PDFs. Click to open next to the question:',
+  pdfH: 'This tool\'s PDFs: click to open next to the question',
   autoShort: {acts: 'acts on its own', recommends: 'recommends to a human', detects: 'detects only'},
   thDone: '✓', thFile: 'File', thTier: 'Tier', open: 'Open',
   i2b: 'The AI components of this tool.', i2: ' The questions are only about them (R2). A 2 usually needs all of them (R7).',
@@ -598,6 +598,12 @@ function componentsTable(t) {
     D.components.filter(c => c.tool === t).map(c => el('tr', {}, el('td', {}, el('b', {text: compText(c, 'name')}), el('div', {class: 'hint', text: compText(c, 'what')})), el('td', {text: compText(c, 'autonomy')}), el('td', {text: compText(c, 'learns')})))));
 }
 
+function pdfBar(t) {
+  const shortT = d => { const x = d.title.replace(/\s*\(.*\)\s*$/, ''); return x.length > 34 ? x.slice(0, 33) + '…' : x; };
+  return el('div', {class: 'pdfbar'}, el('div', {class: 'pdfh', text: L('pdfH')}),
+    el('div', {class: 'row2'}, files(t).map(d => el('button', {class: 'chip pdfchip' + (!$('#viewer').hidden && V.tool === t && V.no === d.no ? ' sel' : ''), title: d.title + ' (' + d.tier + ')', onclick: () => { openViewer(t, d.no, ''); render(); }}, d.no + ' · ' + shortT(d) + ' · ' + d.tier))));
+}
+
 function screenIntro(t) {
   const T = S.tools[t], ts = toolsFor(S.mode), n = ts.indexOf(t) + 1;
   const parts = D.components.filter(c => c.tool === t);
@@ -612,6 +618,7 @@ function screenIntro(t) {
     el('h1', {text: t + ' · ' + toolName(t)}),
     el('div', {class: 'step'}, el('h3', {text: L('iHowH')}),
       el('ol', {}, L('iHow', files(t).length).map(x => el('li', {text: x}))),
+      pdfBar(t),
       el('p', {class: 'tip', text: L('iTip', files(t).filter(d => d.tier === 'D0').length, files(t).length)})),
     el('div', {class: 'step'}, el('h3', {text: L('iPartsH')}),
       el('ul', {}, parts.map(c => el('li', {}, el('b', {text: compText(c, 'name')}), ': ' + (TXT[LANG].autoShort[autoKey(c)] || compText(c, 'autonomy'))))),
@@ -652,7 +659,8 @@ function screenItem(t, id) {
   blocks.push(el('div', {class: 'qhead'}, el('span', {text: ctx ? L('ctxHead') : g.id + ' · ' + groupTitle(g)}), el('span', {text: L('qOf', t, k + 1, IDS.length)})));
   const qbox = el('div', {class: 'question'},
     el('div', {class: 'qid', text: id + ' · ' + titleOf(id)}),
-    el('div', {class: 'qtext', text: ctx ? (LANG === 'lv' ? meta.lv.q : meta.q_short) : p.question}));
+    el('div', {class: 'qtext', text: ctx ? (LANG === 'lv' ? meta.lv.q : meta.q_short) : p.question}),
+    pdfBar(t));
   if (!ctx) {
     qbox.appendChild(el('div', {class: 'qmeta'}, el('b', {text: L('search')}), D.keywords[g.id]));
     qbox.appendChild(el('div', {class: 'qmeta'}, meta.product
@@ -664,9 +672,6 @@ function screenItem(t, id) {
     qbox.appendChild(el('div', {class: 'qmeta', text: L('c2meta')}));
   }
   blocks.push(qbox);
-  const shortT = d => { const x = d.title.replace(/\s*\(.*\)\s*$/, ''); return x.length > 34 ? x.slice(0, 33) + '…' : x; };
-  blocks.push(el('div', {class: 'pdfbar'}, el('div', {class: 'small muted', text: L('pdfH')}),
-    el('div', {class: 'row2'}, files(t).map(d => el('button', {class: 'chip pdfchip' + (!$('#viewer').hidden && V.tool === t && V.no === d.no ? ' sel' : ''), title: d.title + ' (' + d.tier + ')', onclick: () => { openViewer(t, d.no, ''); render(); }}, d.no + ' · ' + shortT(d) + ' · ' + d.tier)))));
 
   /* step 1: answer */
   let n = 1;
