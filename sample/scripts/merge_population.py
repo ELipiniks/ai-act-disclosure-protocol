@@ -1,7 +1,10 @@
 """Merge screening results into one population table (protocol v2.1, 2026-10-25)."""
 import csv, json, collections
 
-BASE = "/tmp/claude-0/-home-claude/4253e924-059c-5540-8087-4e3e713a7310/scratchpad/izlase/"
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.join(HERE, "..", "screening") + os.sep
+OUT = os.path.join(HERE, "..", "population_2026-10-25.csv")
 COLS = ["id", "frame", "tool", "component", "vendor", "oss", "licence", "main_url", "what_it_does", "ai_function",
         "ai_input", "ai_output_action", "human_role", "docs_access", "I1", "I2", "I3", "I4", "I5", "excl_code",
         "level", "level_quote", "level_url", "ai_quote", "ai_url", "interservice_quote", "interservice_url",
@@ -149,7 +152,7 @@ for i, r in enumerate(s1, 1):
 
 allrows = com + oss
 out_cols = ["stratum", "status", "source_round"] + COLS
-with open(BASE + "Populacija_v2_2026-10-25.csv", "w", newline="", encoding="utf-8") as f:
+with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=out_cols, extrasaction="ignore", quoting=csv.QUOTE_ALL)
     w.writeheader()
     for r in allrows:

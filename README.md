@@ -11,7 +11,8 @@
 | `form/src/` | Form sources. Build: `python3 build.py CODEBOOK.md OUT.html [--anonymous] [--pdf-base=../]` |
 | `sample/PROTOCOL_population_v2.md` | Population frames, inclusion criteria, autonomy levels and selection rule |
 | `sample/population_2026-10-25.csv` | Screened population (407 rows) with criteria, levels, verbatim quotes and popularity |
-| `sample/scripts/`, `sample/data/` | GitHub search, documentation grep and merge scripts, with their raw outputs |
+| `sample/README.md` | Step-by-step reproduction of the search, the two screening stages, the merge and the selection |
+| `sample/scripts/`, `sample/data/`, `sample/screening/` | Search, README fetch, documentation grep, stage-1 filter, merge and post-merge edit scripts, with the archived search responses and all screening files |
 | `evidence_pack/evidence_pack_urls.csv` | URL, tier, access and notes for every document of the evidence pack |
 | `evidence_pack/manifest.csv` | File name, save date, size and SHA-256 of every saved file |
 | `evidence_pack/make_manifest.py` | Script that produced the manifest |

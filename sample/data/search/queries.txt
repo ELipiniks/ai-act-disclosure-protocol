@@ -1,0 +1,34 @@
+Q01	topic:intrusion-detection
+Q02	topic:intrusion-detection-system
+Q03	topic:network-intrusion-detection
+Q04	topic:network-intrusion-detection-system
+Q05	topic:intrusion-prevention-system
+Q06	topic:intrusion-prevention
+Q07	topic:ids
+Q08	topic:ips
+Q09	topic:nids
+Q10	topic:network-security-monitoring
+Q11	topic:network-detection-and-response
+Q12	topic:ndr
+Q13	topic:network-traffic-analysis
+Q14	topic:network-monitoring topic:security
+Q15	topic:microsegmentation
+Q16	topic:anomaly-detection topic:network-security
+Q17	topic:anomaly-detection topic:cybersecurity
+Q18	topic:kubernetes-security
+Q19	topic:runtime-security
+Q20	topic:cloud-native-security
+Q21	topic:soc topic:llm
+Q22	topic:threat-detection topic:machine-learning
+Q23	topic:network-security topic:machine-learning
+Q24	topic:service-mesh topic:security
+Q25	"intrusion detection" in:name,description
+Q26	"intrusion prevention" in:name,description
+Q27	"network security monitoring" in:name,description
+Q28	"network detection" in:name,description
+Q29	"network traffic analysis" in:name,description
+Q30	"anomaly detection" network in:name,description
+Q31	"lateral movement" in:name,description
+Q32	"east-west" security in:name,description
+Q33	microsegmentation in:name,description
+Q34	"threat detection" kubernetes in:name,description

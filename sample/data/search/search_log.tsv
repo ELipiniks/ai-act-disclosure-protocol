@@ -1,0 +1,35 @@
+qid	query	total_count	incomplete	page	items	utc
+Q01	topic:intrusion-detection stars:>=50 archived:false fork:false pushed:>=2024-10-25	48	False	1	48	2026-10-25T10:33:08.479225
+Q02	topic:intrusion-detection-system stars:>=50 archived:false fork:false pushed:>=2024-10-25	11	False	1	11	2026-10-25T10:33:16.366511
+Q03	topic:network-intrusion-detection stars:>=50 archived:false fork:false pushed:>=2024-10-25	3	False	1	3	2026-10-25T10:33:24.119230
+Q04	topic:network-intrusion-detection-system stars:>=50 archived:false fork:false pushed:>=2024-10-25	0	False	1	0	2026-10-25T10:33:54.384520
+Q05	topic:intrusion-prevention-system stars:>=50 archived:false fork:false pushed:>=2024-10-25	3	False	1	3	2026-10-25T10:34:01.594408
+Q06	topic:intrusion-prevention stars:>=50 archived:false fork:false pushed:>=2024-10-25	9	False	1	9	2026-10-25T10:34:08.898681
+Q07	topic:ids stars:>=50 archived:false fork:false pushed:>=2024-10-25	40	False	1	40	2026-10-25T10:34:16.968721
+Q08	topic:ips stars:>=50 archived:false fork:false pushed:>=2024-10-25	20	False	1	20	2026-10-25T10:34:24.731741
+Q09	topic:nids stars:>=50 archived:false fork:false pushed:>=2024-10-25	4	False	1	4	2026-10-25T10:34:32.004095
+Q10	topic:network-security-monitoring stars:>=50 archived:false fork:false pushed:>=2024-10-25	1	False	1	1	2026-10-25T10:34:39.017322
+Q11	topic:network-detection-and-response stars:>=50 archived:false fork:false pushed:>=2024-10-25	0	False	1	0	2026-10-25T10:34:45.935957
+Q12	topic:ndr stars:>=50 archived:false fork:false pushed:>=2024-10-25	3	False	1	3	2026-10-25T10:34:52.987225
+Q13	topic:network-traffic-analysis stars:>=50 archived:false fork:false pushed:>=2024-10-25	4	False	1	4	2026-10-25T10:35:00.154669
+Q14	topic:network-monitoring topic:security stars:>=50 archived:false fork:false pushed:>=2024-10-25	17	False	1	17	2026-10-25T10:35:07.587601
+Q15	topic:microsegmentation stars:>=50 archived:false fork:false pushed:>=2024-10-25	0	False	1	0	2026-10-25T10:35:17.806209
+Q16	topic:anomaly-detection topic:network-security stars:>=50 archived:false fork:false pushed:>=2024-10-25	6	False	1	6	2026-10-25T10:35:25.041079
+Q17	topic:anomaly-detection topic:cybersecurity stars:>=50 archived:false fork:false pushed:>=2024-10-25	10	False	1	10	2026-10-25T10:35:32.353541
+Q18	topic:kubernetes-security stars:>=50 archived:false fork:false pushed:>=2024-10-25	27	False	1	27	2026-10-25T10:35:39.990256
+Q19	topic:runtime-security stars:>=50 archived:false fork:false pushed:>=2024-10-25	21	False	1	21	2026-10-25T10:35:47.807223
+Q20	topic:cloud-native-security stars:>=50 archived:false fork:false pushed:>=2024-10-25	5	False	1	5	2026-10-25T10:35:55.060451
+Q21	topic:soc topic:llm stars:>=50 archived:false fork:false pushed:>=2024-10-25	5	False	1	5	2026-10-25T10:36:02.346960
+Q22	topic:threat-detection topic:machine-learning stars:>=50 archived:false fork:false pushed:>=2024-10-25	3	False	1	3	2026-10-25T10:36:09.419181
+Q23	topic:network-security topic:machine-learning stars:>=50 archived:false fork:false pushed:>=2024-10-25	7	False	1	7	2026-10-25T10:36:16.710158
+Q24	topic:service-mesh topic:security stars:>=50 archived:false fork:false pushed:>=2024-10-25	1	False	1	1	2026-10-25T10:36:23.788064
+Q25	"intrusion detection" in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	32	False	1	32	2026-10-25T10:36:39.527631
+Q26	"intrusion prevention" in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	5	False	1	5	2026-10-25T10:36:46.614634
+Q27	"network security monitoring" in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	4	False	1	4	2026-10-25T10:36:53.765844
+Q28	"network detection" in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	1	False	1	1	2026-10-25T10:37:00.884687
+Q29	"network traffic analysis" in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	9	False	1	9	2026-10-25T10:37:08.214165
+Q30	"anomaly detection" network in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	12	False	1	12	2026-10-25T10:37:15.722657
+Q31	"lateral movement" in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	22	False	1	22	2026-10-25T10:37:23.416348
+Q32	"east-west" security in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	0	False	1	0	2026-10-25T10:37:30.448655
+Q33	microsegmentation in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	0	False	1	0	2026-10-25T10:37:37.514308
+Q34	"threat detection" kubernetes in:name,description stars:>=50 archived:false fork:false pushed:>=2024-10-25	1	False	1	1	2026-10-25T10:37:44.684258

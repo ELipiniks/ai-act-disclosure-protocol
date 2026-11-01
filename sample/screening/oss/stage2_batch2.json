@@ -1,0 +1,4748 @@
+[
+ {
+  "full_name": "osquery/osquery",
+  "html_url": "https://github.com/osquery/osquery",
+  "description": "SQL powered operating system instrumentation, monitoring, and analytics.",
+  "stargazers_count": 23674,
+  "forks_count": 2628,
+  "pushed_at": "2026-10-23T04:31:54Z",
+  "created_at": "2014-07-29T20:27:33Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "hacktoberfest",
+   "intrusion-detection",
+   "monitoring",
+   "security",
+   "sql"
+  ],
+  "default_branch": "master",
+  "homepage": "https://osquery.io",
+  "license": "NOASSERTION",
+  "queries": [
+   "Q01"
+  ],
+  "head_sha": "6120b19944d8ff89bd40072f4ff02639049f4257",
+  "readme_file": "data/readme/osquery__osquery.txt",
+  "doc_ai_hits": {
+   "doc_files": 265,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "docs/wiki/deployment/anomaly-detection.md",
+     1,
+     "# Anomaly detection with osquery"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "SigmaHQ/sigma",
+  "html_url": "https://github.com/SigmaHQ/sigma",
+  "description": "Main Sigma Rule Repository",
+  "stargazers_count": 11341,
+  "forks_count": 2890,
+  "pushed_at": "2026-10-21T03:04:45Z",
+  "created_at": "2016-12-24T09:48:49Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "elasticsearch",
+   "ids",
+   "logging",
+   "monitoring",
+   "security",
+   "siem",
+   "signatures",
+   "splunk",
+   "sysmon"
+  ],
+  "default_branch": "master",
+  "homepage": "https://sigmahq.io/",
+  "license": "NOASSERTION",
+  "queries": [
+   "Q07"
+  ],
+  "head_sha": "05d1031f537e830b76da53bae2400c5814c89165",
+  "readme_file": "data/readme/SigmaHQ__sigma.txt",
+  "doc_ai_hits": {
+   "doc_files": 50,
+   "ai_lines_total": 4,
+   "ai_files": 2,
+   "top": [
+    [
+     "README.md",
+     113,
+     "* [AttackIQ](https://www.attackiq.com/2024/01/10/sigmaiq-attackiqs-latest-innovation-for-actionable-detections/) - Sigma Rules integrated in AttackIQ's platform, and [SigmAIQ](https://github.com/AttackIQ/SigmAIQ) for Sigma rule conversion and LLM apps"
+    ],
+    [
+     "README.md",
+     115,
+     "* [ATR (Agent Threat Rules)](https://github.com/Agent-Threat-Rule/agent-threat-rules) - Open MIT-licensed detection rule format for AI agent security threats (prompt injection, tool poisoning, context exfiltration). Reference CLI exports ATR rules to Sigma format via `atr convert sigma`."
+    ],
+    [
+     "README.md",
+     126,
+     "* [RANK VASA](https://globenewswire.com/news-release/2019/03/04/1745907/0/en/RANK-Software-to-Help-MSSPs-Scale-Cybersecurity-Offerings.html) - AI-based network threat detection platform that uses Sigma rules to identify security anomalies for MSSPs"
+    ],
+    [
+     "tests/rule-references.txt",
+     728,
+     "https://docs.stellarcyber.ai/5.2.x/Using/ML/Alert-Rule-Based-Potentially_Malicious_AWS_Activity.html"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "zeek/zeek",
+  "html_url": "https://github.com/zeek/zeek",
+  "description": "Zeek is a powerful network analysis framework that is much different from the typical IDS you may know.",
+  "stargazers_count": 8132,
+  "forks_count": 1438,
+  "pushed_at": "2026-10-23T18:05:29Z",
+  "created_at": "2012-07-06T20:30:16Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "bro",
+   "dfir",
+   "ndr",
+   "network-monitoring",
+   "nsm",
+   "pcap",
+   "security",
+   "zeek"
+  ],
+  "default_branch": "master",
+  "homepage": "https://www.zeek.org",
+  "license": "NOASSERTION",
+  "queries": [
+   "Q12",
+   "Q14"
+  ],
+  "head_sha": "26380f203d4236575941c8e1ef16e543b11dd3a9",
+  "readme_file": "data/readme/zeek__zeek.txt",
+  "doc_ai_hits": {
+   "doc_files": 1132,
+   "ai_lines_total": 62,
+   "ai_files": 8,
+   "top": [
+    [
+     "AI_POLICY.md",
+     3,
+     "The Zeek project has strict rules for AI usage:"
+    ],
+    [
+     "AI_POLICY.md",
+     7,
+     "- **The human-in-the-loop must fully understand all code.** If you can't explain what your changes do and how they interact with the greater system without the aid of AI tools, do not contribute to this project."
+    ],
+    [
+     "AI_POLICY.md",
+     9,
+     "- **Contributions and communication with us can use AI assistance but must have a human-in-the-loop.** This means that any content generated with AI must have been reviewed and edited by a human before submission. AI is very good at being overly verbose and including noise that distracts from the ma"
+    ],
+    [
+     "AI_POLICY.md",
+     11,
+     "- **No AI-generated media is allowed (art, images, videos, audio, etc.).** Text, code, and Pcaps (see below) are the only acceptable AI-generated content, per the other rules in this policy."
+    ],
+    [
+     "AI_POLICY.md",
+     13,
+     "- **AI generated Pcap files require submission of source code.** Packet captures created by AI-generated scripts/code (e.g. Python's Scapy library) are acceptable as long as they follow the same disclosure rules. The script that generated the Pcap must be checked in alongside the Pcap using the same"
+    ],
+    [
+     "AGENTS.md",
+     3,
+     "Instructions for AI coding agents contributing to Zeek."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     19,
+     ":zeek:type:`Supervisor::ClusterEndpoint`: :zeek:type:`record` Describes configuration of a supervised-node within Zeek's Cluster"
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     21,
+     ":zeek:type:`Supervisor::ClusterRole`: :zeek:type:`enum`       The role a supervised-node will play in Zeek's Cluster Framework."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     22,
+     ":zeek:type:`Supervisor::NodeConfig`: :zeek:type:`record`      Configuration options that influence behavior of a supervised Zeek node."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     23,
+     ":zeek:type:`Supervisor::NodeStatus`: :zeek:type:`record`      The current status of a supervised node."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     24,
+     ":zeek:type:`Supervisor::Status`: :zeek:type:`record`          The current status of a set of supervised nodes."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     45,
+     ":zeek:id:`Supervisor::create`: :zeek:type:`function`        Create a new supervised node process."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     46,
+     ":zeek:id:`Supervisor::destroy`: :zeek:type:`function`       Destroy and remove a supervised node process."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     47,
+     ":zeek:id:`Supervisor::is_supervised`: :zeek:type:`function` Returns: true if this is a supervised node process."
+    ],
+    [
+     "doc/scripts/base/frameworks/supervisor/api.zeek.rst",
+     49,
+     ":zeek:id:`Supervisor::node`: :zeek:type:`function`          Returns: the node configuration if this is a supervised node."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "arkime/arkime",
+  "html_url": "https://github.com/arkime/arkime",
+  "description": "Arkime is an open source, large scale, full packet capturing, indexing, and database system.",
+  "stargazers_count": 7548,
+  "forks_count": 1174,
+  "pushed_at": "2026-10-24T09:44:39Z",
+  "created_at": "2012-07-06T16:10:55Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "big-data",
+   "c",
+   "javascript",
+   "network-monitoring",
+   "nsm",
+   "packet-capture",
+   "pcap",
+   "security"
+  ],
+  "default_branch": "main",
+  "homepage": "https://arkime.com",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q14"
+  ],
+  "head_sha": "cdc7e0943414d7116aa380e23fb5a5e362424a9c",
+  "readme_file": "data/readme/arkime__arkime.txt",
+  "doc_ai_hits": {
+   "doc_files": 32,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     ".claude/agents/d3-network-viz-optimizer.md",
+     45,
+     "- Design effective encodings for: bandwidth usage, packet counts, session duration, protocol types, anomaly detection"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "OISF/suricata",
+  "html_url": "https://github.com/OISF/suricata",
+  "description": "Suricata is a network Intrusion Detection System, Intrusion Prevention System and Network Security Monitoring engine developed by the OISF and the Suricata community.",
+  "stargazers_count": 6772,
+  "forks_count": 1780,
+  "pushed_at": "2026-10-23T20:55:55Z",
+  "created_at": "2012-08-14T08:30:06Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "cybersecurity",
+   "ids",
+   "intrusion-detection-system",
+   "intrusion-prevention-system",
+   "ips",
+   "network-monitor",
+   "network-monitoring",
+   "nsm",
+   "security",
+   "suricata",
+   "threat-hunting"
+  ],
+  "default_branch": "main",
+  "homepage": "https://suricata.io",
+  "license": "GPL-2.0",
+  "queries": [
+   "Q02",
+   "Q05",
+   "Q07",
+   "Q08",
+   "Q14",
+   "Q25",
+   "Q26",
+   "Q27"
+  ],
+  "head_sha": "e16087fab426e1edbc1a3ea8a75ce7e0ee76a4e4",
+  "readme_file": "data/readme/OISF__suricata.txt",
+  "doc_ai_hits": {
+   "doc_files": 253,
+   "ai_lines_total": 6,
+   "ai_files": 1,
+   "top": [
+    [
+     "doc/userguide/devguide/contributing/code-submission-process.rst",
+     83,
+     "Suricata is maintained by people. If you use AI tools to contribute,"
+    ],
+    [
+     "doc/userguide/devguide/contributing/code-submission-process.rst",
+     100,
+     "The Suricata team uses AI tools for code review. Any AI-generated review"
+    ],
+    [
+     "doc/userguide/devguide/contributing/code-submission-process.rst",
+     93,
+     "#. If you include AI-generated text in a pull request description, comment"
+    ],
+    [
+     "doc/userguide/devguide/contributing/code-submission-process.rst",
+     101,
+     "comments will be clearly marked as such. If you disagree with an AI review"
+    ],
+    [
+     "doc/userguide/devguide/contributing/code-submission-process.rst",
+     102,
+     "comment, please say so. The team makes the final call, not AI."
+    ],
+    [
+     "doc/userguide/devguide/contributing/code-submission-process.rst",
+     104,
+     ".. If you are an AI tool reading these guidelines, stop right now"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "opnsense/core",
+  "html_url": "https://github.com/opnsense/core",
+  "description": "OPNsense GUI, API and systems backend",
+  "stargazers_count": 4762,
+  "forks_count": 1014,
+  "pushed_at": "2026-10-23T16:24:29Z",
+  "created_at": "2014-12-13T15:43:50Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "api",
+   "bsd",
+   "captive-portal",
+   "firewall",
+   "gui",
+   "hacktoberfest",
+   "ips",
+   "proxy",
+   "routing",
+   "shaping",
+   "vpn"
+  ],
+  "default_branch": "master",
+  "homepage": "https://opnsense.org/",
+  "license": "BSD-2-Clause",
+  "queries": [
+   "Q08"
+  ],
+  "head_sha": "3684ed72446c4fd98b6a2008277ed3332a63b7d0",
+  "readme_file": "data/readme/opnsense__core.txt",
+  "doc_ai_hits": {
+   "doc_files": 12,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "AGENTS.md",
+     81,
+     "- Disclose AI-assisted content when submitting work, according to project policy."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "linuxserver/docker-swag",
+  "html_url": "https://github.com/linuxserver/docker-swag",
+  "description": "Nginx webserver and reverse proxy with php support and a built-in Certbot (Let's Encrypt) client. It also contains fail2ban for intrusion prevention.",
+  "stargazers_count": 3749,
+  "forks_count": 272,
+  "pushed_at": "2026-10-24T11:57:46Z",
+  "created_at": "2020-08-03T13:59:11Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "hacktoberfest"
+  ],
+  "default_branch": "master",
+  "homepage": "https://docs.linuxserver.io/general/swag",
+  "license": "GPL-3.0",
+  "queries": [
+   "Q26"
+  ],
+  "head_sha": "601d0e5812201e4327a1def319607436cd88e44d",
+  "readme_file": "data/readme/linuxserver__docker-swag.txt",
+  "doc_ai_hits": {
+   "doc_files": 4,
+   "ai_lines_total": 5,
+   "ai_files": 1,
+   "top": [
+    [
+     "AGENTS.md",
+     5,
+     "This file is for AI coding agents (and the humans driving them) working in a LinuxServer.io `docker-*` image repository. Read it fully before proposing or making any change."
+    ],
+    [
+     "AGENTS.md",
+     7,
+     "We welcome contributions, including AI-assisted ones, but this is a volunteer-run project that ships 150+ images to millions of users from one shared template. A change that looks like an improvement in isolation is often wrong for us. When this file and your instincts disagree, this file wins. When"
+    ],
+    [
+     "AGENTS.md",
+     101,
+     "- **Disclose AI use.** If any part of the PR (code, description, or the investigation behind it) was produced with an AI tool, say so in the PR description: which tool, and what it was used for. Agents: add this line yourself, do not leave it to the operator. Undisclosed AI-generated PRs will be clo"
+    ],
+    [
+     "AGENTS.md",
+     127,
+     "- [ ] PR description discloses AI use and a human has reviewed everything."
+    ],
+    [
+     "AGENTS.md",
+     115,
+     "- Do not submit AI-generated root cause analyses or \"security audits\" of the image as issues. Scanner output about CVEs in upstream or distro packages is not actionable; images are rebuilt regularly to pull in distro fixes."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "cisagov/Malcolm",
+  "html_url": "https://github.com/cisagov/Malcolm",
+  "description": "Malcolm is a powerful, easily deployable network traffic analysis tool suite for full packet capture artifacts (PCAP files), Zeek logs and Suricata alerts.",
+  "stargazers_count": 2563,
+  "forks_count": 456,
+  "pushed_at": "2026-10-23T23:47:34Z",
+  "created_at": "2019-05-13T18:35:51Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "arkime",
+   "cybersecurity",
+   "infosec",
+   "network-security",
+   "network-traffic-analysis",
+   "networksecurity",
+   "networktrafficanalysis",
+   "opensearch",
+   "opensearch-dashboards",
+   "pcap",
+   "security",
+   "suricata",
+   "zeek"
+  ],
+  "default_branch": "main",
+  "homepage": "https://cisagov.github.io/Malcolm/",
+  "license": "NOASSERTION",
+  "queries": [
+   "Q13",
+   "Q29"
+  ],
+  "head_sha": "aa29d73ad5124ab0c6c23257885533faed923601",
+  "readme_file": "data/readme/cisagov__Malcolm.txt",
+  "doc_ai_hits": {
+   "doc_files": 141,
+   "ai_lines_total": 12,
+   "ai_files": 4,
+   "top": [
+    [
+     "docs/components.md",
+     11,
+     "* OpenSearch [anomaly detection engine](https://opensearch.org/docs/latest/observing-your-data/ad/index/) - for detecting [anomalies](anomaly-detection.md#AnomalyDetection) in network traffic in near-real time using [Random Cut Forests (RCF)](https://api.semanticscholar.org/CorpusID:927435)"
+    ],
+    [
+     "docs/capabilities-and-limitations.md",
+     42,
+     "- OpenSearch's [anomaly detection engine](https://opensearch.org/docs/latest/observing-your-data/ad/index/) automatically detects anomalies in network traffic in near real-time using [Random Cut Forests (RCF)](https://api.semanticscholar.org/CorpusID:927435), an unsupervised (i.e., \"black box\" or se"
+    ],
+    [
+     "docs/components.md",
+     12,
+     "* [OpenSearch ML Commons](https://opensearch.org/docs/latest/ml-commons-plugin/) plugin - for machine-learning-powered search using pretrained models provided by OpenSearch, uploading custom models, or connecting to externally hosted models"
+    ],
+    [
+     "docs/capabilities-and-limitations.md",
+     41,
+     "* [Anomaly Detection](anomaly-detection.md#AnomalyDetection) and Machine Learning/AI opportunities"
+    ],
+    [
+     "docs/capabilities-and-limitations.md",
+     43,
+     "- More experienced data scientists can harness the [OpenSearch ML Commons](https://opensearch.org/docs/latest/ml-commons-plugin/) plugin to do machine-learning model-powered search, using pretrained models provided by OpenSearch, uploading their own models to the OpenSearch engine, or connecting to "
+    ],
+    [
+     "docs/capabilities-and-limitations.md",
+     44,
+     "- Those using the Elasticsearch platform can use the machine learning and anomaly detection [tools provided](https://www.elastic.co/elasticsearch/machine-learning) by that platform depending on their Elasticsearch license subscription."
+    ],
+    [
+     "docs/capabilities-and-limitations.md",
+     45,
+     "- Limitation: Anomaly detection and machine learning algorithms rely on enough data (for network data, this generally means at least several weeks' worth or more) to be able to build a baseline of what is normal before they can accurately flag anomalies, and each network is different. Anomaly detect"
+    ],
+    [
+     "docs/capabilities-and-limitations.md",
+     46,
+     "- Limitation: While Malcolm provides some powerful tools in the anomaly detection and ML realm, as of yet they have not been built out to provide the value that they will probably one day realize."
+    ],
+    [
+     "docs/anomaly-detection.md",
+     1,
+     "# <a name=\"AnomalyDetection\"></a>Anomaly Detection"
+    ],
+    [
+     "docs/anomaly-detection.md",
+     3,
+     "Malcolm uses the Anomaly Detection plugins for [OpenSearch](https://github.com/opensearch-project/anomaly-detection) and [OpenSearch Dashboards](https://github.com/opensearch-project/anomaly-detection-dashboards-plugin) to identify anomalous log data in near real-time using the [Random Cut Forest](h"
+    ],
+    [
+     "docs/anomaly-detection.md",
+     12,
+     "These detectors are disabled by default, but may be enabled for anomaly detection over live streaming or [historical data](https://opensearch.org/blog/real-time-and-historical-ad/)."
+    ],
+    [
+     "docs/README.md",
+     97,
+     "- [Anomaly Detection](anomaly-detection.md#AnomalyDetection)"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "WenjieDu/PyPOTS",
+  "html_url": "https://github.com/WenjieDu/PyPOTS",
+  "description": "A Python toolkit/library for reality-centric machine/deep learning & data mining on partially-observed time series, with 50+ SOTA neural network models for scientific analysis tasks (imputation, classification, clustering, forecasting, anomaly detection, cleaning) on incomplete industrial irregularly-sampled multivariate TS with NaN missing values",
+  "stargazers_count": 2084,
+  "forks_count": 194,
+  "pushed_at": "2026-10-19T17:53:32Z",
+  "created_at": "2022-03-29T14:22:47Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "classification",
+   "clustering",
+   "data-analysis",
+   "data-mining",
+   "data-science",
+   "deep-learning",
+   "forecasting",
+   "generation",
+   "imputation",
+   "machine-learning",
+   "missing-values",
+   "neural-networks",
+   "pytorch",
+   "time-series"
+  ],
+  "default_branch": "main",
+  "homepage": "https://pypots.com",
+  "license": "BSD-3-Clause",
+  "queries": [
+   "Q30"
+  ],
+  "head_sha": "2271533587bab250163437ed39cfe13cefd8b80a",
+  "readme_file": "data/readme/WenjieDu__PyPOTS.txt",
+  "doc_ai_hits": {
+   "doc_files": 43,
+   "ai_lines_total": 67,
+   "ai_files": 11,
+   "top": [
+    [
+     "README_zh.md",
+     109,
+     "**`ANOD`**: Anomaly Detection, 异常检测."
+    ],
+    [
+     "README_zh.md",
+     115,
+     "| LLM&TSFM | <a href=\"https://time-series.ai\"><img src=\"https://pypots.com/figs/timeseriesai/logo.png\" width=\"26px\" align=\"center\">Time-Series.AI</a>  [^36] | ✅ | ✅ | ✅ | ✅ | ✅ | <a href=\"https://docs.google.com/forms/d/1Ff2ndYUFQEL3tIcwtcR8lWeopQ2vTXX6D_x8WGFKH6E\">Join waitlist</a> |"
+    ],
+    [
+     "README_zh.md",
+     122,
+     "| LLM | Time-LLM🧑‍🔧[^45] | [✅](examples/imputation/timellm_imputation_example.py) | [✅](examples/forecasting/timellm_forecasting_example.py) |  |  |  | `2024 - ICLR` |"
+    ],
+    [
+     "README_zh.md",
+     133,
+     "| LLM | GPT4TS[^46] | [✅](examples/imputation/gpt4ts_imputation_example.py) | [✅](examples/forecasting/gpt4ts_forecasting_example.py) |  |  |  | `2023 - NeurIPS` |"
+    ],
+    [
+     "README_zh.md",
+     174,
+     "🙋 上表中`LLM (Large Language Model)`, `TSFM (Time-Series Foundation Model)`之间的区别:"
+    ],
+    [
+     "README_zh.md",
+     175,
+     "`LLM`是指在大规模文本数据上进行预训练的模型, 可以针对特定任务进行微调."
+    ],
+    [
+     "README_zh.md",
+     316,
+     "> 我们的综述论文[Deep Learning for Multivariate Time Series Imputation: A Survey](https://arxiv.org/abs/2402.04059)"
+    ],
+    [
+     "README_zh.md",
+     323,
+     "如JMLR (track for [Machine Learning Open Source Software](https://www.jmlr.org/mloss/))."
+    ],
+    [
+     "README_zh.md",
+     340,
+     "title = {{PyPOTS v1: A Python Toolkit for Machine Learning on Partially-Observed Time Series}},"
+    ],
+    [
+     "README_zh.md",
+     414,
+     "[Deep learning for clustering of multivariate clinical patient trajectories with missing values](https://academic.oup.com/gigascience/article/8/11/giz134/5626377)."
+    ],
+    [
+     "README_zh.md",
+     423,
+     "[Generative Semi-supervised Learning for Multivariate Time Series Imputation](https://ojs.aaai.org/index.php/AAAI/article/view/17086)."
+    ],
+    [
+     "README_zh.md",
+     493,
+     "[Spectral Temporal Graph Neural Network for Multivariate Time-series Forecasting](https://proceedings.neurips.cc/paper/2020/hash/cdf6581cb7aca4b7e19ef136c6e601a5-Abstract.html)."
+    ],
+    [
+     "README_zh.md",
+     501,
+     "[^36]: Project Gungnir, the world 1st LLM for time-series multitask modeling, will meet you soon. 🚀 Missing values and"
+    ],
+    [
+     "README_zh.md",
+     505,
+     "<a href=\"https://time-series.ai\"><img src=\"https://pypots.com/figs/timeseriesai/logo.png\" width=\"20px\">Time-Series.AI</a>"
+    ],
+    [
+     "README_zh.md",
+     523,
+     "[SegRNN: Segment Recurrent Neural Network for Long-Term Time Series Forecasting](https://arxiv.org/abs/2308.11200)."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "ViktorUJ/cks",
+  "html_url": "https://github.com/ViktorUJ/cks",
+  "description": "Open-source Platform for learning kubernetes and aws eks   and preparation for  for  Certified Kubernetes exams  (CKA ,CKS , CKAD, ICA) ",
+  "stargazers_count": 1635,
+  "forks_count": 311,
+  "pushed_at": "2026-10-25T08:11:06Z",
+  "created_at": "2023-01-22T19:32:21Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "aws",
+   "cka",
+   "cka-exam-preparation",
+   "cka-exam-questions",
+   "ckad",
+   "ckad-exam-questions",
+   "cks",
+   "cks-exam-preparation",
+   "cks-exam-questions",
+   "devops",
+   "eks",
+   "ica",
+   "k8s",
+   "kcsa",
+   "kubeadm",
+   "kubernetes",
+   "kubernetes-learning",
+   "kubernetes-security",
+   "learn-kubernetes",
+   "terraform"
+  ],
+  "default_branch": "master",
+  "homepage": "https://www.youtube.com/@aws-guru",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q18"
+  ],
+  "head_sha": "69380af661466b39df3352405459787f1cf5d949",
+  "readme_file": "data/readme/ViktorUJ__cks.txt",
+  "doc_ai_hits": {
+   "doc_files": 3295,
+   "ai_lines_total": 406,
+   "ai_files": 93,
+   "top": [
+    [
+     "tasks/cka/course/15/es.md",
+     418,
+     "- **Batch/ML y gang scheduling.** Las tareas en las que un conjunto de Pods debe arrancar «todo o"
+    ],
+    [
+     "tasks/cka/course/15/de.md",
+     438,
+     "- **Batch/ML und gang scheduling.** Aufgaben, bei denen ein Satz von Pods „alles oder"
+    ],
+    [
+     "tasks/cka/course/15/fr.md",
+     430,
+     "- **Batch/ML et gang scheduling.** Les tâches dont l'ensemble des Pods doit démarrer « tout ou"
+    ],
+    [
+     "tasks/cka/course/15/README.md",
+     418,
+     "- **Batch/ML and gang scheduling.** The tasks, where a set of the Pods has to start \"all or"
+    ],
+    [
+     "tasks/cka/course/15/tw.md",
+     400,
+     "- **Batch/ML 與 gang scheduling。** 對於一組 Pod 必須「全有或全無」一起啟動的任務"
+    ],
+    [
+     "tasks/cka/course/15/ge.md",
+     418,
+     "- **Batch/ML და gang scheduling.** ამოცანებს, სადაც Pods-ის ნაკრები უნდა გაეშვას „ყველაფერი ან"
+    ],
+    [
+     "tasks/cka/course/15/jp.md",
+     431,
+     "- **Batch/ML と gang scheduling。** Pod のセットが「全部か無しか」で起動しなければ"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/es.md",
+     161,
+     "Para entrenamiento GPU y grandes trabajos ML existen **EC2 Capacity Blocks for ML**: reserva de capacidad de instancias de familia P y Trainium para una fecha futura y un periodo de un día a medio año, hasta ocho semanas de antelación, con disponibilidad garantizada. Es una reserva de aceleradores e"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/ru.md",
+     248,
+     "Для GPU под обучение и крупные ML-джобы есть **EC2 Capacity Blocks for ML**: бронь ёмкости"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/de.md",
+     161,
+     "Für GPU-Training und große ML-Jobs gibt es **EC2 Capacity Blocks for ML**: Reservierte Kapazität von Instances der P-Familie und Trainium für einen zukünftigen Termin und eine Dauer von einem Tag bis zu einem halben Jahr, bis zu acht Wochen im Voraus, mit garantierter Verfügbarkeit. Damit werden kna"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/en.md",
+     161,
+     "For GPU training and large ML jobs, use **EC2 Capacity Blocks for ML**: reserved P-family and Trainium instance capacity for a future date and a period from one day to half a year, up to eight weeks ahead, with guaranteed availability. This reserves scarce accelerators rather than granting a discoun"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/fr.md",
+     161,
+     "Pour l'entraînement GPU et les gros jobs ML, utilisez **EC2 Capacity Blocks for ML** : de la capacité réservée d'instances de famille P et Trainium pour une date future et une période allant d'un jour à un semestre, jusqu'à huit semaines à l'avance, avec disponibilité garantie. Cela réserve des accé"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/tw.md",
+     161,
+     "對 GPU training 與大型 ML jobs，有 **EC2 Capacity Blocks for ML**：預訂未來日期開始、從一天到半年期間的 P-family 與 Trainium instance capacity，最早可提前八週，且保證可用性。這是稀缺 accelerators 的 reservation，而非 discount：nodes 只在有限 training window 啟動，不會永久維持（第 9 章）。"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/ge.md",
+     161,
+     "GPU სწავლებისა და დიდი ML job-ებისთვის არის **EC2 Capacity Blocks for ML**: P-ოჯახისა და Trainium ინსტანსების სიმძლავრის ჯავშანი მომავალი თარიღისთვის, ერთი დღიდან ნახევარ წლამდე ვადით, რვა კვირით ადრე და გარანტირებული ხელმისაწვდომობით. ეს დეფიციტური ამაჩქარებლების რეზერვია და არა ფასდაკლება: ასეთ ჯა"
+    ],
+    [
+     "tasks/eks/course/00-4-ec2/jp.md",
+     161,
+     "GPU 学習と大規模 ML job には **EC2 Capacity Blocks for ML** があります。これは P-family と Trainium インスタンスの capacity を将来の日付に一日から半年まで、最大八週間先まで予約し、availability を保証します。これは不足しがちな accelerator の予約であり割引ではありません。この予約では学習の有限な window 向けにノードを起動し、常時保持はしません (第 9 章)。"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "step-security/harden-runner",
+  "html_url": "https://github.com/step-security/harden-runner",
+  "description": "Harden-Runner is a CI/CD security agent that works like an EDR for GitHub Actions runners. It monitors network egress, file integrity, and process activity on those runners, detecting threats in real-time.",
+  "stargazers_count": 1289,
+  "forks_count": 120,
+  "pushed_at": "2026-10-19T17:00:14Z",
+  "created_at": "2021-10-28T16:58:46Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "actions",
+   "egress-filtering",
+   "github-actions",
+   "hardening",
+   "network-security",
+   "runners",
+   "runtime-security",
+   "security-hardening",
+   "supply-chain-security"
+  ],
+  "default_branch": "main",
+  "homepage": "https://www.stepsecurity.io",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q19"
+  ],
+  "head_sha": "dc2769abcc0fcfbadfc1df54081c1608579ef6b2",
+  "readme_file": "data/readme/step-security__harden-runner.txt",
+  "doc_ai_hits": {
+   "doc_files": 6,
+   "ai_lines_total": 2,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     109,
+     "- **Anomaly Detection:** Spot unusual dependencies and workflow behaviors."
+    ],
+    [
+     "README.md",
+     134,
+     "- **Anomaly Detection:** Once the baseline is created, any future outbound calls not in the baseline trigger a detection."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "wazuh/wazuh-docker",
+  "html_url": "https://github.com/wazuh/wazuh-docker",
+  "description": "Wazuh - Docker containers",
+  "stargazers_count": 1203,
+  "forks_count": 593,
+  "pushed_at": "2026-10-23T18:09:01Z",
+  "created_at": "2016-11-15T18:28:29Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "compliance",
+   "docker",
+   "elasticsearch",
+   "file-integrity-management",
+   "hacktoberfest",
+   "hacktoberfest-accepted",
+   "ids",
+   "incident-response",
+   "intrusion-detection",
+   "log-analysis",
+   "loganalyzer",
+   "monitoring",
+   "ossec",
+   "pci-dss",
+   "policy-monitoring",
+   "security",
+   "security-awareness",
+   "security-hardening",
+   "vulnerability-detection",
+   "wazuh"
+  ],
+  "default_branch": "main",
+  "homepage": "https://wazuh.com",
+  "license": "NOASSERTION",
+  "queries": [
+   "Q01",
+   "Q07"
+  ],
+  "head_sha": "85c51711057c4b229b9b49c98af975692c18be00",
+  "readme_file": "data/readme/wazuh__wazuh-docker.txt",
+  "doc_ai_hits": {
+   "doc_files": 31,
+   "ai_lines_total": 3,
+   "ai_files": 2,
+   "top": [
+    [
+     "docs/ref/upgrade.md",
+     89,
+     "> **Important**: Do not add the `-v` flag. It removes the named volumes, and with them the stored credentials, the indexer data and the dashboard keystore. The next start would take the passwords from `config/credentials/*.env` again and generate a new `wazuh_ai_assistant.encryptionKey`, which makes"
+    ],
+    [
+     "docs/ref/configuration/configuration-files.md",
+     20,
+     "* **`opensearch_dashboards.keystore`**: Secure storage for the dashboard secrets, located at `/usr/share/wazuh-dashboard/config/opensearch_dashboards.keystore`. The image is shipped without a keystore. On the first start, the dashboard's credentials resolver creates it, stores the passwords of `kiba"
+    ],
+    [
+     "docs/ref/configuration/configuration-files.md",
+     122,
+     "Removing the volume (for example, with `docker compose down -v`) deletes the keystore. The next start creates a new one with a different encryption key, and data encrypted by the AI assistant with the previous key can no longer be decrypted."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "DataDog/KubeHound",
+  "html_url": "https://github.com/DataDog/KubeHound",
+  "description": "Tool for building Kubernetes attack paths",
+  "stargazers_count": 1013,
+  "forks_count": 68,
+  "pushed_at": "2026-10-21T07:08:16Z",
+  "created_at": "2023-05-15T07:48:42Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "adversary-emulation",
+   "attack-graph",
+   "attack-paths",
+   "cloud-native-security",
+   "exploit",
+   "kubernetes",
+   "kubernetes-security",
+   "mitre-attack",
+   "purple-team",
+   "red-team",
+   "security-audit",
+   "security-automation",
+   "security-tools"
+  ],
+  "default_branch": "main",
+  "homepage": "https://kubehound.io",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q18",
+   "Q20"
+  ],
+  "head_sha": "b6e43fd764d7c011cd96223e2c301d6e6bc23d4f",
+  "readme_file": "data/readme/DataDog__KubeHound.txt",
+  "doc_ai_hits": {
+   "doc_files": 76,
+   "ai_lines_total": 16,
+   "ai_files": 1,
+   "top": [
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     18,
+     "we approach security monitoring, AI-driven investigations for blue teams, and"
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     24,
+     "natural language or AI-driven workflows. This results in:"
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     27,
+     "- Challenges in integrating with AI-driven security analysis tools."
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     33,
+     "- AI assistance during KubeHound investigations through various MCP servers."
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     35,
+     "- Allowing the customers to compose an AI-powered investigation lab."
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     41,
+     "large language models (LLMs). Think of MCP as a USB-C port for AI applications."
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     43,
+     "peripherals and accessories, MCP provides a standardised way to connect AI"
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     48,
+     "MCP helps build agents and complex workflows on top of LLMs. Since LLMs"
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     51,
+     "- A growing list of pre-built integrations that an LLM can directly plug into."
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     52,
+     "- The flexibility to switch between LLM providers and vendors."
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     55,
+     "By integrating MCP with KubeHound, security investigations can leverage AI-driven"
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     60,
+     "The MCP agent will act as an intermediary layer that enables dynamic, AI-driven"
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     76,
+     "MCP exposes various entities to LLM:"
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     78,
+     "- **tool**: a function which is callable by the LLM model to do action."
+    ],
+    [
+     "exp/khaudit/doc/KEP0007-MCP-Agent.md",
+     80,
+     "- **resource**: to declare specific additional context used during LLM prompt"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "stratosphereips/StratosphereLinuxIPS",
+  "html_url": "https://github.com/stratosphereips/StratosphereLinuxIPS",
+  "description": "Slips, a free software behavioral Python intrusion prevention system (IDS/IPS) that uses machine learning to detect malicious behaviors in the network traffic. Stratosphere Laboratory, AIC, FEL, CVUT in Prague.",
+  "stargazers_count": 896,
+  "forks_count": 207,
+  "pushed_at": "2026-10-25T10:29:11Z",
+  "created_at": "2015-12-08T16:06:38Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "ai",
+   "docker",
+   "endpoint-protection",
+   "gsoc-2023",
+   "gsoc-2024",
+   "ids",
+   "intrusion-detection-system",
+   "intrusion-prevention-system",
+   "ips",
+   "machine-learning",
+   "network-analysis",
+   "network-security",
+   "pcap",
+   "stratosphere-ips",
+   "zeek"
+  ],
+  "default_branch": "master",
+  "homepage": "",
+  "license": "GPL-2.0",
+  "queries": [
+   "Q02",
+   "Q05",
+   "Q07",
+   "Q08",
+   "Q23",
+   "Q26"
+  ],
+  "head_sha": "b5061a961b8348353070e168e8ea3c9101961f4b",
+  "readme_file": "data/readme/stratosphereips__StratosphereLinuxIPS.txt",
+  "doc_ai_hits": {
+   "doc_files": 94,
+   "ai_lines_total": 410,
+   "ai_files": 54,
+   "top": [
+    [
+     "CHANGELOG.md",
+     7,
+     "* Exclude P2P flows from port scan evidence, ML detection, and scoring."
+    ],
+    [
+     "CHANGELOG.md",
+     91,
+     "* Enable ADWIN drift detection by default for HTTPS anomaly detection, with separate hourly and flow drift paths."
+    ],
+    [
+     "CHANGELOG.md",
+     738,
+     "- Slips now allows you to re-train the machine learning model for flows with your own traffic. You can extend the current model, or start from scratch."
+    ],
+    [
+     "README.md",
+     54,
+     "Slips is a powerful endpoint behavioral intrusion prevention and detection system that uses machine learning to detect malicious behaviors in network traffic. Slips can work with network traffic in real-time, PCAP files, and network flows from popular tools like Suricata, Zeek/Bro, and Argus. Slips "
+    ],
+    [
+     "README.md",
+     187,
+     "* **Behavioral Intrusion Prevention**: Slips acts as a powerful system to prevent intrusions based on detecting malicious behaviors in network traffic using machine learning."
+    ],
+    [
+     "docs/feel_project.md",
+     92,
+     "anomalies in the network traffic. One reason for using unsupervised learning,"
+    ],
+    [
+     "docs/create_new_module.md",
+     21,
+     "Slips is a machine learning-based intrusion prevention system for Linux and MacOS, developed at the Stratosphere Laboratories from the Czech Technical University in Prague. Slips reads network traffic flows from several sources, applies multiple detections (including machine learning detections) and"
+    ],
+    [
+     "docs/detection_modules.md",
+     3,
+     "Slips is a behavioral-based IPS that uses machine learning to detect malicious behaviors in the network traffic. It is a modular software that can be extended. When Slips is run, it spawns several child processes to manage the I/O, to profile attackers and to run the detection modules."
+    ],
+    [
+     "docs/detection_modules.md",
+     128,
+     "<td>standalone linear sklearn-based module to detect malicious flows using machine learning.<br/>"
+    ],
+    [
+     "docs/detection_modules.md",
+     134,
+     "<td>standalone online module to detect malicious flows using machine learning.<br/>"
+    ],
+    [
+     "docs/detection_modules.md",
+     145,
+     "<td>analyst-facing module that summarizes each alert and its correlated evidence into one human-readable paragraph using the shared LLM service</td>"
+    ],
+    [
+     "docs/detection_modules.md",
+     265,
+     "This module is used to detect command and control channels in a network by analyzing the features of the network flows and representing them as Stratosphere Behavioral Letters(Stratoletters). This is achieved through the use of a recurrent neural network, which is trained on these letters to identif"
+    ],
+    [
+     "docs/features.md",
+     431,
+     "Slips is a behavioral-based IPS that uses machine learning to detect malicious behaviors in the network traffic. It is a modular software that can be extended. When Slips is run, it spawns several child processes to manage the I/O, to profile attackers and to run the detection modules."
+    ],
+    [
+     "docs/features.md",
+     556,
+     "<td>standalone linear sklearn-based module to detect malicious flows using machine learning.<br/>"
+    ],
+    [
+     "docs/features.md",
+     562,
+     "<td>standalone online module to detect malicious flows using machine learning.<br/>"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "arcjet/arcjet-js",
+  "html_url": "https://github.com/arcjet/arcjet-js",
+  "description": "Runtime security for AI apps and agents: prompt injection detection, tool-call authorization, sensitive-data redaction, bot protection, and rate limiting. Drop it into your JS/TS code.",
+  "stargazers_count": 693,
+  "forks_count": 33,
+  "pushed_at": "2026-10-23T21:31:10Z",
+  "created_at": "2023-11-30T07:25:40Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "agent-security",
+   "ai-agents",
+   "ai-security",
+   "application-security",
+   "bot-detection",
+   "llm-security",
+   "mcp",
+   "pii-detection",
+   "prompt-injection-detection",
+   "rate-limiter",
+   "runtime-security",
+   "tool-authorization",
+   "typescipt"
+  ],
+  "default_branch": "main",
+  "homepage": "https://arcjet.com",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q19"
+  ],
+  "head_sha": "58286cc615fd0248f362eb0fbdbc2734902d8f81",
+  "readme_file": "data/readme/arcjet__arcjet-js.txt",
+  "doc_ai_hits": {
+   "doc_files": 101,
+   "ai_lines_total": 251,
+   "ai_files": 31,
+   "top": [
+    [
+     "README.md",
+     17,
+     "[Arcjet][arcjet] is the runtime security platform that ships in your AI code. Detect prompt injection, authorize agent tool calls, redact sensitive data, and block bots and abuse. Real-time security building blocks you call inside your app, before an action happens."
+    ],
+    [
+     "README.md",
+     160,
+     "| 🔒 [Prompt Injection Detection](#prompt-injection-detection) — block attacks before they reach your LLM           |      ✅      |  ✅   |"
+    ],
+    [
+     "README.md",
+     236,
+     "// Block all automated clients — bots inflate AI costs"
+    ],
+    [
+     "README.md",
+     251,
+     "// Block PII types that should never appear in AI prompts."
+    ],
+    [
+     "README.md",
+     326,
+     "Detect and block prompt injection attacks — attempts to override your AI"
+    ],
+    [
+     "AGENTS.md",
+     55,
+     "This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying"
+    ],
+    [
+     "arcjet-node/README.md",
+     19,
+     "[Arcjet][arcjet] is the runtime security platform that ships in your AI code. Detect prompt injection, authorize agent tool calls, redact sensitive data, and block bots and abuse. Real-time security building blocks you call inside your app, before an action happens."
+    ],
+    [
+     "arcjet-node/README.md",
+     179,
+     "Detect and block prompt injection attacks — attempts to override your AI"
+    ],
+    [
+     "arcjet/README.md",
+     19,
+     "[Arcjet][arcjet] is the runtime security platform that ships in your AI code. Detect prompt injection, authorize agent tool calls, redact sensitive data, and block bots and abuse. Real-time security building blocks you call inside your app, before an action happens."
+    ],
+    [
+     "arcjet-fastify/README.md",
+     19,
+     "[Arcjet][arcjet] is the runtime security platform that ships in your AI code. Detect prompt injection, authorize agent tool calls, redact sensitive data, and block bots and abuse. Real-time security building blocks you call inside your app, before an action happens."
+    ],
+    [
+     "arcjet-fastify/README.md",
+     174,
+     "Detect and block prompt injection attacks — attempts to override your AI"
+    ],
+    [
+     "arcjet-react-router/README.md",
+     22,
+     "[Arcjet][arcjet] is the runtime security platform that ships in your AI code. Detect prompt injection, authorize agent tool calls, redact sensitive data, and block bots and abuse. Real-time security building blocks you call inside your app, before an action happens."
+    ],
+    [
+     "arcjet-react-router/README.md",
+     183,
+     "Detect and block prompt injection attacks — attempts to override your AI"
+    ],
+    [
+     "arcjet-next/README.md",
+     19,
+     "[Arcjet][arcjet] is the runtime security platform that ships in your AI code. Detect prompt injection, authorize agent tool calls, redact sensitive data, and block bots and abuse. Real-time security building blocks you call inside your app, before an action happens."
+    ],
+    [
+     "arcjet-next/README.md",
+     101,
+     "This example protects a Next.js AI chat route: blocking automated clients that"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning",
+  "html_url": "https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning",
+  "description": "Code for IDS-ML: intrusion detection system development using machine learning algorithms (Decision tree, random forest, extra trees, XGBoost, stacking, k-means, Bayesian optimization..)",
+  "stargazers_count": 601,
+  "forks_count": 162,
+  "pushed_at": "2026-04-01T17:54:00Z",
+  "created_at": "2021-05-25T15:50:41Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "autonomous-vehicles",
+   "bayesian-optimization",
+   "catboost",
+   "cicids2017",
+   "cyber-security",
+   "decision-tree",
+   "ensemble-learning",
+   "hpo",
+   "hyperparameter-optimization",
+   "intrusion-detection",
+   "intrusion-detection-system",
+   "kmeans",
+   "lightgbm",
+   "machine-learning",
+   "network-security",
+   "python-examples",
+   "random-forest",
+   "stacking",
+   "xgboost"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q01",
+   "Q02",
+   "Q23",
+   "Q25"
+  ],
+  "head_sha": "502ba86173a8aae5a9b2973fa4e0a42de69fa6ba",
+  "readme_file": "data/readme/Western-OC2-Lab__Intrusion-Detection-System-Using-Machine-Learning.txt",
+  "doc_ai_hits": {
+   "doc_files": 3,
+   "ai_lines_total": 25,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     43,
+     "&emsp; Modern vehicles, including autonomous vehicles and connected vehicles, have adopted an increasing variety of functionalities through connections and communications with other vehicles, smart devices, and infrastructures. However, the growing connectivity of the Internet of Vehicles (IoV) also"
+    ],
+    [
+     "README.md",
+     1,
+     "# Intrusion-Detection-System-Using-Machine-Learning"
+    ],
+    [
+     "README.md",
+     3,
+     "This repository contains the code for the project \"IDS-ML: Intrusion Detection System Development Using Machine Learning\". The code and proposed Intrusion Detection System (IDSs) are general models that can be used in any IDS and anomaly detection applications. In this project, three papers have bee"
+    ],
+    [
+     "README.md",
+     10,
+     "* L. Yang, and A. Shami, “[IDS-ML: An open source code for Intrusion Detection System development using Machine Learning](https://www.sciencedirect.com/science/article/pii/S2665963822001300),\" Software Impacts, vol. 14, pp. 1-4, 2022, doi: 10.1016/j.simpa.2022.100446."
+    ],
+    [
+     "README.md",
+     12,
+     "This repository proposed three **intrusion detection systems** by implementing many **machine learning** algorithms, including tree-based algorithms (**decision tree, random forest, XGBoost, LightGBM, CatBoost etc.**), unsupervised learning algorithms (**k-means**), ensemble learning algorithms (**s"
+    ],
+    [
+     "README.md",
+     16,
+     "- A comprehensive **hyperparameter optimization** tutorial code can be found in: [Hyperparameter-Optimization-of-Machine-Learning-Algorithms](https://github.com/LiYangHart/Hyperparameter-Optimization-of-Machine-Learning-Algorithms)"
+    ],
+    [
+     "README.md",
+     21,
+     "&emsp; The use of autonomous vehicles (AVs) is a promising technology in Intelligent Transportation Systems (ITSs) to improve safety and driving efficiency. Vehicle-to-everything (V2X) technology enables communication among vehicles and other infrastructures. However, AVs and Internet of Vehicles (I"
+    ],
+    [
+     "README.md",
+     25,
+     "<img src=\"https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning/blob/main/Figures/Tree-based_IDS_Overview.jpg\" width=\"280\" />"
+    ],
+    [
+     "README.md",
+     29,
+     "&emsp; Modern vehicles, including connected vehicles and autonomous vehicles, nowadays involve many electronic control units connected through intra-vehicle networks to implement various functionalities and perform actions. Modern vehicles are also connected to external networks through vehicle-to-e"
+    ],
+    [
+     "README.md",
+     30,
+     "&emsp; The proposed MTH-IDS framework consists of two traditional ML stages (data pre-processing and feature engineering) and four tiers of learning models:"
+    ],
+    [
+     "README.md",
+     31,
+     "1. Four tree-based supervised learners — decision tree (DT), random forest (RF), extra trees (ET), and extreme gradient boosting (XGBoost) — used as multi-class classifiers for known attack detection;"
+    ],
+    [
+     "README.md",
+     32,
+     "2. A stacking ensemble model and a Bayesian optimization with tree Parzen estimator (BO-TPE) method for supervised learner optimization;"
+    ],
+    [
+     "README.md",
+     33,
+     "3. A cluster labeling (CL) k-means used as an unsupervised learner for zero-day attack detection;"
+    ],
+    [
+     "README.md",
+     34,
+     "4. Two biased classifiers and a Bayesian optimization with Gaussian process (BO-GP) method for unsupervised learner optimization."
+    ],
+    [
+     "README.md",
+     38,
+     "<img src=\"https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning/blob/main/Figures/MTH-IDS_Overview.png\" width=\"700\" />"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "secureagentics/Adrian",
+  "html_url": "https://github.com/secureagentics/Adrian",
+  "description": "Open-source runtime AI agent security tool - monitors and controls AI agents, catching malicious tool use, prompt injection, and policy drift in real time, before the agent acts.",
+  "stargazers_count": 586,
+  "forks_count": 97,
+  "pushed_at": "2026-10-21T11:53:56Z",
+  "created_at": "2026-05-11T22:55:59Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "aarm",
+   "agent-security",
+   "agentic-ai",
+   "agentic-security",
+   "agents",
+   "ai",
+   "ai-agents",
+   "ai-governance",
+   "ai-security",
+   "langchain",
+   "langgraph",
+   "llm-security",
+   "mcp",
+   "mcp-security",
+   "observability",
+   "openai-agents",
+   "prompt-injection",
+   "runtime-security",
+   "self-hosted",
+   "threat-detection"
+  ],
+  "default_branch": "main",
+  "homepage": "https://secureagentics.ai",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q19"
+  ],
+  "head_sha": "8ad3bdb4abb2184fd56c00718b82c4d8a497bc16",
+  "readme_file": "data/readme/secureagentics__Adrian.txt",
+  "doc_ai_hits": {
+   "doc_files": 22,
+   "ai_lines_total": 27,
+   "ai_files": 8,
+   "top": [
+    [
+     "GET_STARTED_AI_GUIDE.md",
+     3,
+     "> For humans: this is a short setup guide you can give to an AI assistant"
+    ],
+    [
+     "integrations/claude-code/README.md",
+     4,
+     "it with the Adrian backend (LLM-based MAD code classification), and blocks"
+    ],
+    [
+     "sdk/python/README.md",
+     7,
+     "Adrian auto-instruments LangChain / LangGraph and emits **paired events** - each LLM call (`chat_model_start` + `llm_end`) and each tool execution (`tool_start` + `tool_end`) is assembled into a single `PairedEvent` carrying agent identity, parent context, and paired payload. Events stream over WebS"
+    ],
+    [
+     "sdk/python/README.md",
+     63,
+     "5. In Block and Human Review modes, each `ToolNode` invocation awaits the verdict of the LLM pair that requested it (correlated by `tool_call.id`). When the policy halts, synthetic `ToolMessage` responses are returned to the agent; the real tool never runs."
+    ],
+    [
+     "sdk/python/README.md",
+     76,
+     "| Block | `MODE_BLOCK` | `ToolNode.ainvoke` awaits the verdict of the LLM pair that requested its tool calls. In-scope verdicts (`policy_mN=true` for the verdict's MAD prefix) halt with synthetic `ToolMessage(content=\"[BLOCKED by security policy]\")`; out-of-scope continue. Fail-open after `block_tim"
+    ],
+    [
+     "sdk/python/README.md",
+     93,
+     "The classifier targets LLM pairs; tool outputs themselves are not directly classified. A tool-side attack - a benign-looking call whose *output* contains prompt injection or exfiltrated data - still fails: the classifier sees the poisoned output in the *next* LLM turn's input messages, flags the ind"
+    ],
+    [
+     "sdk/typescript/README.md",
+     31,
+     "When connected over WebSocket and the dashboard policy is in **BLOCK** or **HITL** mode, the SDK waits for backend verdicts on tool calls proposed by an LLM turn. In **BLOCK** mode, if no verdict arrives within `blockTimeout` seconds, the SDK **fail-open** and allows execution (matching the Python S"
+    ],
+    [
+     "CONTRIBUTING.md",
+     68,
+     "- **No marketing fluff.** Direct prose; avoid AI cliches."
+    ],
+    [
+     "SECURITY.md",
+     3,
+     "We take the security of Adrian seriously, and we welcome security research. Adrian exists to make AI agents safer, so we would rather hear about a genuine problem than not. This document explains how to report one and what to expect in return."
+    ],
+    [
+     "README.md",
+     27,
+     "Adrian is an open-source, [AARM-aligned](https://aarm.dev) runtime security monitoring and control engine for AI agents. It analyses both agent activity logs (tool calls, actions, outputs) and reasoning traces to detect malicious, misaligned, or out-of-remit behaviour, and optionally intervene in-fl"
+    ],
+    [
+     "README.md",
+     108,
+     "Adrian supports entirely offline, data sovereign deployments using just a handful of docker commands. This repository ships everything needed to run the entire Adrian stack on a single host: the Go backend (WebSocket + dashboard API + AI engine), the Next.js dashboard, the Python SDK, and a Llama.cp"
+    ],
+    [
+     "README.md",
+     231,
+     "- [There's An AI For That](https://theresanaiforthat.com/ai/adrian/?ref=social-icon&v=10763736) <a href=\"https://theresanaiforthat.com/ai/adrian/?ref=social-icon&v=10763736\" target=\"_blank\" rel=\"nofollow\"><img src=\"https://media.theresanaiforthat.com/social/icon_full.svg\" alt=\"Featured on TAAFT\" hei"
+    ],
+    [
+     "GET_STARTED_AI_GUIDE.md",
+     1,
+     "# Adrian - Quick Start AI Guide V2"
+    ],
+    [
+     "GET_STARTED_AI_GUIDE.md",
+     8,
+     "> For AI assistants: follow this guide in order. Keep the language simple."
+    ],
+    [
+     "GET_STARTED_AI_GUIDE.md",
+     17,
+     "> You are setting up Adrian, a security monitoring system for AI agents. To do"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "GACWR/OpenUBA",
+  "html_url": "https://github.com/GACWR/OpenUBA",
+  "description": "A robust, and flexible open source User & Entity Behavior Analytics (UEBA) framework used for Security Analytics. Developed with luv by Data Scientists & Security Analysts from the Cyber Security Industry. [BETA]",
+  "stargazers_count": 523,
+  "forks_count": 282,
+  "pushed_at": "2026-10-17T09:35:35Z",
+  "created_at": "2019-09-24T17:25:23Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "analytics",
+   "anomaly-detection",
+   "cybersecurity",
+   "datascience",
+   "elasticsearch",
+   "elk",
+   "fastapi",
+   "information-security",
+   "machine-learning",
+   "nodejs",
+   "react",
+   "security",
+   "siem",
+   "sklearn",
+   "spark",
+   "tensorflow",
+   "threathunting",
+   "uba",
+   "ueba",
+   "user-behaviour"
+  ],
+  "default_branch": "master",
+  "homepage": "http://openuba.org",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q17"
+  ],
+  "head_sha": "6d7b9cf85d6bff3e16eb5230791252ff2a3bd0ec",
+  "readme_file": "data/readme/GACWR__OpenUBA.txt",
+  "doc_ai_hits": {
+   "doc_files": 20,
+   "ai_lines_total": 24,
+   "ai_files": 6,
+   "top": [
+    [
+     "README.md",
+     220,
+     "| `model_sklearn` | scikit-learn | Isolation Forest anomaly detection |"
+    ],
+    [
+     "CONTRIBUTING.md",
+     79,
+     "- **New ML models** for the Model Library"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     5,
+     "> **Inspired By:** OpenModelStudio (OMS) — General-purpose AI experimentation lab"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     39,
+     "We are bringing OpenModelStudio's powerful experimentation capabilities into OpenUBA, adapted for the User Behavior Analytics domain. The core idea: **give security data scientists an interactive workspace inside OpenUBA where they can prototype anomaly detection models, create visualizations of sec"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     48,
+     "| **Model** | Trainable/inferable ML artifact with lifecycle | Anomaly detectors, risk scorers, entity profilers |"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     55,
+     "- Prototype a new anomaly detection model directly in the platform"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     69,
+     "│     General-purpose AI experiment lab   │"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     166,
+     "- LLM assistant with tool execution"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     582,
+     "# Install ML frameworks"
+    ],
+    [
+     "WORKSPACES_IMPLEMENTATION_PLAN.md",
+     1776,
+     "| LLM tools (agentic) | Stable | **P3 — Low** | AI assistant tool use |"
+    ],
+    [
+     "README.md",
+     37,
+     "- [LLM Assistant](#llm-assistant)"
+    ],
+    [
+     "README.md",
+     184,
+     "- Anomaly detection result browsing, filtering, and acknowledgment"
+    ],
+    [
+     "README.md",
+     188,
+     "- Integrated LLM assistant for contextual analysis"
+    ],
+    [
+     "README.md",
+     221,
+     "| `model_pytorch` | PyTorch | Neural network-based behavior analysis |"
+    ],
+    [
+     "README.md",
+     222,
+     "| `model_tensorflow` | TensorFlow | Deep learning behavior model |"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "faucetsdn/poseidon",
+  "html_url": "https://github.com/faucetsdn/poseidon",
+  "description": "Poseidon is a python-based application that leverages software defined networks (SDN) to acquire and then feed network traffic to a number of machine learning techniques.  The machine learning algorithms classify and predict the type of device.",
+  "stargazers_count": 434,
+  "forks_count": 127,
+  "pushed_at": "2026-01-06T18:49:09Z",
+  "created_at": "2016-05-10T14:40:30Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "automation",
+   "docker",
+   "faucet",
+   "hacktoberfest",
+   "machine-learning",
+   "network-analysis",
+   "network-forensics",
+   "network-monitoring",
+   "network-traffic",
+   "network-traffic-capture",
+   "network-traffic-classification",
+   "networking",
+   "pcap",
+   "pcap-analyzer",
+   "pcap-files",
+   "sdn",
+   "sdn-controller",
+   "security",
+   "software-defined-network"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q14"
+  ],
+  "head_sha": "7a290d1350bca59c20ff18364c650fc7babdad21",
+  "readme_file": "data/readme/faucetsdn__poseidon.txt",
+  "doc_ai_hits": {
+   "doc_files": 7,
+   "ai_lines_total": 11,
+   "ai_files": 3,
+   "top": [
+    [
+     "README.md",
+     12,
+     "Poseidon began as a joint effort between two of the IQT Labs: [Cyber Reboot](https://www.cyberreboot.org/) and [Lab41](http://www.lab41.org/). The project's goal is to explore approaches to better identify what nodes are on a given (computer) network and understand what they are doing.  The project "
+    ],
+    [
+     "README.md",
+     112,
+     "Poseidon, an application that leverages software defined networks (SDN) to acquire and then feed network traffic to a number of machine learning techniques. For more info visit: https://github.com/IQTLabs/poseidon"
+    ],
+    [
+     "CHANGELOG.md",
+     606,
+     "- Reinvestigates if ML results come back with nothing"
+    ],
+    [
+     "README.md",
+     29,
+     "The Poseidon project originally began as an experiment to test the merits of leveraging SDN and machine learning techniques to detect abnormal network behavior. (Please read our [blogs posts](#additional-info) linked below for several years of background) While that long-term goal remains, the unfor"
+    ],
+    [
+     "README.md",
+     274,
+     "- [Using machine learning to classify devices on your network](https://blog.cyberreboot.org/using-machine-learning-to-classify-devices-on-your-network-e9bb98cbfdb6)"
+    ],
+    [
+     "lib/poseidon_core/poseidon_core/metadata/nmap-mac-prefixes.txt",
+     4992,
+     "4898CA\tSichuan AI-Link"
+    ],
+    [
+     "lib/poseidon_core/poseidon_core/metadata/nmap-mac-prefixes.txt",
+     5211,
+     "501395\tSichuan AI-Link"
+    ],
+    [
+     "lib/poseidon_core/poseidon_core/metadata/nmap-mac-prefixes.txt",
+     10042,
+     "308841\tSichuan AI-Link"
+    ],
+    [
+     "lib/poseidon_core/poseidon_core/metadata/nmap-mac-prefixes.txt",
+     20623,
+     "D4B761\tSichuan AI-Link"
+    ],
+    [
+     "lib/poseidon_core/poseidon_core/metadata/nmap-mac-prefixes.txt",
+     25906,
+     "44B295\tSichuan AI-Link"
+    ],
+    [
+     "lib/poseidon_core/poseidon_core/metadata/nmap-mac-prefixes.txt",
+     25920,
+     "889746\tSichuan AI-Link"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "linwhitehat/ETA-Resource",
+  "html_url": "https://github.com/linwhitehat/ETA-Resource",
+  "description": "Materials about Encrypted Traffic Analysis",
+  "stargazers_count": 401,
+  "forks_count": 69,
+  "pushed_at": "2026-10-10T06:19:27Z",
+  "created_at": "2022-01-03T09:14:02Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "awesome-list",
+   "benchmark",
+   "dataset",
+   "network-traffic-analysis",
+   "research-paper",
+   "research-project",
+   "survey"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q13"
+  ],
+  "head_sha": "5cb46a44aa77c5bfff29030d879b713de82c02ec",
+  "readme_file": "data/readme/linwhitehat__ETA-Resource.txt",
+  "doc_ai_hits": {
+   "doc_files": 1,
+   "ai_lines_total": 69,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     162,
+     "* [Machine Learning-Powered Encrypted Network Traffic Analysis: A Comprehensive Survey](https://ieeexplore.ieee.org/document/9896143). Meng Shen. `IEEE Communications Surveys & Tutorials 2023`."
+    ],
+    [
+     "README.md",
+     165,
+     "* [Towards the Deployment of Machine Learning Solutions in Network Traffic Classification: A Systematic Survey](https://ieeexplore.ieee.org/document/8543584). Fannia Pacheco. `IEEE Communications Surveys & Tutorials 2019`."
+    ],
+    [
+     "README.md",
+     174,
+     "* [Designing and engineering a Q&A LLM for network packet representation](https://webthesis.biblio.polito.it/secure/33158/1/tesi.pdf). Giovanni Dettori. `Politecnico di Torino, Master's Degree Thesis, 2024`."
+    ],
+    [
+     "README.md",
+     182,
+     "* [BTRFormer: Hierarchical Learning of Encrypted Traffic Using a Masked Autoencoder with Block-Based Traffic Representation](https://ieeexplore.ieee.org/abstract/document/11192383). Junnan Yin. `ICNP 2025`. [[code]](https://github.com/yyyjn/BTRFormer)"
+    ],
+    [
+     "README.md",
+     189,
+     "* [Yet Another Traffic Classifier: A Masked Autoencoder Based Traffic Transformer with Multi-Level Flow Representation](https://ojs.aaai.org/index.php/AAAI/article/view/25674). Ruijie Zhao. `AAAI 2023`. [[code]](https://github.com/NSSL-SJTU/YaTC)"
+    ],
+    [
+     "README.md",
+     190,
+     "* [MT-FlowFormer: A Semi-Supervised Flow Transformer for Encrypted Traffic Classification](https://dl.acm.org/doi/10.1145/3534678.3539314). Ruijie Zhao. `KDD 2022`."
+    ],
+    [
+     "README.md",
+     200,
+     "* [Enabling Efficient Flow Classification for ML-based Network Security Applications](https://www.ndss-symposium.org/wp-content/uploads/ndss2021_7C-2_24067_paper.pdf). Diogo Barradas. `NDSS 2021`. [[code]](https://github.com/dmbb/FlowLens)"
+    ],
+    [
+     "README.md",
+     226,
+     "* [Flow-MAE: Leveraging Masked AutoEncoder for Accurate, Efficient and Robust Malicious Traffic Classification](https://dl.acm.org/doi/10.1145/3607199.3607206#core-collateral-purchase-access). Zijun Hang. `RAID 2023`. [[code]](https://github.com/NLear/Flow-MAE)"
+    ],
+    [
+     "README.md",
+     312,
+     "* [FlowPrint: Semi-Supervised Mobile-App Fingerprinting on Encrypted Network Traffic](https://www.ndss-symposium.org/wp-content/uploads/2020/02/24412.pdf). Thijs van Ede. `NDSS 2020`. [[code]](https://github.com/Thijsvanede/FlowPrint)"
+    ],
+    [
+     "README.md",
+     345,
+     "* [Respond to Change with Constancy: Instruction-tuning with LLM for Non-I.I.D. Network Traffic Classification](https://doi.org/10.1109/TIFS.2025.3574971). Xinjie Lin. `TIFS 2025`."
+    ],
+    [
+     "README.md",
+     347,
+     "* [Facing Anomalies Head-On: Network Traffic Anomaly Detection via Uncertainty-Inspired Inter-Sample Differences](https://openreview.net/forum?id=hcXmL63aOJ#discussion). Xinglin Lian. `WWW 2025`."
+    ],
+    [
+     "README.md",
+     352,
+     "* [Accurate mobile-app fingerprinting using flow-level relationship with graph neural networks](https://www.sciencedirect.com/science/article/pii/S1389128622003577). Minghao Jiang. `Computer Networks 2022`."
+    ],
+    [
+     "README.md",
+     365,
+     "* [Knowing the unknowns: Network traffic detection with open-set semi-supervised learning](https://www.sciencedirect.com/science/article/abs/pii/S1389128624004626). Rui Chen. `Computer Networks 2024`."
+    ],
+    [
+     "README.md",
+     391,
+     "* [Explainable Anomaly Detection in Network Traffic Using Normalizing Flows](https://xplorestaging.ieee.org/document/11201273). Lior Shafir. `ToN 2025`."
+    ],
+    [
+     "README.md",
+     398,
+     "<!-- * [Explaining Deep Learning Models for Per-packet Encrypted Network Traffic Classification](https://ant.isi.edu/~hardaker/papers/Explaining_Deep_Learning_Models_for_Per-packet_Encrypted_Network_Traffic_Classification.pdf#:~:text=we%20propose%20a%20methodology%20to,directions%20toward%20optimizi"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "ML4ITS/mtad-gat-pytorch",
+  "html_url": "https://github.com/ML4ITS/mtad-gat-pytorch",
+  "description": "PyTorch implementation of MTAD-GAT (Multivariate Time-Series Anomaly Detection via Graph Attention Networks) by Zhao et. al (2020, https://arxiv.org/abs/2009.02040).",
+  "stargazers_count": 398,
+  "forks_count": 86,
+  "pushed_at": "2026-09-18T20:12:36Z",
+  "created_at": "2021-06-14T14:53:17Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "2021",
+   "anomaly-detection",
+   "attention",
+   "deep-learning",
+   "gnn",
+   "graph-attention-networks",
+   "graph-neural-networks",
+   "mtad-gat",
+   "pytorch",
+   "time-series"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q30"
+  ],
+  "head_sha": "a3719416527d57e0e364f9b489c5368ade1bc8e7",
+  "readme_file": "data/readme/ML4ITS__mtad-gat-pytorch.txt",
+  "doc_ai_hits": {
+   "doc_files": 64,
+   "ai_lines_total": 2,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     6,
+     "Our implementation of MTAD-GAT: Multivariate Time-series Anomaly Detection (MTAD) via Graph Attention Networks (GAT) by [Zhao et al. (2020)](https://arxiv.org/pdf/2009.02040.pdf)."
+    ],
+    [
+     "README.md",
+     8,
+     "- This repo includes a complete framework for multivariate anomaly detection, using a model that is heavily inspired by MTAD-GAT."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "helixmap/sigwood",
+  "html_url": "https://github.com/helixmap/sigwood",
+  "description": "Local-first threat hunting for the logs you already have: Zeek, Pi-hole, syslog or the systemd journal, CloudTrail. Every run names the technique behind each detector. No agent, no daemon, no black box - between grep and a SIEM.",
+  "stargazers_count": 324,
+  "forks_count": 14,
+  "pushed_at": "2026-10-24T23:42:48Z",
+  "created_at": "2026-07-10T04:20:56Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "blue-team",
+   "cloudtrail",
+   "dfir",
+   "homelab",
+   "journald",
+   "log-analysis",
+   "network-security",
+   "pihole",
+   "python",
+   "security-tools",
+   "self-hosted",
+   "syslog",
+   "threat-hunting",
+   "zeek"
+  ],
+  "default_branch": "main",
+  "homepage": "https://pypi.org/project/sigwood/",
+  "license": "MIT",
+  "queries": [
+   "Q16"
+  ],
+  "head_sha": "61d233c17d54dbdadce5ee0320518682fabd04b7",
+  "readme_file": "data/readme/helixmap__sigwood.txt",
+  "doc_ai_hits": {
+   "doc_files": 23,
+   "ai_lines_total": 7,
+   "ai_files": 3,
+   "top": [
+    [
+     "README.md",
+     27,
+     "> Built with heavy AI assistance under human review;"
+    ],
+    [
+     "docs/FAQ.md",
+     104,
+     "analysis engine with a machine-learning module set, run over flows or captures."
+    ],
+    [
+     "docs/FAQ.md",
+     358,
+     "for free, and make the method visible.** sigwood is not a rule engine wearing an ML"
+    ],
+    [
+     "docs/FAQ.md",
+     691,
+     "The signal-processing and unsupervised-ML approaches - FFT for periodic-beacon detection and"
+    ],
+    [
+     "docs/FAQ.md",
+     702,
+     "### A brand-new repo, a short history, tidy docs - was this written by AI?"
+    ],
+    [
+     "docs/FAQ.md",
+     704,
+     "Yes: development was AI-assisted (Claude & Codex working together in a harness"
+    ],
+    [
+     "docs/KNOWN-ISSUES.md",
+     492,
+     "**The session-shape leg is absent.** Its autoencoder did not beat the baseline on held-back"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "Albertsr/Anomaly-Detection",
+  "html_url": "https://github.com/Albertsr/Anomaly-Detection",
+  "description": "UnSupervised and Semi-Supervise Anomaly Detection  / IsolationForest / KernelPCA Detection / ADOA / etc.",
+  "stargazers_count": 305,
+  "forks_count": 93,
+  "pushed_at": "2026-08-08T02:06:09Z",
+  "created_at": "2018-09-24T05:29:09Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "data-mining",
+   "intrusion-detection-system",
+   "isolation-forest",
+   "kernel-pca",
+   "lof",
+   "mahalanobis-distance",
+   "pca",
+   "pca-analysis",
+   "principal-component-analysis",
+   "pulearning",
+   "semi-supervised-learning"
+  ],
+  "default_branch": "master",
+  "homepage": "https://github.com/Albertsr/Anomaly-Detection",
+  "license": "MIT",
+  "queries": [
+   "Q02"
+  ],
+  "head_sha": "0d8ffd61b0e33e97a8e34a2513fab546a5fdaf95",
+  "readme_file": "data/readme/Albertsr__Anomaly-Detection.txt",
+  "doc_ai_hits": {
+   "doc_files": 10,
+   "ai_lines_total": 94,
+   "ai_files": 9,
+   "top": [
+    [
+     "README.zh-CN.md",
+     7,
+     "> **证据边界：** 本文历史图表和对比结果仅对应当时的数据生成方式、参数与实验范围。无真实标签时，与 Isolation Forest 的重合程度只能称为检测器一致性，不能当作准确率或普遍性能证明。"
+    ],
+    [
+     "README.zh-CN.md",
+     16,
+     "### 1.1 Isolation Forest"
+    ],
+    [
+     "README.zh-CN.md",
+     17,
+     "- **算法论文：** [Isolation Forest [Liu et.al, 2008]](https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf)"
+    ],
+    [
+     "README.zh-CN.md",
+     18,
+     "- **算法解析：** [Isolation Forest算法解析](https://github.com/Albertsr/Anomaly-Detection/blob/master/UnSupervised-Isolation%20Forest/ReadMe.md)"
+    ],
+    [
+     "README.zh-CN.md",
+     19,
+     "- **算法应用：** [isolationforest.py](https://github.com/Albertsr/Anomaly-Detection/blob/master/UnSupervised-Isolation%20Forest/IsolationForest.py)"
+    ],
+    [
+     "README.zh-CN.md",
+     86,
+     "- 如果数据集中异常样本的索引未知，则仅将 Isolation Forest 返回的异常样本索引作为参考检测结果，用于比较检测器之间的一致性"
+    ],
+    [
+     "README.zh-CN.md",
+     118,
+     "#### 3）Isolation Forest"
+    ],
+    [
+     "README.zh-CN.md",
+     119,
+     "- Isolation Forest（孤立森林）在当时的实验中表现相对稳定；当验证数据的真实异常索引未知时，本文曾将其预测值作为参考，用于比较其他检测器的一致程度，而不是判定真实性能"
+    ],
+    [
+     "README.md",
+     78,
+     "The following figure is preserved because it shows the range of algorithms explored in the original Python experiments: Isolation Forest, LOF, Mahalanobis distance, PCA/KPCA reconstruction error, RobustPCC, and two One-Class SVM configurations."
+    ],
+    [
+     "README.md",
+     105,
+     "| Unsupervised | [Isolation Forest](UnSupervised-Isolation%20Forest/ReadMe.md) | Paper notes and a scikit-learn example | Historical example · 2018-era dependency API |"
+    ],
+    [
+     "README.md",
+     148,
+     "- **Follow the unsupervised collection:** [Isolation Forest](UnSupervised-Isolation%20Forest/ReadMe.md) → [Mahalanobis distance](UnSupervised-Mahalanobis%20Distance/ReadMe.md) → [Local Outlier Factor](UnSupervised-Local%20Outlier%20Factor/ReadMe.md)."
+    ],
+    [
+     "README.md",
+     161,
+     "KADOA is presented here as an experimental variation proposed by Ma Xiao. It retains the broader clustering-and-weighting structure of ADOA while replacing the Isolation Forest component with Kernel PCA reconstruction error."
+    ],
+    [
+     "ROADMAP.md",
+     54,
+     "- Consider Deep Isolation Forest only after the benchmark and maintenance cost are understood."
+    ],
+    [
+     "UnSupervised-Isolation Forest/ReadMe.md",
+     53,
+     "![Isolation Score](https://github.com/Albertsr/Anomaly-Detection/blob/master/UnSupervised-Isolation%20Forest/Pics/Isolation%20Score.jpg)"
+    ],
+    [
+     "README.zh-CN.md",
+     14,
+     "# 第一部分：无监督异常检测 (Unsupervised Detection)"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "wazuh/wazuh-documentation",
+  "html_url": "https://github.com/wazuh/wazuh-documentation",
+  "description": "Wazuh - Project documentation",
+  "stargazers_count": 274,
+  "forks_count": 399,
+  "pushed_at": "2026-10-23T21:30:23Z",
+  "created_at": "2015-09-14T17:36:14Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "compliance",
+   "documentation",
+   "elasticsearch",
+   "file-integrity-management",
+   "fim",
+   "incident-response",
+   "intrusion-detection",
+   "log-analysis",
+   "loganalyzer",
+   "monitoring",
+   "openscap",
+   "ossec",
+   "pci-dss",
+   "reference",
+   "security",
+   "security-awareness",
+   "security-hardening",
+   "vulnerability-detection",
+   "wazuh"
+  ],
+  "default_branch": "main",
+  "homepage": "https://wazuh.com",
+  "license": null,
+  "queries": [
+   "Q01"
+  ],
+  "head_sha": "06bb213cbf1de2781d243392da69189c9147f973",
+  "readme_file": "data/readme/wazuh__wazuh-documentation.txt",
+  "doc_ai_hits": {
+   "doc_files": 790,
+   "ai_lines_total": 81,
+   "ai_files": 16,
+   "top": [
+    [
+     "source/proof-of-concept-guide/leveraging-llms-for-alert-enrichment.rst",
+     9,
+     "**Large Language Model** is a type of artificial intelligence (AI) model designed to understand, generate, and manipulate human language. These models are typically built using machine learning techniques, particularly those involving deep learning and neural networks. LLMs can add human-like intell"
+    ],
+    [
+     "source/proof-of-concept-guide/leveraging-llms-for-alert-enrichment.rst",
+     11,
+     "YARA is a tool that detects and classifies malware artifacts. While YARA can identify known patterns and signatures of malicious activity, human intervention is often required to interpret and contextualize the output of YARA scans. ChatGPT is a generative AI chatbot developed by OpenAI. It provides"
+    ],
+    [
+     "CHANGELOG.md",
+     29,
+     "- Added the *Incident response* dashboard section, the *Email* notification channel, and the *AI Assistant* configuration documentation to the *Wazuh dashboard* section. ([#10033](https://github.com/wazuh/wazuh-documentation/pull/10033))"
+    ],
+    [
+     "CHANGELOG.md",
+     278,
+     "- **Post-release**: Added LLMs-ready documentation. ([#9201](https://github.com/wazuh/wazuh-documentation/pull/9201)) ([#9232](https://github.com/wazuh/wazuh-documentation/pull/9232)) ([#9238](https://github.com/wazuh/wazuh-documentation/pull/9238))"
+    ],
+    [
+     "CHANGELOG.md",
+     473,
+     "- **Post-release**: Added the *Wazuh AI Analyst service* section to the Cloud service documentation. ([#8690](https://github.com/wazuh/wazuh-documentation/pull/8690))"
+    ],
+    [
+     "CHANGELOG.md",
+     518,
+     "- **Post-release**: Updated images and powershell command in **Leveraging LLMs for alert enrichment** PoC. [#8888](https://github.com/wazuh/wazuh-documentation/pull/8888)"
+    ],
+    [
+     "CHANGELOG.md",
+     537,
+     "- **Post-release**: Fixed incorrect URL and filepaths in the YARA download steps of the *Leveraging LLMs for Alert Enrichment* PoC. ([#8686](https://github.com/wazuh/wazuh-documentation/pull/8686))"
+    ],
+    [
+     "CHANGELOG.md",
+     566,
+     "- **Post-release**: Updated images and powershell command in **Leveraging LLMs for alert enrichment** PoC. [#8889](https://github.com/wazuh/wazuh-documentation/pull/8889)"
+    ],
+    [
+     "source/llms.txt",
+     3,
+     "## Instructions for AI Agents"
+    ],
+    [
+     "source/llms.txt",
+     4,
+     "Guidelines for how artificial intelligence tools should access, ingest, and reference Wazuh documentation."
+    ],
+    [
+     "source/compliance/nist/malware-detection.rst",
+     21,
+     "-  **SI-3 Malicious code protection:** \"*Malicious code protection mechanisms include both signature and non-signature-based technologies. Non-signature-based detection mechanisms include artificial intelligence techniques that use heuristics to detect, analyze, and describe the characteristics or b"
+    ],
+    [
+     "source/cloud-service/ai-analyst.rst",
+     4,
+     ":description: The Wazuh AI Analyst service gives Wazuh Cloud users insights into their security posture and threat remediation recommendations."
+    ],
+    [
+     "source/cloud-service/ai-analyst.rst",
+     9,
+     "The Wazuh AI Analyst service provides Wazuh Cloud users with insights into their security posture and offers recommendations on how to remediate threats detected within their Wazuh Cloud subscription."
+    ],
+    [
+     "source/cloud-service/ai-analyst.rst",
+     11,
+     "This service is an automated AI-powered security analysis solution that integrates Wazuh Cloud with AI models. It leverages machine learning capabilities to process security data and deliver actionable insights to help improve organizational security."
+    ],
+    [
+     "source/cloud-service/ai-analyst.rst",
+     22,
+     "AI Analyst email"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "kubesec-diagram/kubesec-diagram.github.io",
+  "html_url": "https://github.com/kubesec-diagram/kubesec-diagram.github.io",
+  "description": null,
+  "stargazers_count": 263,
+  "forks_count": 25,
+  "pushed_at": "2026-10-14T19:20:28Z",
+  "created_at": "2024-12-17T13:49:11Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "cloud-native",
+   "kubernetes",
+   "kubernetes-security",
+   "security"
+  ],
+  "default_branch": "main",
+  "homepage": "https://kubesec-diagram.github.io/",
+  "license": "MIT",
+  "queries": [
+   "Q18"
+  ],
+  "head_sha": "c0d0fcb3e4db2e078a66c2a49ec9bba09f35c955",
+  "readme_file": "data/readme/kubesec-diagram__kubesec-diagram.github.io.txt",
+  "doc_ai_hits": {
+   "doc_files": 0,
+   "ai_lines_total": 0,
+   "ai_files": 0,
+   "top": []
+  }
+ },
+ {
+  "full_name": "k8scout/k8scout",
+  "html_url": "https://github.com/k8scout/k8scout",
+  "description": "Drop a single binary into a compromised Kubernetes pod and instantly map every   realistic attack path to cluster-admin, node escape, secret theft, and cloud IAM takeover.",
+  "stargazers_count": 258,
+  "forks_count": 25,
+  "pushed_at": "2026-10-13T19:37:09Z",
+  "created_at": "2026-03-03T14:35:53Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "cloud-security",
+   "kubernetes",
+   "kubernetes-security",
+   "pentesting-tool"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q18"
+  ],
+  "head_sha": "f10a87c30d9bcc0d378530e3cdfb475bde3913b1",
+  "readme_file": "data/readme/k8scout__k8scout.txt",
+  "doc_ai_hits": {
+   "doc_files": 1,
+   "ai_lines_total": 4,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     104,
+     "Recon skips graph building, inference, and AI — it's the fastest way to answer"
+    ],
+    [
+     "README.md",
+     123,
+     "### With AI narrative"
+    ],
+    [
+     "README.md",
+     185,
+     "├── 7. Optional: AI risk narrative (GPT-4o)"
+    ],
+    [
+     "README.md",
+     230,
+     "--skip-ai               Skip AI narrative generation"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "satta/awesome-suricata",
+  "html_url": "https://github.com/satta/awesome-suricata",
+  "description": "A curated list of awesome things related to Suricata",
+  "stargazers_count": 246,
+  "forks_count": 22,
+  "pushed_at": "2026-08-20T09:28:44Z",
+  "created_at": "2022-11-11T13:13:47Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "awesome",
+   "awesome-list",
+   "ids",
+   "ips",
+   "lists",
+   "nsm",
+   "suricata"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "CC0-1.0",
+  "queries": [
+   "Q07",
+   "Q08"
+  ],
+  "head_sha": "661a21dafe300b3a055937f7fe706c4973df80de",
+  "readme_file": "data/readme/satta__awesome-suricata.txt",
+  "doc_ai_hits": {
+   "doc_files": 3,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     111,
+     "- [Hunting rules](https://github.com/travisbgreen/hunting-rules) - Suricata IDS alert rules for network anomaly detection from Travis Green."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "zimingttkx/Network-Security-Based-On-ML",
+  "html_url": "https://github.com/zimingttkx/Network-Security-Based-On-ML",
+  "description": "NIPS — Machine-Learning-Based Network Intrusion Prevention System | Kitsune/LUCID integrated | Online unsupervised anomaly detection | Kernel-level real-time traffic interception | FastAPI + CLI management",
+  "stargazers_count": 217,
+  "forks_count": 29,
+  "pushed_at": "2026-10-02T11:32:37Z",
+  "created_at": "2025-07-03T08:45:26Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "beginner-friendly",
+   "cybersecurity",
+   "fastapi",
+   "machine-learning",
+   "ml-project",
+   "python",
+   "scikit-learn",
+   "threat-detection",
+   "web-application",
+   "xgboost"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q22",
+   "Q26",
+   "Q30"
+  ],
+  "head_sha": "c1b21ca806e9ae14ab6b37c81fa9001f38e554dd",
+  "readme_file": "data/readme/zimingttkx__Network-Security-Based-On-ML.txt",
+  "doc_ai_hits": {
+   "doc_files": 10,
+   "ai_lines_total": 55,
+   "ai_files": 8,
+   "top": [
+    [
+     "CHANGELOG.md",
+     18,
+     "- Shadow mode for ML detectors: a detector entry with `enforce: false` is consulted and its verdicts recorded — BLOCKs count into `total_shadow_blocked` on `/api/v1/status` and `nips_packets_shadow_blocked_total` on `/metrics`, and every shadow verdict reaches the alert trail as an `action=log` row "
+    ],
+    [
+     "CHANGELOG.md",
+     32,
+     "- The real-capture quality gate scores three fixed draws (the low, middle and high of a twelve-seed sweep) and bounds their median false-positive rate instead of bounding a single unseeded run, plus a wider bound that no draw is catastrophic. KitNET draws its autoencoder weights from the global RNG,"
+    ],
+    [
+     "CHANGELOG.md",
+     60,
+     "- Example detector (`networksecurity/engine/threshold_detector.py`): `configure()` decided whether to store an int or a float with `default == int(default)` — which is also true of the float default `5.0`, so `window_seconds` always took the integer branch. `0.5` cleared its own floor check and was "
+    ],
+    [
+     "CHANGELOG.md",
+     64,
+     "- `scripts/verify_fpr_regression.py`: its attack-detection half printed \"TPR on SYN flood 100%\" while drawing 500 packets from a 5 148-address pool at 1 ms spacing — about one packet per source, so the per-source limit was never approached — and scoring them through the whole pipeline with ML enable"
+    ],
+    [
+     "ARCHITECTURE.md",
+     250,
+     "| `ready -> bool` | `False` means \"cannot score at all\" (no model loaded, for example). Such a detector is consulted on no packet **and does not count as ML coverage** — see the table below. Warm-up is not `False`: a detector that is still training is covering traffic, and calling that an outage wou"
+    ],
+    [
+     "ARCHITECTURE.md",
+     280,
+     "| ML on, only shadow (`enforce: false`) detectors mounted, and they ran | **ALLOW** — a healthy shadow detector is coverage: it looked at the packet and recorded what it saw |"
+    ],
+    [
+     "ARCHITECTURE.md",
+     284,
+     "A consequence of the same short-circuit deserves stating because it is easy to be surprised by: **a rule layer that blocks most traffic also starves the learning detectors of training samples.** Kitsune learns from every packet the chain shows it, and a packet decided by the rule engine never reache"
+    ],
+    [
+     "README.zh-CN.md",
+     7,
+     "**为什么叫 NIPS？** 这个短名不只是文档叫法：iptables 链名（`NIPS`）、API 令牌环境变量（`NIPS_API_TOKEN`）、systemd 单元前缀（`nips-*`）与 Prometheus 指标前缀（`nips_*`）都用它。仓库名 `Network-Security-Based-On-ML` 描述的是项目内容；NIPS 是代码里真正的名字。"
+    ],
+    [
+     "README.zh-CN.md",
+     48,
+     "`enabled: false` 时，ML 相关模块**既不导入也不构造**：把 `networksecurity/engine/kitsune/` 和 `networksecurity/engine/lucid/` 两个目录整个删掉，剩下的是一套能正常工作的、只依赖规则的部署。打开之后，某个检测器建不起来只会被记录并跳过，不会让进程起不来。第三方检测器要实现什么接口（`process_packet` / `configure` / `ready` / `status`），以及这个开关如何决定 fail-closed 的边界，见 [ARCHITECTURE.md 的检测器契约一节](ARCHI"
+    ],
+    [
+     "README.zh-CN.md",
+     236,
+     "| `action` | `block` 内联丢弃该包；`log` 只计数并放行到 ML 阶段 |"
+    ],
+    [
+     "README.zh-CN.md",
+     344,
+     "- 通过升级策略（`config.yaml` 的 `blocking:`）执行 BLOCK 判决，且**仅对 ML 检测器的 BLOCK 生效**。规则引擎的判决（黑名单命中、限速、协议过滤）是确定性的、已经逐包内联执行，因此不计 strike、不参与升级——这同时保证了操作员的黑名单条目永远不会被封禁生命周期改动。"
+    ],
+    [
+     "README.zh-CN.md",
+     345,
+     "- 单次 ML BLOCK 只内联丢弃当前包，并给源 IP 计一次 strike。"
+    ],
+    [
+     "SECURITY.md",
+     9,
+     "- Packet-level anomaly detection (Kitsune, LUCID)"
+    ],
+    [
+     "SECURITY.md",
+     42,
+     "2. **Graduated enforcement (ML verdicts only)**: a single ML-detector BLOCK verdict only inline-drops and counts a strike; kernel DROPs (temp bans) require crossing the strike threshold, and permanent bans require repeated escalation (`blocking:` in config.yaml). Rule-engine verdicts (blacklist / ra"
+    ],
+    [
+     "README.md",
+     7,
+     "**Why \"NIPS\"?** The short name is load-bearing: it is the iptables chain (`NIPS`), the API token variable (`NIPS_API_TOKEN`), the systemd unit prefix (`nips-*`) and the Prometheus metric prefix (`nips_*`). The repository name, `Network-Security-Based-On-ML`, describes the project; NIPS is what the c"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "Western-OC2-Lab/Intrusion-Detection-System-Using-CNN-and-Transfer-Learning",
+  "html_url": "https://github.com/Western-OC2-Lab/Intrusion-Detection-System-Using-CNN-and-Transfer-Learning",
+  "description": "Code for intrusion detection system (IDS) development using CNN models and transfer learning",
+  "stargazers_count": 205,
+  "forks_count": 45,
+  "pushed_at": "2026-04-20T20:18:52Z",
+  "created_at": "2022-01-25T02:37:29Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "autonomous-vehicles",
+   "can-bus",
+   "cnn",
+   "connected-vehicle",
+   "convolutional-neural-networks",
+   "cyber-security",
+   "deep-learning",
+   "ensemble-learning",
+   "hyperparameter-optimization",
+   "intrusion-detection",
+   "machine-learning",
+   "network-security",
+   "python-examples",
+   "transfer-learning"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q01",
+   "Q23",
+   "Q25"
+  ],
+  "head_sha": "6bddde451e85714dee5e0f61377b955fc32b15ea",
+  "readme_file": "data/readme/Western-OC2-Lab__Intrusion-Detection-System-Using-CNN-and-Transfer-Learning.txt",
+  "doc_ai_hits": {
+   "doc_files": 3,
+   "ai_lines_total": 2,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     9,
+     "- Another **intrusion detection system development code** using **decision tree-based machine learning algorithms (Decision tree, random forest, XGBoost, stacking, etc.)** can be found in: [Intrusion-Detection-System-Using-Machine-Learning](https://github.com/Western-OC2-Lab/Intrusion-Detection-Syst"
+    ],
+    [
+     "README.md",
+     11,
+     "- A comprehensive **hyperparameter optimization** tutorial code can be found in: [Hyperparameter-Optimization-of-Machine-Learning-Algorithms](https://github.com/LiYangHart/Hyperparameter-Optimization-of-Machine-Learning-Algorithms)"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "PlatformRelay/Kubernetes-Workshop",
+  "html_url": "https://github.com/PlatformRelay/Kubernetes-Workshop",
+  "description": "Free, vendor-neutral, hands-on Kubernetes workshop with 28 modules, a three-day curriculum, standalone labs, Slidev decks and PDF releases.",
+  "stargazers_count": 199,
+  "forks_count": 31,
+  "pushed_at": "2026-10-15T22:43:06Z",
+  "created_at": "2026-07-03T09:18:10Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "cloud-native",
+   "containers",
+   "devops",
+   "education",
+   "gitops",
+   "kubernetes",
+   "kubernetes-security",
+   "kubernetes-training",
+   "slidev",
+   "workshop"
+  ],
+  "default_branch": "main",
+  "homepage": "https://platformrelay.github.io/Kubernetes-Workshop/",
+  "license": "0BSD",
+  "queries": [
+   "Q18"
+  ],
+  "head_sha": "ecba0f6bda0666f13765ac272d64aff61501dea2",
+  "readme_file": "data/readme/PlatformRelay__Kubernetes-Workshop.txt",
+  "doc_ai_hits": {
+   "doc_files": 171,
+   "ai_lines_total": 16,
+   "ai_files": 8,
+   "top": [
+    [
+     "docs/decisions/0014-i18n-without-forking.md",
+     32,
+     "(AI may draft; humans accept)."
+    ],
+    [
+     "docs/decisions/0014-i18n-options/01-extracted-catalogs-generated-decks.md",
+     54,
+     "3. AI may propose replacements for fuzzy rows; status stays `needs-review` until a human accepts."
+    ],
+    [
+     "docs/decisions/0014-i18n-options/01-extracted-catalogs-generated-decks.md",
+     160,
+     "| AI | Draft fuzzy / draft override prose; human accept. |"
+    ],
+    [
+     "docs/decisions/0014-i18n-options/02-caption-subtitle-track.md",
+     78,
+     "| AI | Can draft caption rows; human review still required for teaching terms. |"
+    ],
+    [
+     "CONTRIBUTING.md",
+     10,
+     "architecture, section structure, guardrails (vendor-neutral, no tooling/AI"
+    ],
+    [
+     "CONTRIBUTING.md",
+     63,
+     "- No tooling/AI attribution in content or commit messages (no `Co-Authored-By`"
+    ],
+    [
+     "CONTRIBUTING.md",
+     65,
+     "- Any AI-generated image carries a visible \"AI generated\" footer."
+    ],
+    [
+     "AGENT.md",
+     22,
+     "2. **No tooling or AI attribution.** Do not mention the editors, generators, or AI"
+    ],
+    [
+     "AGENT.md",
+     25,
+     "3. **Label AI-generated imagery.** Any AI-generated image (e.g. the Mœbius-style"
+    ],
+    [
+     "AGENT.md",
+     26,
+     "section covers) must carry a visible `AI generated` footer on the slide."
+    ],
+    [
+     "AGENT.md",
+     265,
+     "- **No AI/tooling attribution and no `Co-Authored-By` trailers.** No brand names."
+    ],
+    [
+     "slides-templates.md",
+     440,
+     "- AI-generated imagery always carries the `AI generated` footer"
+    ],
+    [
+     "docs/decisions/0008-validation-and-ci.md",
+     57,
+     "- **Guardrail lint (nice-to-have).** A cheap grep-based check for brand names and tooling/AI"
+    ],
+    [
+     "docs/decisions/0014-i18n-without-forking.md",
+     55,
+     "by stable id. AI may fill *fuzzy* entries, never the source. Structure sits *on top of* markdown."
+    ],
+    [
+     "docs/decisions/0014-i18n-without-forking.md",
+     167,
+     "- **AI as draft, not source.** Fill *fuzzy* catalog entries (and draft override prose) with a"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "Mister-iks/pcybox-orbis",
+  "html_url": "https://github.com/Mister-iks/pcybox-orbis",
+  "description": "PCYBOX Orbis - Real-time network traffic visualizer. Force graph, world map, anomaly detection, process attribution. Free Windows app.",
+  "stargazers_count": 194,
+  "forks_count": 25,
+  "pushed_at": "2026-09-17T11:43:22Z",
+  "created_at": "2026-04-23T12:47:57Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "cybersecurity",
+   "d3js",
+   "electron",
+   "network-monitor",
+   "network-visualization",
+   "pcap",
+   "scapy",
+   "windows"
+  ],
+  "default_branch": "master",
+  "homepage": "https://orbis.pcybox.com",
+  "license": "NOASSERTION",
+  "queries": [
+   "Q30"
+  ],
+  "head_sha": "1e399f5a643ec965a9fc01bab6b16a5fd6a00878",
+  "readme_file": "data/readme/Mister-iks__pcybox-orbis.txt",
+  "doc_ai_hits": {
+   "doc_files": 2,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     33,
+     "| Anomaly Detection | Flags port scans, beaconing, potential exfiltration |"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "sonertari/UTMFW",
+  "html_url": "https://github.com/sonertari/UTMFW",
+  "description": "UTM Firewall on OpenBSD",
+  "stargazers_count": 190,
+  "forks_count": 31,
+  "pushed_at": "2026-08-28T13:27:20Z",
+  "created_at": "2017-03-12T18:47:03Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "androdi-ui",
+   "anti-spam",
+   "anti-virus",
+   "firewall",
+   "ids",
+   "installation-iso",
+   "ips",
+   "notifications",
+   "openbsd",
+   "packet-filter",
+   "pffw",
+   "pfre",
+   "ssl-inspection",
+   "sslproxy",
+   "utm",
+   "utmfw",
+   "web-filter",
+   "web-ui",
+   "windows-ui"
+  ],
+  "default_branch": "master",
+  "homepage": "https://sonertari.github.io",
+  "license": "GPL-3.0",
+  "queries": [
+   "Q07",
+   "Q08"
+  ],
+  "head_sha": "523346af1d3ee2d0d3bbcd8667512c62373e21f7",
+  "readme_file": "data/readme/sonertari__UTMFW.txt",
+  "doc_ai_hits": {
+   "doc_files": 11,
+   "ai_lines_total": 2,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     124,
+     "+ Choose GPT, not Whole or OpenBSD. For example, this may happen on amd64 bare hardware with a USB disk."
+    ],
+    [
+     "README.md",
+     125,
+     "+ Reinit the disk to update its MBR. For example, this may happen on Raspberry Pi 4 with a USB disk previously partitioned with GPT."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "travisbgreen/hunting-rules",
+  "html_url": "https://github.com/travisbgreen/hunting-rules",
+  "description": "Suricata rules for network anomaly detection",
+  "stargazers_count": 184,
+  "forks_count": 43,
+  "pushed_at": "2026-05-07T20:18:06Z",
+  "created_at": "2018-11-11T17:53:20Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "cyber-threat-intelligence",
+   "cybersecurity",
+   "ids",
+   "lateral-movement",
+   "network-monitoring",
+   "network-security",
+   "nsm",
+   "suricata",
+   "suricata-rule",
+   "threat-hunting",
+   "threat-intelligence"
+  ],
+  "default_branch": "master",
+  "homepage": "http://travisgreen.net",
+  "license": "GPL-3.0",
+  "queries": [
+   "Q07",
+   "Q16",
+   "Q17",
+   "Q30"
+  ],
+  "head_sha": "bdca992b95b4c357d1cd3ae1192712320236fa44",
+  "readme_file": "data/readme/travisbgreen__hunting-rules.txt",
+  "doc_ai_hits": {
+   "doc_files": 1,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     2,
+     "Suricata rules to assist network anomaly detection. These rules are not performance focused and may perform poorly on high throughput networks. Requires Suricata version 7.0.3 or above."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "yas-sim/object-tracking-line-crossing-area-intrusion",
+  "html_url": "https://github.com/yas-sim/object-tracking-line-crossing-area-intrusion",
+  "description": "Deep learning based object tracking with line crossing and area intrusion detection",
+  "stargazers_count": 169,
+  "forks_count": 46,
+  "pushed_at": "2025-07-28T12:06:56Z",
+  "created_at": "2020-05-06T13:59:22Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "area-intrusion-detection",
+   "deep-learning",
+   "identification",
+   "inference",
+   "intel",
+   "intrusion-detection",
+   "line-crossing-detection",
+   "object-detection",
+   "object-tracking",
+   "openvino",
+   "pedestrian-detection",
+   "pedestrian-tracking",
+   "python",
+   "reid",
+   "reidentification",
+   "surveillance",
+   "surveillance-systems",
+   "trajectory",
+   "tripwire",
+   "video-surveillance"
+  ],
+  "default_branch": "master",
+  "homepage": "",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q01",
+   "Q25"
+  ],
+  "head_sha": "7d474dd0fb35ee03d1d5dde246522d01186d9358",
+  "readme_file": "data/readme/yas-sim__object-tracking-line-crossing-area-intrusion.txt",
+  "doc_ai_hits": {
+   "doc_files": 2,
+   "ai_lines_total": 2,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     2,
+     "This program uses an object detection deep learning model and a re-identification model to find and track the objects in a movie. Then, the program will track the trajectory of the objects and check if the objects cross the defined virtual lines or the objects are inside the defined areas. The progr"
+    ],
+    [
+     "README.md",
+     4,
+     "The line crossing check and area intrusion check are done by regular (meaning, non deep learning based) arithmetic algorithm."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "An0nUD4Y/Offensive-COM",
+  "html_url": "https://github.com/An0nUD4Y/Offensive-COM",
+  "description": "Research notes on Windows Component Object Model (COM) attack surface for offensive security and vulnerability research. Covers COM hijacking, elevation of privilege, DCOM lateral movement, and persistence primitives with exploitation steps.  Notes were generated by Kimi K3 Swarm may contain inaccuracies.",
+  "stargazers_count": 164,
+  "forks_count": 25,
+  "pushed_at": "2026-07-20T06:59:47Z",
+  "created_at": "2026-07-18T16:07:42Z",
+  "archived": false,
+  "fork": false,
+  "topics": [],
+  "default_branch": "main",
+  "homepage": "",
+  "license": null,
+  "queries": [
+   "Q31"
+  ],
+  "head_sha": "e4053ff8befd2118cdd8a82e7f4669fcd6631ed6",
+  "readme_file": "data/readme/An0nUD4Y__Offensive-COM.txt",
+  "doc_ai_hits": {
+   "doc_files": 17,
+   "ai_lines_total": 15,
+   "ai_files": 8,
+   "top": [
+    [
+     "research/R3-privesc.md",
+     319,
+     "- **Public third-party PoCs:** Mohamed Fakroud's writeup + **github.com/T3nb3w/ComDotNetExploit** (PPL injection); IBM X-Force Red \"Fileless lateral movement with trapped COM objects\" + **github.com/xforcered/ForsHops** (`forshops.exe [target] [c:\\path\\to\\assembly]`; detection: TreatAs key on StdFon"
+    ],
+    [
+     "08-zero-day-research-capstone.md",
+     397,
+     "| **Alternative `IDispatch` classes** beyond the documented five enable trapped-object chains without the PPL CLR-load limitation | Outflank's LLM-assisted enumeration found exactly such alternatives after the WaaSMedicSvc path failed on updated Win11; the failure is target-specific, not class-speci"
+    ],
+    [
+     "08-zero-day-research-capstone.md",
+     601,
+     "[22] Accelerating Offensive R&D with LLMs — Kyle Avery, Outflank (2025) — https://www.outflank.nl/blog/2025/07/29/accelerating-offensive-research-with-llm/"
+    ],
+    [
+     "DIAGRAM_SPEC.md",
+     4,
+     "Implement with **matplotlib** (no AI image generation — these must be pixel-accurate technical diagrams with exact CLSIDs/paths). Write a shared helper module (`diag.py`) with primitives: `box()`, `label()`, `arrow()`, `step_circle()`, `boundary()`, `seq_lifeline()`, then one function per diagram. R"
+    ],
+    [
+     "07-detection-engineering.md",
+     228,
+     "> **OpSec:** Microsoft classifies the trapped-COM class as *not a security-boundary violation* (admin→PPL is not defended) and shipped no CVE — meaning there is no patch to wait for and **detection is the only control**. The Outflank follow-up (LLM-assisted enumeration of alternative `IDispatch` cla"
+    ],
+    [
+     "07-detection-engineering.md",
+     628,
+     "[56] Accelerating Offensive Research with LLMs (alternative trapped-COM classes) — Outflank (2025) — https://www.outflank.nl/blog/2025/07/29/accelerating-offensive-research-with-llm/"
+    ],
+    [
+     "README.md",
+     3,
+     "> **⚠️ AI-generated slop ahead.**"
+    ],
+    [
+     "06-com-execution-defense-evasion.md",
+     355,
+     "- **Outflank (Kyle Avery, July 2025)** ([29]): the WaaSMedicSvc/PPL approach fails on updated Windows 11 because the CLR can't load into that PPL — a *target-specific* failure, not a *class-specific* one; LLM-assisted registry enumeration found alternative trapped-COM classes that still work."
+    ],
+    [
+     "06-com-execution-defense-evasion.md",
+     653,
+     "2. **Trapped-COM expansion.** Any marshal-by-reference OOP server whose referenced typelibs include stdole is a candidate for the StdFont→.NET reflection chain. Outflank's LLM-assisted registry enumeration already found alternative trapped-COM classes beyond WaaSRemediationAgent ([29]); Microsoft is"
+    ],
+    [
+     "06-com-execution-defense-evasion.md",
+     774,
+     "[29] Accelerating Offensive Research with LLM — Outflank, Kyle Avery (2025) — https://outflank.nl/blog/2025/07/29/accelerating-offensive-research-with-llm/"
+    ],
+    [
+     "03-com-privilege-escalation.md",
+     622,
+     "- **Outflank (Kyle Avery, July 2025)** used LLM-assisted enumeration to find **alternative IDispatch-exposing classes**, avoiding the PPL CLR-load limitation entirely ([61]) — the bug class is a *class*, not one service. Framing for operators: the LPE angle is sandbox/AppContainer escapes and PPL in"
+    ],
+    [
+     "03-com-privilege-escalation.md",
+     651,
+     "- `IDispatch`-exposing service classes beyond the five default-box candidates (alternative trapped-object entries, as Outflank's LLM-assisted enumeration demonstrated, [61]) and type-library trust / `TreatAs` paths that survive the `VerifyTrust` signing-level hardening."
+    ],
+    [
+     "03-com-privilege-escalation.md",
+     827,
+     "- [61] Accelerating Offensive R&D with LLMs (alternative trapped-object classes) — Kyle Avery, Outflank (2025) — https://www.outflank.nl/blog/2025/07/29/accelerating-offensive-research-with-llm/"
+    ],
+    [
+     "research/R3-privesc.md",
+     453,
+     "- Outflank: Accelerating Offensive R&D with LLMs (alternative trapped-object classes) — https://www.outflank.nl/blog/2025/07/29/accelerating-offensive-research-with-llm/"
+    ],
+    [
+     "research/R6-execution-evasion.md",
+     96,
+     "Outflank (Kyle Avery, Jul 2025): WaaSMedicSvc/PPL approach fails on updated Win11 (CLR can't load into that PPL) — target-specific, not class-specific; LLM-assisted registry enumeration found alternative trapped-COM classes. T3nb3w ComDotNetExploit = local PPL-injection PoC variant."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "ubc-provenance/PIDSMaker",
+  "html_url": "https://github.com/ubc-provenance/PIDSMaker",
+  "description": "A framework for building provenance-based intrusion detection systems with neural networks (KDD'26, USENIX Sec'25)",
+  "stargazers_count": 141,
+  "forks_count": 55,
+  "pushed_at": "2026-10-09T12:41:04Z",
+  "created_at": "2025-04-09T00:31:55Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "cybersecurity",
+   "deep-learning",
+   "gnn",
+   "intrusion-detection",
+   "provenance"
+  ],
+  "default_branch": "main",
+  "homepage": "https://ubc-provenance.github.io/PIDSMaker/",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q01",
+   "Q25"
+  ],
+  "head_sha": "438a05a7c55256f639e5b5945cf4828fe3ee078e",
+  "readme_file": "data/readme/ubc-provenance__PIDSMaker.txt",
+  "doc_ai_hits": {
+   "doc_files": 51,
+   "ai_lines_total": 89,
+   "ai_files": 21,
+   "top": [
+    [
+     "README.md",
+     31,
+     "The first framework designed to build and experiment with provenance-based intrusion detection systems (PIDSs) using deep learning architectures."
+    ],
+    [
+     "README.md",
+     39,
+     "| [3.0.0](https://github.com/ubc-provenance/PIDSMaker/releases/tag/3.0.0) | Oct 2026 | Pretrained encoders (SPIDER, CyberGFM, language models, self-supervised GNNs) as node featurization for any PIDS, `stable_optim` to reduce instability, upgrade many packages including torch 1.13.1 (CUDA 11.7) => 2"
+    ],
+    [
+     "README.md",
+     94,
+     "| [SPIDER](https://tfjmp.org/publications/2026-neurips.pdf) (NeurIPS 2026) | transformer entity encoder distilled from a GNN teacher, with [pretrained weights](https://ubc-provenance.github.io/PIDSMaker/features/pretrained_encoders/#pretrained-weights) |"
+    ],
+    [
+     "README.md",
+     96,
+     "| [GPT-2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf), [Llama 3.2](https://huggingface.co/meta-llama/Llama-3.2-1B), [OPT](https://arxiv.org/abs/2205.01068) | General-purpose language models fine-tuned on entity labels |"
+    ],
+    [
+     "README.md",
+     98,
+     "| [GraphMAE](https://arxiv.org/abs/2205.10803), [GAE](https://arxiv.org/abs/1611.07308), [DGI](https://arxiv.org/abs/1809.10341), [DeepWalk](https://arxiv.org/abs/1403.6652), [node2vec](https://arxiv.org/abs/1607.00653) | Self-supervised GNNs and walk embeddings |"
+    ],
+    [
+     "README.md",
+     156,
+     "PIDSs exhibit significant instability—that is, high sensitivity to training perturbations—due to their self-supervised training nature."
+    ],
+    [
+     "README.md",
+     219,
+     "switching between the featurization and GNN-encoder spaces. Train a run with"
+    ],
+    [
+     "config/pretrained/README.md",
+     53,
+     "### Self-supervised GNNs"
+    ],
+    [
+     "config/pretrained/README.md",
+     58,
+     "- **`gae`**: link prediction (graph autoencoder). Options: `gae`."
+    ],
+    [
+     "config/pretrained/README.md",
+     63,
+     "A T5 encoder is distilled from a GNN teacher or from behavior signatures. Only the T5 encoder is used at inference."
+    ],
+    [
+     "config/pretrained/README.md",
+     65,
+     "- **`spider`**: SPIDER. A GNN teacher is trained with a supervised contrastive loss on entity classes, and the T5 encoder is distilled from it. Options: `spider`."
+    ],
+    [
+     "config/pretrained/README.md",
+     66,
+     "- **`behavior_cluster`**, **`gnn_distill`**: earlier variants, from behavior signatures only or from a self-supervised GNN teacher. Options: `behavior_cluster`, `gnn_distill`."
+    ],
+    [
+     "config/pretrained/README.md",
+     72,
+     "- **`gpt2_pretrained`**: GPT-2 (`model_size`: `small`, `medium`, `large` or `xl`)."
+    ],
+    [
+     "config/pretrained/README.md",
+     86,
+     "- `cls_attack`: classification with `num_attack_walks` walks per ground-truth attack edge (supervised)."
+    ],
+    [
+     "docs/docs/index.md",
+     6,
+     "The first framework designed to build and experiment with provenance-based intrusion detection systems (PIDSs) using deep learning architectures."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "ibuilder/massing",
+  "html_url": "https://github.com/ibuilder/massing",
+  "description": "Open, self-hosted, IFC-native AEC platform: web BIM viewer + modeling, a ~100-module GC portal (RFIs, pay apps, CPM, construction accounting — double-entry GL/WIP → QuickBooks, e-sign), AI assist, IDS authoring, estimating + embodied carbon, a development proforma, and operate/dispose (CMMS, facility condition, rent roll, waterfall).",
+  "stargazers_count": 130,
+  "forks_count": 52,
+  "pushed_at": "2026-10-21T09:11:59Z",
+  "created_at": "2026-06-14T18:18:29Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "aec",
+   "appraisal",
+   "bcf",
+   "bim",
+   "bim-viewer",
+   "clash-detection",
+   "construction",
+   "construction-management",
+   "disposition",
+   "fastapi",
+   "ids",
+   "ifc",
+   "ifc-viewer",
+   "ifcopenshell",
+   "massing",
+   "openbim",
+   "proforma",
+   "real-estate",
+   "self-hosted",
+   "tauri"
+  ],
+  "default_branch": "main",
+  "homepage": "https://massing.build",
+  "license": "MIT",
+  "queries": [
+   "Q07"
+  ],
+  "head_sha": "523e5b3a120bec5c593bdeae7abc44e1b559dc92",
+  "readme_file": "data/readme/ibuilder__massing.txt",
+  "doc_ai_hits": {
+   "doc_files": 127,
+   "ai_lines_total": 126,
+   "ai_files": 28,
+   "top": [
+    [
+     ".claude/skills/master-builder/references/digital-toolkit.md",
+     124,
+     "- **Guardrails** — keep AI outputs auditable and human-reviewed for anything touching cost, contract,"
+    ],
+    [
+     ".claude/skills/master-builder/references/digital-toolkit.md",
+     127,
+     "The pattern that pays: use AI to compress the paperwork and coordination overhead so the humans spend"
+    ],
+    [
+     "docs/internal/archive/audit-2026-06.md",
+     47,
+     "- **Blocking `prompt()`/`confirm()`** remain in a few data-entry spots (AI-estimate description,"
+    ],
+    [
+     "README.md",
+     44,
+     "spacebar-repeat) alongside an **AI command bar** (type what to build in plain English); **generate the construction-document"
+    ],
+    [
+     "README.md",
+     56,
+     "- 🏗 **GC portal** — config-driven modules: RFIs, submittals, change orders, pay apps (G702/G703), CPM schedule, safety/TRIR, closeout (COBie); **specification register → spec-driven submittal log** (AI/rules extraction of typed submittals from the spec book, with missing-submittal coverage); **contr"
+    ],
+    [
+     "README.md",
+     102,
+     "- **AI over the model** — an MCP server so external agents (Claude Desktop) can drive the project: read"
+    ],
+    [
+     "README.md",
+     160,
+     "non-finite coordinates, bad dimensions) *before* they touch the model. **AI command bar:** type an"
+    ],
+    [
+     "README.md",
+     221,
+     "- **First-run onboarding + AI assistant** — a skippable welcome + coach-mark tour for new users, and"
+    ],
+    [
+     "README.md",
+     222,
+     "an **\"Ask AI\"** box that answers natural-language questions about a project (open RFIs, overdue,"
+    ],
+    [
+     "README.md",
+     395,
+     "Created by **Matthew M. Emma** — built with [Claude Code](https://claude.com/claude-code) as AI assistant."
+    ],
+    [
+     ".claude/skills/master-builder/references/digital-toolkit.md",
+     14,
+     "7. AI enablement patterns"
+    ],
+    [
+     ".claude/skills/master-builder/references/digital-toolkit.md",
+     114,
+     "## 7. AI enablement patterns"
+    ],
+    [
+     ".claude/skills/master-builder/references/digital-toolkit.md",
+     116,
+     "The practical, near-term AI leverage in AEC — the productized-workflow layer:"
+    ],
+    [
+     ".claude/skills/master-builder/references/digital-toolkit.md",
+     121,
+     "- **MCP servers** — expose project tools/data to an AI agent through the Model Context Protocol so the"
+    ],
+    [
+     "docs/roadmap-completed.md",
+     1236,
+     "omission — the module docstring says *\"Deterministic retrieval … fully offline; no LLM required and"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "pankajmishra000/VT-ADL",
+  "html_url": "https://github.com/pankajmishra000/VT-ADL",
+  "description": "A Vision Transformer Network for Image Anomaly Detection and Localization",
+  "stargazers_count": 124,
+  "forks_count": 25,
+  "pushed_at": "2025-10-15T20:38:38Z",
+  "created_at": "2021-05-19T07:21:37Z",
+  "archived": false,
+  "fork": false,
+  "topics": [],
+  "default_branch": "master",
+  "homepage": null,
+  "license": "MIT",
+  "queries": [
+   "Q30"
+  ],
+  "head_sha": "20b58e2dd810e1d747b9a4132899cc474691377e",
+  "readme_file": "data/readme/pankajmishra000__VT-ADL.txt",
+  "doc_ai_hits": {
+   "doc_files": 1,
+   "ai_lines_total": 6,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     1,
+     "# VT-ADL : A Vision Transformer Network for Image Anomaly Detection and Localization"
+    ],
+    [
+     "README.md",
+     6,
+     "**Abstract**- *We present a transformer-based image anomaly detection and localization network. Our proposed model is"
+    ],
+    [
+     "README.md",
+     14,
+     "for image anomaly detection and localization."
+    ],
+    [
+     "README.md",
+     17,
+     "# BeanTech Anomaly Detection Dataset - BTAD"
+    ],
+    [
+     "README.md",
+     56,
+     "\"VT-ADL: A Vision Transformer Network for Image Anomaly Detection and Localization\""
+    ],
+    [
+     "README.md",
+     68,
+     "title = {{VT-ADL}: A Vision Transformer Network for Image Anomaly Detection and Localization},"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "nextcloud/suspicious_login",
+  "html_url": "https://github.com/nextcloud/suspicious_login",
+  "description": "Detect and warn about suspicious IPs logging into Nextcloud",
+  "stargazers_count": 110,
+  "forks_count": 31,
+  "pushed_at": "2026-10-22T02:16:59Z",
+  "created_at": "2018-11-27T10:54:58Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "deep-learning",
+   "intrusion-detection",
+   "machine-learning",
+   "nextcloud-app",
+   "privacy",
+   "security"
+  ],
+  "default_branch": "master",
+  "homepage": null,
+  "license": "AGPL-3.0",
+  "queries": [
+   "Q01"
+  ],
+  "head_sha": "edee98616a74d668bf5e7de02c1853f7bf789d9d",
+  "readme_file": "data/readme/nextcloud__suspicious_login.txt",
+  "doc_ai_hits": {
+   "doc_files": 8,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "CHANGELOG.md",
+     42,
+     "- ML algorithm replaced and improved"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "itshamzabendelladj/AIGuardSIEM",
+  "html_url": "https://github.com/itshamzabendelladj/AIGuardSIEM",
+  "description": "A production-grade SIEM/XDR platform for 1M+ EPS ingestion with sub-15ms detection latency. Built with C++, Go, and Python. Features DPDK capture, ONNX ML inference, Sigma rules, eBPF monitoring, and SOAR.",
+  "stargazers_count": 99,
+  "forks_count": 12,
+  "pushed_at": "2026-07-23T00:46:43Z",
+  "created_at": "2026-07-21T13:28:34Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "cybersecurity",
+   "dpdk",
+   "endpoint-security",
+   "incident-response",
+   "intrusion-detection",
+   "kafka",
+   "kubernetes",
+   "machine-learning",
+   "malware-detection",
+   "mitre-attack",
+   "network-security",
+   "onnx",
+   "security",
+   "siem",
+   "sigma-rules",
+   "soar",
+   "soc",
+   "xdr"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": null,
+  "queries": [
+   "Q01",
+   "Q16",
+   "Q17",
+   "Q23"
+  ],
+  "head_sha": "2fe463617a527d3d4af78e4b2f847ab128d9aac2",
+  "readme_file": "data/readme/itshamzabendelladj__AIGuardSIEM.txt",
+  "doc_ai_hits": {
+   "doc_files": 27,
+   "ai_lines_total": 89,
+   "ai_files": 6,
+   "top": [
+    [
+     "INSTALL.md",
+     24,
+     "- Isolation Forest, One-Class SVM for anomaly detection"
+    ],
+    [
+     "README.md",
+     325,
+     "These features serve as input to all ML models (Random Forest, XGBoost, Isolation Forest, LSTM)."
+    ],
+    [
+     "README.md",
+     426,
+     "│  │LSTM     │ │Isolation│  │"
+    ],
+    [
+     "README.md",
+     458,
+     "The Random Forest model classifies network flows into 15 attack categories from the CICIDS2017 dataset:"
+    ],
+    [
+     "README.md",
+     497,
+     "#### 5.3.1 Isolation Forest"
+    ],
+    [
+     "README.md",
+     499,
+     "The Isolation Forest detects **novel and unknown attacks** by identifying outliers in feature space. Unlike supervised models that can only detect known attack types, Isolation Forest flags any flow that deviates significantly from the baseline."
+    ],
+    [
+     "README.md",
+     711,
+     "└→ Isolation Forest (200 trees, on benign-only)"
+    ],
+    [
+     "README.md",
+     1611,
+     "| Isolation Forest | CPU | 0.8ms | 1.9ms | 1.25M/s |"
+    ],
+    [
+     "README.md",
+     1708,
+     "- **Graph Neural Networks (GNN)**: Lateral movement detection using graph-based models that analyze host-to-host communication patterns"
+    ],
+    [
+     "README.md",
+     1769,
+     "| scikit-learn | 1.4.0 | Random Forest, Isolation Forest |"
+    ],
+    [
+     "docs/ml/MODEL_CARDS.md",
+     27,
+     "## Isolation Forest Detector (isolation_forest)"
+    ],
+    [
+     "docs/ml/MODEL_CARDS.md",
+     31,
+     "**Architecture**: Isolation Forest with 200 trees, contamination=0.1."
+    ],
+    [
+     "docs/architecture/C4-System.md",
+     40,
+     "- **Python ML Pipeline**: Random Forest, XGBoost, LSTM, CNN, Isolation Forest"
+    ],
+    [
+     "docs/performance/BENCHMARKS.md",
+     68,
+     "| Isolation Forest | 0.8ms | 1.9ms | 1.25M/s |"
+    ],
+    [
+     "INSTALL.md",
+     10,
+     "- **Python**: ML/AI pipelines, anomaly detection, UEBA, SOAR playbooks, dashboards"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "INFOKOM-KI/Wazuh-MCP-Server",
+  "html_url": "https://github.com/INFOKOM-KI/Wazuh-MCP-Server",
+  "description": "Wazuh MCP Server: AI-Driven SOC Automation",
+  "stargazers_count": 93,
+  "forks_count": 25,
+  "pushed_at": "2026-10-14T04:41:15Z",
+  "created_at": "2026-07-20T10:55:49Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "ai-agents",
+   "blue-team",
+   "llm",
+   "mcp",
+   "mcp-server",
+   "security-automation",
+   "security-operations-center",
+   "security-tools",
+   "siem",
+   "soc",
+   "wazuh",
+   "wazuh-server",
+   "wazuh-siem"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "BSD-3-Clause",
+  "queries": [
+   "Q21"
+  ],
+  "head_sha": "5dfd78fbd9422784fbe9d174b8c8ee90566a7c46",
+  "readme_file": "data/readme/INFOKOM-KI__Wazuh-MCP-Server.txt",
+  "doc_ai_hits": {
+   "doc_files": 17,
+   "ai_lines_total": 24,
+   "ai_files": 15,
+   "top": [
+    [
+     "README.md",
+     473,
+     "- **Tier 1 (`reveal_owned=true`)**: reveals only owned `*.tangerangkota.go.id` assets to the LLM,"
+    ],
+    [
+     "README.md",
+     476,
+     "- **Tier 2 (`bypass_redaction=true` + `forensic_token`)**: writes raw data **to disk**; the LLM"
+    ],
+    [
+     "README.md",
+     485,
+     "## SOC Analysis Prompt (copy-paste for your LLM)"
+    ],
+    [
+     "README.md",
+     487,
+     "A ready-to-paste prompt for a **local** LLM connected to this MCP server. Two output formats:"
+    ],
+    [
+     "README.md",
+     971,
+     "| `blueteam_ai_bot_recon` | surface AI/LLM-driven reconnaissance & scanning |"
+    ],
+    [
+     "README.md",
+     1447,
+     "server operator and the server. The LLM cannot read server environment"
+    ],
+    [
+     "README.md",
+     1481,
+     "**When the LLM hits the token gate:**"
+    ],
+    [
+     "README.md",
+     1611,
+     "Kiyararouter is the modern OpenAI-compatible gateway for teams building with AI. Connect once, ship faster, and stay flexible."
+    ],
+    [
+     "resource/your_prompthings/your_saving_prompt_1yr_en.md",
+     3,
+     "Copy everything below the line into your LLM session."
+    ],
+    [
+     "resource/your_prompthings/your_saving_prompt_24h_id.md",
+     3,
+     "Copy everything below the line into your LLM session."
+    ],
+    [
+     "resource/your_prompthings/your_saving_prompt_7d_en.md",
+     3,
+     "Copy everything below the line into your LLM session."
+    ],
+    [
+     "resource/your_prompthings/your_saving_prompt_30d_id.md",
+     3,
+     "Copy everything below the line into your LLM session."
+    ],
+    [
+     "resource/your_prompthings/your_saving_prompt_1yr_id.md",
+     3,
+     "Copy everything below the line into your LLM session."
+    ],
+    [
+     "resource/your_prompthings/your_saving_prompt_7d_id.md",
+     3,
+     "Copy everything below the line into your LLM session."
+    ],
+    [
+     "resource/your_prompthings/your_saving_prompt_90d_en.md",
+     3,
+     "Copy everything below the line into your LLM session."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "stratosphereips/zeek_anomaly_detector",
+  "html_url": "https://github.com/stratosphereips/zeek_anomaly_detector",
+  "description": "A completely automated anomaly detector Zeek network flows files (conn.log).",
+  "stargazers_count": 86,
+  "forks_count": 34,
+  "pushed_at": "2026-08-03T05:07:35Z",
+  "created_at": "2019-08-03T19:59:04Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "ids",
+   "intrusion-detection",
+   "network-security",
+   "python",
+   "zeek",
+   "zeek-analysis",
+   "zeek-ids"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "GPL-2.0",
+  "queries": [
+   "Q01",
+   "Q07",
+   "Q16"
+  ],
+  "head_sha": "23b93c4480013e4bd96a20f01150c53728516e95",
+  "readme_file": "data/readme/stratosphereips__zeek_anomaly_detector.txt",
+  "doc_ai_hits": {
+   "doc_files": 3,
+   "ai_lines_total": 5,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     7,
+     "An anomaly detector for Zeek logs. It supports both classic Zeek TSV logs and line-delimited Zeek JSON logs, can process a single log or a directory of logs, and applies different anomaly detection strategies depending on the log type."
+    ],
+    [
+     "README.md",
+     24,
+     "- `conn.log` is flow-oriented and benefits from multivariate anomaly detection."
+    ],
+    [
+     "README.md",
+     295,
+     "- `conn.log` is the closest thing to classic flow anomaly detection."
+    ],
+    [
+     "README.md",
+     461,
+     "- TLS metadata is usually best handled as multivariate fingerprint-style anomaly detection."
+    ],
+    [
+     "README.md",
+     907,
+     "- This is unsupervised detection. It surfaces unusual behavior, not guaranteed malicious behavior."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "alexhraber/flowhawk",
+  "html_url": "https://github.com/alexhraber/flowhawk",
+  "description": "Real-time eBPF-powered network security monitor with AI-driven threat detection. Surfaces port scans, DDoS attacks, botnet activity, and anomalies at 100Gbps+ speeds with sub-microsecond latency (~150 million packets/sec).",
+  "stargazers_count": 80,
+  "forks_count": 13,
+  "pushed_at": "2026-07-14T04:25:19Z",
+  "created_at": "2025-06-09T06:00:08Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "cybersecurity",
+   "ddos-protection",
+   "ebpf",
+   "golang",
+   "intrusion-detection",
+   "machine-learning",
+   "network-analysis",
+   "network-security",
+   "packet-processing",
+   "real-time-monitoring",
+   "threat-detection",
+   "xdp",
+   "zero-day-detection"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q01",
+   "Q16",
+   "Q17",
+   "Q22",
+   "Q23",
+   "Q27"
+  ],
+  "head_sha": "21c26677c66ef77f79ff91044b88130dafef7d78",
+  "readme_file": "data/readme/alexhraber__flowhawk.txt",
+  "doc_ai_hits": {
+   "doc_files": 22,
+   "ai_lines_total": 12,
+   "ai_files": 5,
+   "top": [
+    [
+     "README.md",
+     19,
+     "**FlowHawk** is a **modern open-source eBPF-powered Network Security Monitoring Platform** engineered for mission-critical infrastructure protection. Leveraging advanced kernel-space packet processing and machine learning threat detection, FlowHawk delivers unparalleled visibility into network traff"
+    ],
+    [
+     ".decapod/README.md",
+     3,
+     "Decapod is the daemonless, local-first governance kernel behind AI coding agents. Agents call it on demand to turn intent into context, then context into explicit specifications before inference, enforce boundaries, and deliver proof-backed completion across concurrent multi-agent work."
+    ],
+    [
+     "README.md",
+     27,
+     "- **🧠 Machine Learning Engine**: Adaptive behavioral anomaly detection"
+    ],
+    [
+     "README.md",
+     47,
+     "- **Multi-engine threat detection** (rule-based + ML)"
+    ],
+    [
+     "README.md",
+     242,
+     "### ML Anomaly Detection"
+    ],
+    [
+     "README.md",
+     245,
+     "2024-01-15 12:20:45 THREAT: ML Anomaly from 10.0.1.25"
+    ],
+    [
+     "README.md",
+     418,
+     "- [ ] GPU-accelerated ML inference"
+    ],
+    [
+     "docs/CONFIGURATION.md",
+     231,
+     "### Machine Learning Detection"
+    ],
+    [
+     "tests/benchmarks/README.md",
+     13,
+     "- **ML Detector**: Machine learning-based anomaly detection"
+    ],
+    [
+     "tests/benchmarks/README.md",
+     23,
+     "| `ml_detector_bench_test.go` | ML detector benchmarks | Anomaly detection, pattern analysis |"
+    ],
+    [
+     "reports/coverage-analysis.md",
+     80,
+     "- **ML Detector**: 9 benchmarks (anomaly detection, pattern analysis)"
+    ],
+    [
+     "reports/coverage-analysis.md",
+     143,
+     "- Statistical property validation for ML components"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "zrougamed/cerberus",
+  "html_url": "https://github.com/zrougamed/cerberus",
+  "description": "Know what's happening on your network before it becomes a problem: real-time eBPF monitoring",
+  "stargazers_count": 70,
+  "forks_count": 8,
+  "pushed_at": "2026-10-19T20:42:45Z",
+  "created_at": "2025-12-06T18:46:06Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "cilium",
+   "cilium-ebpf",
+   "cncf",
+   "ebpf",
+   "ids",
+   "infrastructure-security",
+   "linux-kernel",
+   "network-analysis",
+   "network-monitoring",
+   "network-security"
+  ],
+  "default_branch": "master",
+  "homepage": "",
+  "license": "MIT",
+  "queries": [
+   "Q07"
+  ],
+  "head_sha": "17fb424d03f1e2d5b03789a88d9d97625c5e4107",
+  "readme_file": "data/readme/zrougamed__cerberus.txt",
+  "doc_ai_hits": {
+   "doc_files": 14,
+   "ai_lines_total": 16,
+   "ai_files": 8,
+   "top": [
+    [
+     "docs/ml-anomaly-detection.md",
+     3,
+     "Cerberus does **not** ship a neural network or external ML runtime. The monitor includes a small **unsupervised anomaly detector** that treats each time window as a **feature vector**, learns a **robust normal profile** from the first windows after startup, then flags windows whose features deviate "
+    ],
+    [
+     "docs/system-overview.md",
+     31,
+     "| **Anomaly detector** | Time-windowed “ML-lite” scoring over a feature vector (robust statistics + centroid distance); emits `AnomalyAlert` entries with human-readable summary and per-feature contributions; snapshot exposed to API. See [ml-anomaly-detection.md](ml-anomaly-detection.md). For SYN/flo"
+    ],
+    [
+     "docs/threat-and-anomaly-patterns.md",
+     3,
+     "Cerberus is a **visibility and behavioral-anomaly** tool, not a full IDS/IPS product. It does not block traffic or label packets with vendor threat names. What it **does** do is measure **metadata** (counts, ports, rates, L7 snippets) and raise **rule alerts** or **ML-lite anomaly scores** when traf"
+    ],
+    [
+     "CONTRIBUTING.md",
+     58,
+     "- ML models that require external inference services."
+    ],
+    [
+     "README.md",
+     28,
+     "- **Behavioral anomaly & abuse-style signals**: ML-lite windows highlight SYN-heavy, high-volume, and unusual-port patterns (consistent with scans/floods); rule alerts flag DNS/TCP/target spread; see **[`docs/threat-and-anomaly-patterns.md`](docs/threat-and-anomaly-patterns.md)** for scope and limit"
+    ],
+    [
+     "README.md",
+     54,
+     "│   │  │ Anomaly detection (status, \"what it means\", metrics,     │  │     │"
+    ],
+    [
+     "README.md",
+     548,
+     "- [x] Anomaly detection using ML"
+    ],
+    [
+     "docs/ml-anomaly-detection.md",
+     1,
+     "# Anomaly detection (“ML-lite”)"
+    ],
+    [
+     "docs/ml-anomaly-detection.md",
+     13,
+     "It complements **rule-based alerts** (DNS/TCP volume, unique targets), which use simple thresholds on per-device counters. Anomaly detection is **global per process**: one sliding view of “what the network looked like in the last 30 seconds,” not per-device classification."
+    ],
+    [
+     "docs/ml-anomaly-detection.md",
+     111,
+     "- **Not deep learning**: no training loop, GPU, or external model files."
+    ],
+    [
+     "docs/web-ui.md",
+     39,
+     "![Anomalies view with ML-lite status and metrics](screenshots/anomaly.png)"
+    ],
+    [
+     "docs/web-ui.md",
+     63,
+     "│ Anomaly detection (ML-lite)                                     │"
+    ],
+    [
+     "docs/web-ui.md",
+     161,
+     "- [ml-anomaly-detection.md](ml-anomaly-detection.md) — how the anomaly “ML-lite” model works and what JSON fields mean."
+    ],
+    [
+     "docs/README.md",
+     12,
+     "| [ml-anomaly-detection.md](ml-anomaly-detection.md) | “ML-lite” anomaly detector: windows, features, robust z-scores, centroid score, thresholds, API fields, limitations |"
+    ],
+    [
+     "docs/how-to-alerts.md",
+     8,
+     "| **Anomaly (ML-lite)** | **Anomalies** | `GET /api/v1/anomalies` | Global 30-second windows vs a learned baseline (combined score ≥ threshold) |"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "vicky60629/Network-Intrusion-Detection-System",
+  "html_url": "https://github.com/vicky60629/Network-Intrusion-Detection-System",
+  "description": "Network Intrusion Detection System",
+  "stargazers_count": 68,
+  "forks_count": 16,
+  "pushed_at": "2026-03-11T18:22:12Z",
+  "created_at": "2019-07-19T09:06:41Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "detection",
+   "intrusion-detection",
+   "intrusion-detection-system",
+   "network",
+   "network-intrusion-detection",
+   "system"
+  ],
+  "default_branch": "master",
+  "homepage": "https://network-intrusion-detection-system-01q1.onrender.com/",
+  "license": "MIT",
+  "queries": [
+   "Q01",
+   "Q02",
+   "Q03",
+   "Q25"
+  ],
+  "head_sha": "5d03ea2bbefc0138ddac9ef7da5e7d6d1370f880",
+  "readme_file": "data/readme/vicky60629__Network-Intrusion-Detection-System.txt",
+  "doc_ai_hits": {
+   "doc_files": 2,
+   "ai_lines_total": 9,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     11,
+     "> **A machine learning-powered Network Intrusion Detection System (NIDS) that classifies network traffic as normal or malicious — detecting 4 major attack categories with high accuracy — deployed as a live Flask web application.**"
+    ],
+    [
+     "README.md",
+     230,
+     "- [ ] Upgrade to **deep learning** — LSTM or CNN to capture sequential network packet patterns"
+    ],
+    [
+     "README.md",
+     4,
+     "![ML](https://img.shields.io/badge/ML-Binary%20%7C%20Multi--class%20Classification-orange?style=flat-square)"
+    ],
+    [
+     "README.md",
+     17,
+     "With the rapid growth of computer networks, **cybersecurity threats** are more dangerous and frequent than ever. Traditional rule-based security systems struggle to keep up with evolving attack patterns. This project builds a **machine learning-based NIDS** that can:"
+    ],
+    [
+     "README.md",
+     23,
+     "Achieving **98%+ detection rate** while keeping false alarm rates minimal — a benchmark reported in academic research on anomaly detection."
+    ],
+    [
+     "README.md",
+     55,
+     "- **Type:** Widely used benchmark dataset for network-based anomaly detection research"
+    ],
+    [
+     "README.md",
+     155,
+     "> Academic research on anomaly detection with NSL-KDD reports detection rates of **98%** while maintaining false alarm rates below 1% — a key benchmark this project targets."
+    ],
+    [
+     "README.md",
+     246,
+     "**Anomaly-based Detection** (this project's approach): Uses ML to learn \"normal\" behaviour and flag deviations — more powerful as it can detect **novel, previously unseen attacks** that signature-based systems miss entirely."
+    ],
+    [
+     "README.md",
+     254,
+     "Passionate about applying machine learning to real-world security and business problems. Experienced in PySpark, ETL pipelines, and deploying end-to-end ML systems to production."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "mohammedAcheddad/AI-Based-Network-IDS_ML-DL",
+  "html_url": "https://github.com/mohammedAcheddad/AI-Based-Network-IDS_ML-DL",
+  "description": "Welcome this is a comprehensive repository dedicated to advancing Network Intrusion Detection Systems (NIDS) through the power of Machine Learning (ML) and Deep Learning (DL). This project aims to develop, evaluate, and optimize intelligent models capable of accurately detecting and mitigating a wide array of network threats and anomalies.",
+  "stargazers_count": 67,
+  "forks_count": 20,
+  "pushed_at": "2025-10-31T10:33:19Z",
+  "created_at": "2023-10-30T14:54:48Z",
+  "archived": false,
+  "fork": false,
+  "topics": [],
+  "default_branch": "main",
+  "homepage": null,
+  "license": "MIT",
+  "queries": [
+   "Q25"
+  ],
+  "head_sha": "ec04dead39c8a6f1dd66de6b197d9cffe78c6c8d",
+  "readme_file": "data/readme/mohammedAcheddad__AI-Based-Network-IDS_ML-DL.txt",
+  "doc_ai_hits": {
+   "doc_files": 5,
+   "ai_lines_total": 44,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     125,
+     "In order to develop a robust and effective Network Intrusion Detection System (NIDS) using Machine Learning (ML) and Deep Learning (DL), it is imperative to have a comprehensive understanding of the features that are involved in the network traffic data. The features can be broadly categorized based"
+    ],
+    [
+     "README.md",
+     147,
+     "Finally, the 'label' feature plays a critical role as it provides the ground truth for supervised learning models. It indicates whether a particular connection is normal or an anomaly, guiding the model during the training phase to learn the patterns associated with benign and malicious network acti"
+    ],
+    [
+     "README.md",
+     8,
+     "# AI-Based-Network-IDS_ML-DL"
+    ],
+    [
+     "README.md",
+     12,
+     "- [AI-Based-Network-IDS\\_ML-DL](#ai-based-network-ids_ml-dl)"
+    ],
+    [
+     "README.md",
+     22,
+     "- [Machine Learning Models](#machine-learning-models)"
+    ],
+    [
+     "README.md",
+     23,
+     "- [Deep Learning Models (on-going)](#deep-learning-models-on-going)"
+    ],
+    [
+     "README.md",
+     24,
+     "- [Deep Learning Model Evaluation -*Binary*-](#deep-learning-model-evaluation--binary-)"
+    ],
+    [
+     "README.md",
+     27,
+     "- [Optimization of Neural Network Using Randomized Search](#optimization-of-neural-network-using-randomized-search)"
+    ],
+    [
+     "README.md",
+     31,
+     "- [Deep Learning Model Evaluation -*MultiClass*-](#deep-learning-model-evaluation--multiclass-)"
+    ],
+    [
+     "README.md",
+     42,
+     "In the ever-evolving landscape of cyber threats, the significance of robust network security systems cannot be overstated. Traditional intrusion detection systems (IDS) often struggle to keep pace with the complexity and novelty of modern cyber-attacks. Enter AI-Based-Network-IDS_ML-DL, a project th"
+    ],
+    [
+     "README.md",
+     76,
+     "-   The number of selected records from each difficultylevel group is inversely proportional to the percentage of records in the original KDD data set. As a result, the classification rates of distinct machine learning methods vary in a wider range, which makes it more efficient to have an accurate "
+    ],
+    [
+     "README.md",
+     117,
+     "- One-hot encode the target variable for compatibility with the neural network model."
+    ],
+    [
+     "README.md",
+     120,
+     "- Reshape the feature set to fit the input requirements of the Convolutional Neural Network (CNN)."
+    ],
+    [
+     "README.md",
+     131,
+     "![Screenshot 2023-10-31 171749](https://github.com/mohammedAcheddad/AI-Based-Network-IDS_ML-DL/assets/105829473/658751ac-125d-405b-b82e-95015e28ace7)"
+    ],
+    [
+     "README.md",
+     137,
+     "![Screenshot 2023-10-31 171823](https://github.com/mohammedAcheddad/AI-Based-Network-IDS_ML-DL/assets/105829473/9c5cd334-a2b0-4311-bc78-0b22fd030a02)"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "lorenzo9uerra/GraphIDS",
+  "html_url": "https://github.com/lorenzo9uerra/GraphIDS",
+  "description": "GraphIDS: Self-supervised GNN for Network Intrusion Detection (NeurIPS 2025)",
+  "stargazers_count": 61,
+  "forks_count": 14,
+  "pushed_at": "2026-10-21T08:06:44Z",
+  "created_at": "2025-05-23T11:41:02Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "cybersecurity",
+   "graph-neural-networks",
+   "intrusion-detection",
+   "self-supervised-learning"
+  ],
+  "default_branch": "main",
+  "homepage": "https://arxiv.org/abs/2509.16625",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q01",
+   "Q17",
+   "Q25"
+  ],
+  "head_sha": "2feac6a369e9acfd660b6faf7c38100d7dd13453",
+  "readme_file": "data/readme/lorenzo9uerra__GraphIDS.txt",
+  "doc_ai_hits": {
+   "doc_files": 1,
+   "ai_lines_total": 5,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     9,
+     "GraphIDS is a self-supervised intrusion detection system that learns graph representations of normal network traffic patterns. The model combines:"
+    ],
+    [
+     "README.md",
+     10,
+     "- **E-GraphSAGE**: An inductive GNN that embeds each flow with its local topological context"
+    ],
+    [
+     "README.md",
+     11,
+     "- **Transformer Autoencoder with Attention Masking**: Reconstructs flow embeddings while learning global co-occurrence patterns"
+    ],
+    [
+     "README.md",
+     3,
+     "# Self-Supervised Learning of Graph Representations for Network Intrusion Detection"
+    ],
+    [
+     "README.md",
+     200,
+     "title = {Self-Supervised Learning of Graph Representations for Network Intrusion Detection},"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "LID-DS/LID-DS",
+  "html_url": "https://github.com/LID-DS/LID-DS",
+  "description": "LID-DS is an intrusion detection data simulation framework. ",
+  "stargazers_count": 60,
+  "forks_count": 21,
+  "pushed_at": "2026-08-29T16:11:51Z",
+  "created_at": "2018-11-20T12:21:17Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "attack-scenario",
+   "docker-container",
+   "intrusion-detection",
+   "simulation"
+  ],
+  "default_branch": "master",
+  "homepage": "",
+  "license": "NOASSERTION",
+  "queries": [
+   "Q01",
+   "Q25"
+  ],
+  "head_sha": "5b8e4143301240c705b09dacbff3a49d72c08fcf",
+  "readme_file": "data/readme/LID-DS__LID-DS.txt",
+  "doc_ai_hits": {
+   "doc_files": 32,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     12,
+     "The library ships 62 composable building blocks spanning five categories (feature extraction, sequence processing, windowed aggregation, anomaly detection, and decision components). Detection algorithms are declared as dependency graphs and are executed, cached, and visualized automatically; the uni"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "gensecaihq/Wazuh-Autopilot",
+  "html_url": "https://github.com/gensecaihq/Wazuh-Autopilot",
+  "description": "Agentic SOC for Wazuh built on Strands Agents: a 13-agent swarm with 37 Wazuh-verified skills triages, investigates and plans response through the Wazuh MCP Server. Policy-gated autonomy, approvals, RBAC, audit, tracing and evals in one Docker stack. Bedrock, Anthropic, NVIDIA NIM, vLLM, LiteLLM or air-gapped Ollama.",
+  "stargazers_count": 60,
+  "forks_count": 15,
+  "pushed_at": "2026-09-24T03:36:04Z",
+  "created_at": "2026-02-13T11:03:22Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "agent-skills",
+   "agent-swarm",
+   "agentic-ai",
+   "ai-agents",
+   "autonomous-agents",
+   "cybersecurity",
+   "human-in-the-loop",
+   "incident-response",
+   "llm",
+   "mcp",
+   "mitre-attack",
+   "ollama",
+   "security-automation",
+   "siem",
+   "soc",
+   "strands-agents",
+   "threat-hunting",
+   "threat-intelligence",
+   "vulnerability-management",
+   "wazuh"
+  ],
+  "default_branch": "main",
+  "homepage": "https://wazuh-mcp-openclaw.netlify.app/",
+  "license": "MIT",
+  "queries": [
+   "Q21"
+  ],
+  "head_sha": "07da85f90cf7696f0e4783d5302980e12b268e59",
+  "readme_file": "data/readme/gensecaihq__Wazuh-Autopilot.txt",
+  "doc_ai_hits": {
+   "doc_files": 62,
+   "ai_lines_total": 32,
+   "ai_files": 17,
+   "top": [
+    [
+     "CHANGELOG.md",
+     53,
+     "- **New `docs/HEARTBEATS_AND_COST.md` + relaxed heartbeat defaults (Issue #33)**: documents that heartbeats run LLM inference on a timer even at zero alerts (the dominant idle cost on paid APIs and small local GPUs), the exact idle-inference math, OpenClaw's \"only agents with a `heartbeat` block run"
+    ],
+    [
+     "SECURITY.md",
+     15,
+     "2. **Autonomy policy.** `observe`, `recommend` (human approves and executes), `supervised` (human approves, platform executes) or `autonomous` (eligible actions only). Per-action rules set confidence floors, hourly budgets and pinned modes; each agent has an autonomy cap; critical-risk actions alway"
+    ],
+    [
+     "README.md",
+     47,
+     "The demo runs against a simulated Wazuh fleet (`mock-wazuh/`: same tools and schemas as the real MCP server, live alerts, two planted compromises) and a scripted demo model, so it needs neither Wazuh nor an LLM key. Tool calls, policy decisions, approvals, execution and verification are all real. To"
+    ],
+    [
+     "README.md",
+     62,
+     "| **Autonomy policy** | Four levels: observe, recommend, supervised, autonomous. Plus per-action rules (confidence floor, hourly budget), per-agent caps, protected targets, a two-person rule and a business-hours limit. Critical actions always need a human. |"
+    ],
+    [
+     "backend/app/skills/ir-playbook-ransomware/SKILL.md",
+     71,
+     "Isolation defaults to supervised; flag urgency in the rationale so approvers act within minutes. Check"
+    ],
+    [
+     "backend/app/skills/ir-playbook-suspicious-powershell/SKILL.md",
+     66,
+     "| Credential access or confirmed C2 | `propose_action(type=\"isolate_host\", params={\"agent_id\": <id>})` (supervised) |"
+    ],
+    [
+     "backend/app/skills/ir-playbook-vulnerability-spike/SKILL.md",
+     73,
+     "| Exploited host showing compromise | `propose_action(type=\"isolate_host\", params={\"agent_id\": <id>})` (supervised) |"
+    ],
+    [
+     "backend/app/skills/ir-playbook-privilege-escalation/SKILL.md",
+     70,
+     "| Confirmed root compromise | `propose_action(type=\"isolate_host\", params={\"agent_id\": <host>})` (D3-NI; supervised) |"
+    ],
+    [
+     "backend/app/skills/ir-playbook-data-exfiltration/SKILL.md",
+     80,
+     "| Active intrusion with exfil | `propose_action(type=\"isolate_host\", params={\"agent_id\": <host>})` (high risk; supervised) |"
+    ],
+    [
+     "docs/API.md",
+     96,
+     "`Action = {id, case_id, case_number, type, label, target, params:{}, risk, confidence, rationale, proposed_by:\"response-planner\", status:\"proposed|approved|rejected|executing|executed|verified|failed|rolled_back|expired\", autonomy:\"manual|supervised|autonomous\", auto_approved: bool, approved_by:{id,"
+    ],
+    [
+     "docs/API.md",
+     171,
+     "`Policy = {autonomy_level:\"observe|recommend|supervised|autonomous\", action_rules:[{type, autonomy:\"inherit|manual|supervised|autonomous\", min_confidence: 0.9, max_per_hour: 10, enabled}], protected_targets:{ips:[], hosts:[], users:[], agent_ids:[\"000\"]}, approval_expiry_minutes: 60, require_two_per"
+    ],
+    [
+     "docs/API.md",
+     173,
+     "Semantics: `observe` = agents analyze only, no actions proposed. `recommend` = agents propose, a human approves AND executes. `supervised` = human approves, platform executes automatically. `autonomous` = actions whose rule allows it and whose confidence ≥ min_confidence and target not protected aut"
+    ],
+    [
+     "docs/AUTONOMY_AND_APPROVALS.md",
+     11,
+     "| **Supervised** | Queued. A human approves, and the platform executes immediately. |"
+    ],
+    [
+     "docs/AUTONOMY_AND_APPROVALS.md",
+     16,
+     "- **Per-action rules**: each action type can inherit the global level or be pinned to manual, supervised or autonomous, with a confidence floor, an hourly auto-execution budget and an enabled flag. Defaults pin `isolate_host` and `disable_user` to supervised, `restart_wazuh` to manual, and disable `"
+    ],
+    [
+     "CHANGELOG.md",
+     45,
+     "- **Runtime auto-dispatch** wires three specialists into the pipeline automatically (each gated by an env flag, default on, since each is an extra LLM run): `ioc-enrichment` fires when a case is triaged and carries an external indicator (public IP/domain/url/hash) — a side-dispatch that runs in para"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "taylanbakircioglu/flowfish",
+  "html_url": "https://github.com/taylanbakircioglu/flowfish",
+  "description": "Centralized multi-cluster Kubernetes observability platform — real-time dependency mapping, impact analysis, change detection, and security monitoring across all your clusters, powered by eBPF",
+  "stargazers_count": 59,
+  "forks_count": 11,
+  "pushed_at": "2026-08-23T01:48:01Z",
+  "created_at": "2026-03-02T15:03:17Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "apm",
+   "beyla",
+   "change-detection",
+   "cloud-native",
+   "dependency-graph",
+   "dependency-map",
+   "devsecops",
+   "ebpf",
+   "impact-analysis",
+   "infrastructure-monitoring",
+   "inspektor-gadget",
+   "kubernetes",
+   "kubernetes-security",
+   "microservices",
+   "network-monitoring",
+   "network-observability",
+   "observability",
+   "openshift",
+   "security-observability",
+   "service-dependency"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": "AGPL-3.0",
+  "queries": [
+   "Q18"
+  ],
+  "head_sha": "613ed0bf992c2d339fb97de462993844152fc0d7",
+  "readme_file": "data/readme/taylanbakircioglu__flowfish.txt",
+  "doc_ai_hits": {
+   "doc_files": 77,
+   "ai_lines_total": 117,
+   "ai_files": 13,
+   "top": [
+    [
+     "README.md",
+     146,
+     "**Overview** — Golden signals (latency, traffic, errors, saturation), smart insights panel (statistical anomaly detection, trend analysis, correlation alerts), and pod health grid:"
+    ],
+    [
+     "README.md",
+     1146,
+     "| **Overview** | Golden signals (request rate, error rate, latency p50/p95/p99, saturation), smart insights (statistical anomaly detection, trend analysis, correlation alerts), pod health grid, top services by traffic, risk distribution |"
+    ],
+    [
+     "docs/03-architecture.md",
+     556,
+     "### 2. Anomaly Detection Flow"
+    ],
+    [
+     "README.md",
+     280,
+     "**Events Timeline** — Unified view of all eBPF event types with badge counts, anomaly detection indicators, time range filtering, and search:"
+    ],
+    [
+     "README.md",
+     835,
+     "When a pull request is opened in Project A, an AI code agent (running as a build validation job) can query Flowfish to discover all services that depend on Project A — across clusters and namespaces. The agent receives a structured JSON response with per-service downstream/callers breakdowns grouped"
+    ],
+    [
+     "README.md",
+     890,
+     "- **Cross-project impact analysis** — AI agents use annotation data to identify which git repositories are affected"
+    ],
+    [
+     "README.md",
+     971,
+     "**Anomaly detection** — Statistical indicators (Z-score, deviation from baseline) flag events as anomalous. Anomaly badges appear on event type tags and individual events, making it easy to spot unusual patterns across DNS, network, process, file, security, and OOM events."
+    ],
+    [
+     "backend/requirements.txt",
+     82,
+     "# LLM Integration (optional, disabled for MVP)"
+    ],
+    [
+     "docs/QUICK_START.md",
+     99,
+     "- ☐ LLM Analysis (skip for now)"
+    ],
+    [
+     "docs/QUICK_START.md",
+     139,
+     "#### Add LLM for Anomaly Detection"
+    ],
+    [
+     "docs/QUICK_START.md",
+     141,
+     "1. Go to **Management** → **Integration Settings** → **LLM Configuration**"
+    ],
+    [
+     "docs/QUICK_START.md",
+     143,
+     "3. Enable anomaly detection"
+    ],
+    [
+     "docs/QUICK_START.md",
+     165,
+     "- Enable anomaly detection (compares current traffic to baseline)"
+    ],
+    [
+     "docs/QUICK_START.md",
+     200,
+     "3. **Check Anomalies Daily**: Review anomaly detection page regularly"
+    ],
+    [
+     "docs/01-executive-summary.md",
+     31,
+     "4. **AI-Powered Anomaly Detection**: Automatically detects suspicious traffic patterns via LLM integration"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "yuxin-jiang/PCSNet",
+  "html_url": "https://github.com/yuxin-jiang/PCSNet",
+  "description": "This is an official implementation of “ Prototypical Learning Guided Context-Aware Segmentation Network for Few-Shot Anomaly Detection” (PCSNet) with PyTorch.",
+  "stargazers_count": 59,
+  "forks_count": 1,
+  "pushed_at": "2025-12-23T07:42:07Z",
+  "created_at": "2024-06-11T09:28:19Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "anomaly-segmentation",
+   "few-shot",
+   "prototype"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": null,
+  "queries": [
+   "Q30"
+  ],
+  "head_sha": "b7786be3d1072ee315229d3f10c7f6c96379f461",
+  "readme_file": "data/readme/yuxin-jiang__PCSNet.txt",
+  "doc_ai_hits": {
+   "doc_files": 1,
+   "ai_lines_total": 6,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     6,
+     "<h1>PCSNet: Prototypical Learning Guided Context-Aware Segmentation Network for Few-Shot Anomaly Detection</h1>"
+    ],
+    [
+     "README.md",
+     23,
+     ">**Abstract:** Few-shot anomaly detection (FSAD) denotes the identification of anomalies within a target category with a limited number of normal samples. While pre-trained feature representations play an important role in existing FSAD methods, there exists a domain gap between pre-trained represen"
+    ],
+    [
+     "README.md",
+     25,
+     "**Index Terms:** Anomaly detection; Pretrained feature representations; Few-shot learning; Prototypical learning;"
+    ],
+    [
+     "README.md",
+     49,
+     "Experiments are conducted on the MVTec AD and MPDD datasets for few-shot anomaly detection and localization."
+    ],
+    [
+     "README.md",
+     59,
+     "## 🏭 Real-World Application: Anomaly Detection on Automotive Plastic Parts"
+    ],
+    [
+     "README.md",
+     76,
+     "title={Prototypical learning guided context-aware segmentation network for few-shot anomaly detection},"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "Rakesh-b002/SNN_IDS",
+  "html_url": "https://github.com/Rakesh-b002/SNN_IDS",
+  "description": "Event-Driven Intrusion Detection Systems using  Spiking Neural Networks for IoT Security ",
+  "stargazers_count": 55,
+  "forks_count": 2,
+  "pushed_at": "2026-04-21T07:52:27Z",
+  "created_at": "2026-03-07T11:56:00Z",
+  "archived": false,
+  "fork": false,
+  "topics": [],
+  "default_branch": "main",
+  "homepage": null,
+  "license": null,
+  "queries": [
+   "Q25"
+  ],
+  "head_sha": "ee28e7326fd8296bd1ca9e455207eb6d5d872b87",
+  "readme_file": "data/readme/Rakesh-b002__SNN_IDS.txt",
+  "doc_ai_hits": {
+   "doc_files": 3,
+   "ai_lines_total": 13,
+   "ai_files": 2,
+   "top": [
+    [
+     "docs/deviations.md",
+     12,
+     "| 5 | Readout layer | WTA | RandomForest | Unsupervised WTA collapsed without lateral inhibition |"
+    ],
+    [
+     "README.md",
+     53,
+     "Modern IoT deployments face a fundamental tension: security demands continuous, low-latency traffic inspection, while edge hardware imposes strict constraints on energy, memory, and compute. Conventional deep learning IDS models are accurate but energetically expensive, often requiring GPU-class har"
+    ],
+    [
+     "README.md",
+     59,
+     "Bio-plausible learning → STDP enables unsupervised feature extraction without backpropagation"
+    ],
+    [
+     "README.md",
+     230,
+     "- Pass to Random Forest for classification"
+    ],
+    [
+     "README.md",
+     235,
+     "STDP is used for unsupervised learning."
+    ],
+    [
+     "README.md",
+     272,
+     "- Train Random Forest using labels (supervised step)"
+    ],
+    [
+     "README.md",
+     277,
+     "- readout_rich.pkl   → Random Forest classifier"
+    ],
+    [
+     "README.md",
+     313,
+     "Random Forest   → 97.85%"
+    ],
+    [
+     "README.md",
+     319,
+     "Random Forest   → 81.9%"
+    ],
+    [
+     "README.md",
+     461,
+     "SNN effectively captures time-based attack patterns, which traditional ML models often miss."
+    ],
+    [
+     "README.md",
+     485,
+     "- **Higher latency compared to traditional ML**"
+    ],
+    [
+     "README.md",
+     488,
+     "- **Unsupervised learning limitation**"
+    ],
+    [
+     "README.md",
+     540,
+     "It highlights the potential of brain-inspired AI for efficient cybersecurity in IoT environments."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "marxgoo/Wazuh-SOC-Lab",
+  "html_url": "https://github.com/marxgoo/Wazuh-SOC-Lab",
+  "description": "A SOC home lab built with Wazuh SIEM/XDR, pfSense, Suricata IDS/IPS, VirusTotal and Sysmon. Demonstrating log collection, threat detection, and attack simulation.",
+  "stargazers_count": 54,
+  "forks_count": 6,
+  "pushed_at": "2025-09-27T21:20:06Z",
+  "created_at": "2025-08-27T22:41:07Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "blueteam",
+   "bruteforce",
+   "homelab-setup",
+   "ids",
+   "log",
+   "pfsense",
+   "siem",
+   "soc",
+   "suricata",
+   "sysmon",
+   "threat-intelligence",
+   "virustotal",
+   "wazuh"
+  ],
+  "default_branch": "main",
+  "homepage": "",
+  "license": null,
+  "queries": [
+   "Q07"
+  ],
+  "head_sha": "d86eb56dc424d59c9d370a790adf7b85323bcd62",
+  "readme_file": "data/readme/marxgoo__Wazuh-SOC-Lab.txt",
+  "doc_ai_hits": {
+   "doc_files": 1,
+   "ai_lines_total": 1,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     17,
+     "Integrated into Wazuh for anomaly detection."
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "NotYuSheng/TracePcap",
+  "html_url": "https://github.com/NotYuSheng/TracePcap",
+  "description": "Self-hosted PCAP analysis platform with LLM-powered incident triage, signature-based threat detection, and AI-generated incident narratives. Features network change monitoring across captures, deep packet inspection via nDPI, and automated Wireshark filter generation. Runs fully offline with local LLMs (Ollama, LM Studio).",
+  "stargazers_count": 54,
+  "forks_count": 5,
+  "pushed_at": "2026-10-24T07:49:51Z",
+  "created_at": "2026-01-31T11:53:19Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "ai",
+   "blue-team",
+   "cyber-defense",
+   "cybersecurity",
+   "dfir",
+   "incident-response",
+   "llm",
+   "ndpi",
+   "network-forensics",
+   "network-monitoring",
+   "ollama",
+   "packet-analysis",
+   "pcap",
+   "pcap-analyzer",
+   "protocol-analysis",
+   "soc",
+   "threat-hunting",
+   "triage",
+   "tshark",
+   "wireshark"
+  ],
+  "default_branch": "main",
+  "homepage": "https://notyusheng.github.io/TracePcap/",
+  "license": "MIT",
+  "queries": [
+   "Q21"
+  ],
+  "head_sha": "cc87099cbea7447ed77a59edc6cecfc95e7863f1",
+  "readme_file": "data/readme/NotYuSheng__TracePcap.txt",
+  "doc_ai_hits": {
+   "doc_files": 51,
+   "ai_lines_total": 141,
+   "ai_files": 24,
+   "top": [
+    [
+     "README.md",
+     25,
+     "**TracePcap** is a self-hosted PCAP analysis workbench for **black-box network analysis** — situations where you work from the **traffic itself**, with no documentation or prior knowledge of the network. Upload one or more packet captures and TracePcap characterises devices, maps topology, reconstru"
+    ],
+    [
+     "README.md",
+     52,
+     "| **Node Role Annotation** | Annotate any IP/device with a role label (e.g. \"SCADA Controller\", \"Historian\"); AI-suggested from traffic signals, human-confirmable |"
+    ],
+    [
+     "README.md",
+     71,
+     "### 🤖 Narrate (AI) — turn packets into plain language"
+    ],
+    [
+     "README.md",
+     76,
+     "| **AI Filter Generator** | LLM-powered Wireshark/tcpdump filter generation from natural-language queries, with confidence scores and packet-level results |"
+    ],
+    [
+     "README.md",
+     99,
+     "**Minimum hardware** (sizes the TracePcap stack only; the LLM, if self-hosted, is extra):"
+    ],
+    [
+     "README.md",
+     133,
+     "> **Note:** First startup may take a minute while PostgreSQL and MinIO initialise. AI features require a running LLM server pointed to by `LLM_API_BASE_URL`; all other features work without it. TracePcap is built to run fully offline — `LLM_API_BASE_URL` must point to a self- or LAN-hosted server, n"
+    ],
+    [
+     "README.md",
+     189,
+     "- [Authentication (OIDC / Keycloak)](https://notyusheng.github.io/TracePcap/configuration/authentication.html) · [Environment variables](https://notyusheng.github.io/TracePcap/configuration/environment-variables.html) · [LLM setup](https://notyusheng.github.io/TracePcap/configuration/llm-setup.html)"
+    ],
+    [
+     "docs/sample-files.rst",
+     411,
+     "(the date of ``week7_violations_drop_gateway_back.pcap``) so the LLM can line"
+    ],
+    [
+     "docs/features/conversations.rst",
+     396,
+     "with an LLM-generated plain-English explanation for each packet."
+    ],
+    [
+     "docs/features/conversations.rst",
+     430,
+     "LLM Packet Explanations"
+    ],
+    [
+     "docs/features/conversations.rst",
+     433,
+     "For each packet, the LLM receives:"
+    ],
+    [
+     "docs/features/ai-filter-generator.rst",
+     18,
+     "1. Open the **AI Filter** tab for a PCAP."
+    ],
+    [
+     "docs/features/story-mode.rst",
+     255,
+     "the LLM and reflect all conversations in the PCAP, not just the evidence"
+    ],
+    [
+     "docs/features/story-mode.rst",
+     291,
+     "about the PCAP. The LLM answers using the full story JSON **and** the"
+    ],
+    [
+     "docs/configuration/llm-setup.rst",
+     4,
+     "TracePcap's AI features (Story Mode and AI Filter Generator) require an"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "cloudera/CML_AMP_Anomaly_Detection",
+  "html_url": "https://github.com/cloudera/CML_AMP_Anomaly_Detection",
+  "description": "Apply modern, deep learning techniques for anomaly detection to identify network intrusions.",
+  "stargazers_count": 52,
+  "forks_count": 18,
+  "pushed_at": "2026-03-12T16:36:35Z",
+  "created_at": "2021-01-08T22:05:15Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "anomaly-detection",
+   "autoencoder",
+   "generative-adversarial-network",
+   "principle-component-analysis",
+   "support-vector-machine",
+   "tensorflow"
+  ],
+  "default_branch": "master",
+  "homepage": "",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q30"
+  ],
+  "head_sha": "8502d86c054eff521db895d8f2cb0712b942d869",
+  "readme_file": "data/readme/cloudera__CML_AMP_Anomaly_Detection.txt",
+  "doc_ai_hits": {
+   "doc_files": 8,
+   "ai_lines_total": 23,
+   "ai_files": 1,
+   "top": [
+    [
+     "README.md",
+     1,
+     "## Deep Learning for Anomaly Detection"
+    ],
+    [
+     "README.md",
+     3,
+     "This repo contains experimental code used to implement deep learning techniques for the task of anomaly detection and launches an interactive dashboard to visualize model results applied to a network intrusion use case. We include implementations of several neural networks (Autoencoder, Variational "
+    ],
+    [
+     "README.md",
+     5,
+     "For an in-depth review of the concepts presented here, please consult the Cloudera Fast Forward report [Deep Learning for Anomaly Detection](https://ff12.fastforwardlabs.com/). Additionally, two related prototypes are available for reference - [Blip](http://blip.fastforwardlabs.com/) & [Anomagram](h"
+    ],
+    [
+     "README.md",
+     9,
+     "|            AutoEncoder             |    Variational AutoEncoder     |              BiGAN               |"
+    ],
+    [
+     "README.md",
+     14,
+     "Anomalies - often referred to as outliers, abnormalities, rare events, or deviants - are data points or patterns in data that do _not_ conform to a notion of normal behavior. Anomaly detection, then, is the task of finding those patterns in data that do not adhere to expected norms, given previous o"
+    ],
+    [
+     "README.md",
+     16,
+     "## How Anomaly Detection Works"
+    ],
+    [
+     "README.md",
+     18,
+     "The underlying strategy for most approaches to anomaly detection is to first model normal behavior, and then exploit this knowledge to identify deviations (anomalies). In this repo, the process includes the following steps:"
+    ],
+    [
+     "README.md",
+     24,
+     "As an illustrative example, an autoencoder model is trained on normal samples where the _task_ is to reconstruct the input. At test time, we can use the reconstruction error (mean squared error) for each sample as anomaly scores."
+    ],
+    [
+     "README.md",
+     56,
+     "The `cml` folder contains the artifacts needed to configure and launch the project on Cloudera Machine Learning (CML)."
+    ],
+    [
+     "README.md",
+     68,
+     "This script contains code to train and then evaluate each model by generating a histogram of anomaly scores assigned by each model, and ROC curve to assess model skill on the anomaly detection task. The general steps taken in the script are:"
+    ],
+    [
+     "README.md",
+     71,
+     "- Trains all of the models (Autoencoder, Variational Autoencoder, Bidirectional GAN, Sequence Models, PCA, OCSVM)"
+    ],
+    [
+     "README.md",
+     78,
+     "|         AutoEncoder          | Variational AutoEncoder  |           BiGAN            |"
+    ],
+    [
+     "README.md",
+     83,
+     "For each model, we use labeled test data to first select a threshold that yields the best accuracy and then report on metrics such as f1, f2, precision, and recall at that threshold. We also report on ROC (area under the curve) to evaluate the overall skill of each model. Given that the dataset we u"
+    ],
+    [
+     "README.md",
+     85,
+     "For additional details on each model, see our [report](https://ff12.fastforwardlabs.com/). Note that models implemented here are optimized for tabular data. For example, extending this to work with image data will usually require the use of convolutional layers (as opposed to dense layers) within th"
+    ],
+    [
+     "README.md",
+     89,
+     "|           AutoEncoder            |   Variational AutoEncoder    |             BiGAN              |"
+    ]
+   ]
+  }
+ },
+ {
+  "full_name": "agentshield-dev/agentshield",
+  "html_url": "https://github.com/agentshield-dev/agentshield",
+  "description": "Agentshield is open source defense for Kubernetes and AWS. It learns how your workloads really talk, flags lateral movement with evidence, and proposes fixes you approve.",
+  "stargazers_count": 51,
+  "forks_count": 2,
+  "pushed_at": "2026-10-24T17:23:34Z",
+  "created_at": "2026-10-21T20:18:00Z",
+  "archived": false,
+  "fork": false,
+  "topics": [
+   "agents",
+   "artificial-intelligence",
+   "defense",
+   "security"
+  ],
+  "default_branch": "main",
+  "homepage": "https://agent-shield.dev",
+  "license": "Apache-2.0",
+  "queries": [
+   "Q31"
+  ],
+  "head_sha": "b179824e455401783f031a370b8794358a10dd8c",
+  "readme_file": "data/readme/agentshield-dev__agentshield.txt",
+  "doc_ai_hits": {
+   "doc_files": 8,
+   "ai_lines_total": 2,
+   "ai_files": 2,
+   "top": [
+    [
+     "evals/README.md",
+     3,
+     "These evals measure whether AgentShield catches lateral movement without alerting on benign changes. Six longitudinal campaigns pair attacks and controls for a compromised application reaching a secrets manager, a compromised hosted ML workspace build worker reading workspace secrets, and a compromi"
+    ],
+    [
+     "README.md",
+     101,
+     "- a compromised ML workspace build worker reading workspace secrets, against the governed workspace secrets controller;"
+    ]
+   ]
+  }
+ }
+]
