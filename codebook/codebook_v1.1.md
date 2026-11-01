@@ -502,6 +502,8 @@ Each rater fills one sheet (CSV, UTF-8 with a byte order mark) with one row per 
 
 ### Reconciliation
 
+A cell is one tool, one item and one of the three score columns: score, score\_without\_U or score\_D0\_only. C1 and C2 have only the score column. The steps below apply to every cell in the same way.
+
 1. The adjudicator forwards the sheets after all have arrived, and agreement is computed on them before any discussion. No code is changed after agreement has been computed, except through the steps below.
 2. Cells where all raters gave the same code are final.
 3. For every other cell, each rater receives a list of their own cells that are not unanimous, with the other raters' codes, quotes and locations, without names. Each rater may change each listed cell once and gives a reason, for example a passage the rater missed. The adjudicator forwards the answers only after all have arrived.
@@ -509,7 +511,7 @@ Each rater fills one sheet (CSV, UTF-8 with a byte order mark) with one row per 
 5. Otherwise a strict majority decides.
 6. If there is no majority, the adjudicator named before coding decides. The adjudicator is not a rater, chooses only among the codes the raters proposed, and sees the quotes but not who proposed which code. The codebook author has no casting vote.
 7. Only if the adjudicator cannot choose (for example, is unavailable) is a cell reported as unresolved. The results are then shown with its lowest and its highest proposed code.
-8. Every change is logged: tool, item, rater, old code, new code, step (3 to 6), reason (missed passage, misread anchor, unclear rule) and the rule number. Unclear rules found here are logged for a later version. The share of changed cells and the share of changes between adjacent codes are reported.
+8. Every change is logged: tool, item, column, rater, old code, new code, step (3 to 6), reason (missed passage, misread anchor, unclear rule) and the rule number. Unclear rules found here are logged for a later version. The share of changed cells and the share of changes between adjacent codes are reported.
 
 With only two raters: steps 1 to 4 as above, then the adjudicator (step 6). There is no majority step.
 
@@ -523,7 +525,7 @@ With only two raters: steps 1 to 4 as above, then the adjudicator (step 6). Ther
 - Robustness: Gwet's AC1, because many codes are expected to be 0 and κ-type measures can then be low despite high agreement. Raw percent agreement (the mean pairwise exact agreement) is reported alongside.
 - Granularity: per group G1 to G8, per tool and pooled. Per item only counts are reported (below).
 - Rater subsets: agreement among all raters, and among the raters other than the codebook author.
-- Sensitivity: disclosure results with all tiers, without tier U (score\_without\_U) and with D0 only (score\_D0\_only), and a binary version (score ≥ 1 versus 0) for comparison with binary indices such as FMTI.
+- Sensitivity: disclosure results with all tiers, without tier U (score\_without\_U) and with D0 only (score\_D0\_only), each from its reconciled column, and a binary version (score ≥ 1 versus 0) for comparison with binary indices such as FMTI.
 - A subset in which every rater gave the same code to every unit has no variation. Its α is reported as “undefined”, not as 1.
 
 **Further details:**

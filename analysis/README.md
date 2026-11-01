@@ -22,11 +22,11 @@ Written and tested before coding starts, so that the analysis is fixed in advanc
    python3 reconcile.py resolve --out recon --sheets sheets/coding_*.csv --answers recon/returned/*.csv
    python3 reconcile.py final   --out recon --sheets sheets/coding_*.csv --answers recon/returned/*.csv --decisions recon/adjudicator_decisions.csv
    ```
-   - `lists` writes `recon/lists/list_rater_<id>.csv` for each rater: their own cells that are not unanimous, with the other raters' codes, quotes and locations, without rater letters, plus `README.txt` with instructions (LV and EN). The rater fills in `new_score`, `reason` (missed passage, misread anchor or unclear rule) and `rule`, and returns the file.
+   - `lists` writes `recon/lists/list_rater_<id>.csv` for each rater: their own cells (tool, item and column) that are not unanimous, with the other raters' codes, quotes and locations, without rater letters, plus `README.txt` with instructions (LV and EN). The rater fills in `new_code`, `reason` (missed passage, misread anchor or unclear rule) and `rule`, and returns the file.
    - `resolve` applies the returned lists (one change per cell), then unanimity (step 4) and strict majority (step 5, not with two raters). It writes `adjudicator_list.csv`: the remaining cells with the proposed codes in a seeded random order, each with its quotes, without who proposed it. The adjudicator fills in `decision`.
-   - `final` checks every decision against the proposed codes and writes `final_codes.csv`, `change_log.csv` (tool, item, rater, old code, new code, step, reason, rule) and `reconciliation_summary.txt` (share of changed cells, share of changes between adjacent codes). A cell without a decision is reported as unresolved with its lowest and highest proposed code (step 7).
+   - `final` checks every decision against the proposed codes and writes `final_codes.csv` (one row per cell), `final_scores_wide.csv` (one row per tool and item with the three final columns), `change_log.csv` (tool, item, column, rater, old code, new code, step, reason, rule) and `reconciliation_summary.txt` (share of changed cells, share of changes between adjacent codes). A cell without a decision is reported as unresolved with its lowest and highest proposed code (step 7).
 
-   Only the column `score` is reconciled. Cells include the context rows C1 and C2.
+   A cell is one tool, one item and one score column. All three columns (`score`, `score_without_U`, `score_D0_only`) go through the same steps, because every value that enters the results is resolved by the same predefined process (PRISMA 2020, item 9: Page et al. 2021, doi:10.1136/bmj.n160). C1 and C2 have only `score`. The summary also lists final values where fewer sources give a higher score. They are reported, not changed.
 
 ## Tests
 

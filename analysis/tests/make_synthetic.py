@@ -77,7 +77,11 @@ def main():
                 row = dict.fromkeys(COLS, "")
                 row.update(rater_id=rt, tool_id=t, item_id=it, item_label=label, score=code)
                 if it.startswith("G"):
-                    row.update(score_D0_only=code, score_without_U=code)
+                    d0 = wu = code
+                    if code in ("1", "2") and r2.random() < 0.3:  # the deciding quote is D1 or U
+                        d0 = str(int(code) - 1)
+                        wu = code if r2.random() < 0.6 else d0
+                    row.update(score_D0_only=d0, score_without_U=wu)
                 if code not in ("0",):
                     if sents and t in QTOOLS:
                         doc, f, pg, s = r2.choice(sents[t])

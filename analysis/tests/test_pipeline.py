@@ -46,23 +46,29 @@ def write(path, rows):
         w.writerows(rows)
 
 
+G_COLS = ["score", "score_without_U", "score_D0_only"]
+
+
 def recon_suite(W, raters):
     sheets = [os.path.join(W, f"coding_{r}_sample_synthetic.csv") for r in raters]
     R = os.path.join(W, "recon")
+    tag = f"[{len(raters)} raters]"
     codes = {}
     for s in sheets:
         for r in read(s):
-            codes.setdefault((r["tool_id"], r["item_id"]), {})[r["rater_id"]] = r["score"].strip()
+            for c in (G_COLS if r["item_id"].startswith("G") else ["score"]):
+                codes.setdefault((r["tool_id"], r["item_id"], c), {})[r["rater_id"]] = r[c].strip()
     open_cells = {k for k, v in codes.items() if len(set(v.values())) > 1}
+    per_col = Counter(k[2] for k in open_cells)
+    check(per_col["score_D0_only"] > 0 and per_col["score_without_U"] > 0, f"{tag} synthetic sheets disagree also in the sensitivity columns {dict(per_col)}")
 
     run("reconcile.py", "lists", "--out", R, "--sheets", *sheets)
     for rt in raters:
         L = read(os.path.join(R, "lists", f"list_rater_{rt}.csv"))
-        check({(x["tool_id"], x["item_id"]) for x in L} == open_cells, f"[{len(raters)} raters] list of {rt} holds exactly the {len(open_cells)} non-unanimous cells")
-        check(all(x["your_score"] == codes[(x["tool_id"], x["item_id"])][rt] for x in L), f"[{len(raters)} raters] list of {rt} shows the rater's own code")
-        others = sorted(codes[next(iter(open_cells))][o] for o in raters if o != rt)
-        hdr = list(L[0])
-        check(not any(o in hdr for o in raters) and all(x["rater_id"] == rt for x in L), f"[{len(raters)} raters] list of {rt} names no other rater")
+        key = lambda x: (x["tool_id"], x["item_id"], x["column"])
+        check({key(x) for x in L} == open_cells, f"{tag} list of {rt} holds exactly the {len(open_cells)} non-unanimous cells of all three columns")
+        check(all(x["your_code"] == codes[key(x)][rt] for x in L), f"{tag} list of {rt} shows the rater's own code")
+        check(not any(o in list(L[0]) for o in raters) and all(x["rater_id"] == rt for x in L), f"{tag} list of {rt} names no other rater")
 
     # answers: each rater moves a few cells to another rater's code
     rng = random.Random(3)
@@ -72,22 +78,21 @@ def recon_suite(W, raters):
     n_changes = 0
     for rt in raters:
         L = read(os.path.join(R, "lists", f"list_rater_{rt}.csv"))
-        for x in rng.sample(L, min(6, len(L))):
-            k = (x["tool_id"], x["item_id"])
+        for x in rng.sample(L, min(8, len(L))):
+            k = (x["tool_id"], x["item_id"], x["column"])
             alt = [c for o, c in codes[k].items() if o != rt and c != codes[k][rt]]
             if alt:
-                x.update(new_score=alt[0], reason=rng.choice(["missed passage", "misread anchor", "unclear rule"]), rule="R7")
+                x.update(new_code=alt[0], reason=rng.choice(["missed passage", "misread anchor", "unclear rule"]), rule="R7")
                 cur[k][rt] = alt[0]
                 n_changes += 1
         write(os.path.join(ret, f"list_rater_{rt}.csv"), L)
     answers = [os.path.join(ret, f"list_rater_{rt}.csv") for rt in raters]
 
-    # invalid answers must stop the script
     bad = read(answers[0])
-    bad[0].update(new_score="2" if bad[0]["your_score"] != "2" else "1", reason="")
+    bad[0].update(new_code="2" if bad[0]["your_code"] != "2" else "1", reason="")
     badp = os.path.join(W, "bad_answer.csv")
     write(badp, bad)
-    check(run("reconcile.py", "resolve", "--out", R, "--sheets", *sheets, "--answers", badp, ok=False).returncode != 0, f"[{len(raters)} raters] a change without a reason is refused")
+    check(run("reconcile.py", "resolve", "--out", R, "--sheets", *sheets, "--answers", badp, ok=False).returncode != 0, f"{tag} a change without a reason is refused")
 
     run("reconcile.py", "resolve", "--out", R, "--sheets", *sheets, "--answers", *answers)
     exp = {}
@@ -97,12 +102,11 @@ def recon_suite(W, raters):
         exp[k] = ("unanimous at coding" if k not in open_cells else "unanimous after round" if len(set(vals)) == 1
                   else "majority" if len(raters) > 2 and top > len(vals) / 2 else "adjudicator")
     A = read(os.path.join(R, "adjudicator_list.csv"))
-    check({(x["tool_id"], x["item_id"]) for x in A} == {k for k, s in exp.items() if s == "adjudicator"}, f"[{len(raters)} raters] adjudicator list holds exactly the cells without unanimity or majority ({len(A)})")
-    opt_ok = all({x[c] for c in x if c.endswith("_code") and x[c]} == set(cur[(x["tool_id"], x["item_id"])].values()) for x in A)
-    check(opt_ok, f"[{len(raters)} raters] adjudicator sees exactly the proposed codes")
-    check(not any(c.startswith("rater") for c in (A[0] if A else {})), f"[{len(raters)} raters] adjudicator list has no rater column")
+    akey = lambda x: (x["tool_id"], x["item_id"], x["column"])
+    check({akey(x) for x in A} == {k for k, s in exp.items() if s == "adjudicator"}, f"{tag} adjudicator list holds exactly the cells without unanimity or majority ({len(A)})")
+    check(all({x[c] for c in x if c.endswith("_code") and x[c]} == set(cur[akey(x)].values()) for x in A), f"{tag} adjudicator sees exactly the proposed codes")
+    check(not any(c.startswith("rater") for c in (A[0] if A else {})), f"{tag} adjudicator list has no rater column")
 
-    # decisions: all but the first, one invalid decision tested separately
     for x in A:
         x["decision"] = next(x[c] for c in x if c.endswith("_code") and x[c])
     if A:
@@ -111,10 +115,10 @@ def recon_suite(W, raters):
     if A:
         write(dp, A)
         badd = [dict(y) for y in A]
-        badd[-1]["decision"] = "CONTRADICTION" if "CONTRADICTION" not in cur[(badd[-1]["tool_id"], badd[-1]["item_id"])].values() else "UNCLEAR"
+        badd[-1]["decision"] = "CONTRADICTION" if "CONTRADICTION" not in cur[akey(badd[-1])].values() else "UNCLEAR"
         write(os.path.join(W, "bad_dec.csv"), badd)
         check(run("reconcile.py", "final", "--out", R, "--sheets", *sheets, "--answers", *answers, "--decisions", os.path.join(W, "bad_dec.csv"), ok=False).returncode != 0,
-              f"[{len(raters)} raters] a decision outside the proposed codes is refused")
+              f"{tag} a decision outside the proposed codes is refused")
     run("reconcile.py", "final", "--out", R, "--sheets", *sheets, "--answers", *answers, *(["--decisions", dp] if A else []))
     F = read(os.path.join(R, "final_codes.csv"))
     st = Counter(x["status"] for x in F)
@@ -122,18 +126,19 @@ def recon_suite(W, raters):
     if A:
         want["adjudicator"] -= 1
         want["unresolved"] += 1
-    check(+st == +want, f"[{len(raters)} raters] final statuses {dict(st)}")
+    check(+st == +want, f"{tag} final statuses {dict(st)}")
     un = [x for x in F if x["status"] == "unresolved"]
     if un:
-        k = (un[0]["tool_id"], un[0]["item_id"])
-        ords = sorted(int(c) for c in cur[k].values() if c in "012")
-        check(un[0]["final_score"] == "" and (not ords or (un[0]["lowest_proposed"], un[0]["highest_proposed"]) == (str(ords[0]), str(ords[-1]))),
-              f"[{len(raters)} raters] unresolved cell reports its lowest and highest code")
+        ords = sorted(int(c) for c in cur[akey(un[0])].values() if c in "012")
+        check(un[0]["final_code"] == "" and (not ords or (un[0]["lowest_proposed"], un[0]["highest_proposed"]) == (str(ords[0]), str(ords[-1]))),
+              f"{tag} unresolved cell reports its lowest and highest code")
     log = read(os.path.join(R, "change_log.csv"))
-    check(sum(1 for x in log if x["step"] == "3") == n_changes, f"[{len(raters)} raters] change log has the {n_changes} round changes")
-    fin = {(x["tool_id"], x["item_id"]): x["final_score"] for x in F}
-    maj_ok = all(fin[k] == Counter(cur[k].values()).most_common(1)[0][0] for k, s in exp.items() if s == "majority")
-    check(maj_ok, f"[{len(raters)} raters] majority cells carry the majority code")
+    check(sum(1 for x in log if x["step"] == "3") == n_changes, f"{tag} change log has the {n_changes} round changes")
+    fin = {akey(x): x["final_code"] for x in F}
+    check(all(fin[k] == Counter(cur[k].values()).most_common(1)[0][0] for k, s in exp.items() if s == "majority"), f"{tag} majority cells carry the majority code")
+    Wd = read(os.path.join(R, "final_scores_wide.csv"))
+    check(len(Wd) == len({k[:2] for k in codes}) and all(Wd_r[c] == fin.get((Wd_r["tool_id"], Wd_r["item_id"], c), "") for Wd_r in Wd for c in G_COLS),
+          f"{tag} wide table has one row per tool and item with the three final columns")
     return sheets
 
 
