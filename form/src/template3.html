@@ -401,7 +401,7 @@ const toolsFor = () => TOOLS;
 const MODE = 'sample';
 
 /* ---------- state ---------- */
-function blankItem() { return {score: '', q: [{text: '', doc: '', where: ''}], flagG: 'no', gated: '', gq: {text: '', where: ''}, tierOverride: '', d0: '', woU: '', just: '', notes: ''}; }
+function blankItem() { return {score: '', q: [{text: '', doc: '', where: ''}], flagG: 'no', gated: '', gq: {text: '', where: ''}, tierOverride: '', d0: '', woU: '', just: '', notes: '', langs: []}; }
 function blankTool() { const T = {start: '', end: '', ai_used: '', ai_tools: '', skim: {}, items: {}}; IDS.forEach(i => T.items[i] = blankItem()); return T; }
 function blankState(r, m) { const st = {format: 'enase-coding-sheet', schema: 2, version: D.version, rater: r, mode: m, pos: {tool: toolsFor(m)[0], step: 'intro'}, tools: {}}; toolsFor(m).forEach(t => st.tools[t] = blankTool()); return st; }
 function normalize(st) {
@@ -414,6 +414,7 @@ function normalize(st) {
       if (!Array.isArray(it.q) || !it.q.length) it.q = [{text: '', doc: '', where: ''}];
       if (typeof it.flagG === 'boolean') it.flagG = it.flagG ? 'yes' : 'no';
       it.gq = Object.assign({text: '', where: ''}, it.gq || {});
+      if (!Array.isArray(it.langs)) it.langs = [];
     }
   }
   if (!st.pos || !b.tools[st.pos.tool]) st.pos = {tool: toolsFor(st.mode)[0], step: 'intro'};
@@ -562,7 +563,10 @@ function render(top) {
   else if (S.pos.step === 'intro') m.appendChild(screenIntro(S.pos.tool));
   else if (S.pos.step === 'end') m.appendChild(screenEnd(S.pos.tool));
   else if (S.pos.step === 'done') m.appendChild(screenDone());
-  else m.appendChild(screenItem(S.pos.tool, IDS[S.pos.step]));
+  else {
+    if (D.lang_field) { const it = S.tools[S.pos.tool].items[IDS[S.pos.step]]; if (!it.langs.includes(LANG)) { it.langs.push(LANG); persist(); } }
+    m.appendChild(screenItem(S.pos.tool, IDS[S.pos.step]));
+  }
   window.scrollTo(0, top ? 0 : y);
 }
 
@@ -818,7 +822,7 @@ function screenEnd(t) {
     el('p', {class: 'small muted', text: L('timeNote', T.start ? fmtTime(T.start) : '—', T.end ? fmtTime(T.end) : '')}));
 }
 
-const COLS = ['rater_id', 'tool_id', 'item_id', 'item_label', 'score', 'flag_G', 'gated_doc', 'tier', 'score_D0_only', 'score_without_U', 'quote_1', 'location_1', 'quote_2', 'location_2', 'quote_3', 'location_3', 'justification', 'notes', 'start_time', 'end_time', 'ai_tools'];
+const COLS = ['rater_id', 'tool_id', 'item_id', 'item_label', 'score', 'flag_G', 'gated_doc', 'tier', 'score_D0_only', 'score_without_U', 'quote_1', 'location_1', 'quote_2', 'location_2', 'quote_3', 'location_3', 'justification', 'notes', 'start_time', 'end_time', 'ai_tools'].concat(D.lang_field ? ['lang'] : []);
 function loc(t, no, where) { const d = docOf(t, no); return [d ? d.no + ' ' + d.file : no, where.trim()].filter(Boolean).join(', p. '); }
 function csvCell(v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function buildCsv() {
@@ -836,7 +840,8 @@ function buildCsv() {
         score_D0_only: ctx ? '' : (d0Asked(t, id, it) ? it.d0 : it.score), score_without_U: ctx ? '' : (woUAsked(t, id, it) ? it.woU : it.score),
         quote_1: qs[0][0], location_1: qs[0][1], quote_2: qs[1][0], location_2: qs[1][1], quote_3: qs[2][0], location_3: qs[2][1],
         justification: it.just.trim(), notes: it.notes.trim(),
-        start_time: k === 0 ? T.start : '', end_time: k === 0 ? T.end : '', ai_tools: k === 0 ? (T.ai_used === 'no' ? 'none' : T.ai_used === 'yes' ? T.ai_tools.trim() : '') : ''};
+        start_time: k === 0 ? T.start : '', end_time: k === 0 ? T.end : '', ai_tools: k === 0 ? (T.ai_used === 'no' ? 'none' : T.ai_used === 'yes' ? T.ai_tools.trim() : '') : '',
+        lang: it.langs.join('+')};
       lines.push(COLS.map(c => csvCell(row[c])).join(','));
     });
   });
