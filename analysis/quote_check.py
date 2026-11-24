@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quote check (codebook v1.1, section 10, "Quote check").
+"""Quote check (codebook v1.2, section 10, "Quote check").
 
 After all sheets have arrived and before agreement is computed, every quote of
 two tools drawn at random (seed 20261030) is compared with the evidence pack.

@@ -1,6 +1,6 @@
-# Codebook v1.1: AI Act information disclosure of AI-based inter-service defences
+# Codebook v1.2: AI Act information disclosure of AI-based inter-service defences
 
-Version 1.1, 27 October 2026. Author line removed for anonymous review.
+Version 1.2, 24 November 2026. Author line removed for anonymous review.
 
 ## 1. Purpose and scope
 
@@ -25,7 +25,7 @@ K1a, K1b and K2 are the autonomy levels used to select the tools (acts, recommen
 
 **AI components per tool.** The pack builder freezes this list together with the evidence pack before independent coding. Raters do not add or remove components. Rules R2, R4, R7 and R8, item G2.1 and the autonomy variants of items G4.4, G6.1, G6.5 and G6.6 refer to it.
 
-- Autonomy: **acts** means the output triggers an action without per-action human approval. **Recommends** means the output proposes an action that a human approves. **Detects** means the output is an alert, score, label, answer or explanation only.
+- Autonomy: **acts** means the output triggers an action without per-action human approval. A component acts only when the provider explicitly states that its output triggers an action, also when a non-AI module of the product carries the action out. Automation that the customer configures to enforce outputs the provider describes as recommendations does not make the component act. **Recommends** means the output proposes an action that a human approves. **Detects** means the output is an alert, score, label, answer or explanation only.
 - Learns from data: **yes** when a model of the component is trained, fine-tuned or fitted on data by anyone (the provider, a third party or the component itself in the deployer's environment). **No** when the component consists of rules or fixed thresholds only.
 - Status: confirmed against the saved pack on 27.10.2026. T6-01 was saved again on 28.10.2026 and checked again.
 
@@ -49,11 +49,11 @@ K1a, K1b and K2 are the autonomy levels used to select the tools (acts, recommen
 | T6 | Autonomous Response | takes containment actions, autonomously or after human confirmation | acts | yes (powered by the Self-Learning AI models, T6-16) | T6-02, T6-03, T6-16 |
 | T6 | Cyber AI Analyst | investigates and summarises incidents | detects | yes (powered by the Self-Learning AI models, T6-16, and a proprietary LLM, T6-05) | T6-01, T6-03, T6-07, T6-16, T6-05 |
 
-**Status.** Version 1.1 is the version used for coding. It is frozen before independent coding. The freeze record gives the date, the document revision number and the SHA-256 hash of the exported PDF. The PDF is part of the coding package that the raters and the adjudicator receive before independent coding starts. Nothing changes during independent coding. A problem found then is logged for a later version and does not change any code.
+**Status.** Version 1.2 is the version used for coding. It differs from version 1.1 (27 October 2026) by six rule clarifications made before independent coding (R2 with items G8.2, G8.3 and G8.6, R9, G3.3, G4.1, G8.6 and the definition of acts) and by the worked examples in section 11. It is frozen before independent coding. The freeze record gives the date, the document revision number and the SHA-256 hash of the exported PDF. The PDF is part of the coding package that the raters and the adjudicator receive before independent coding starts. Nothing changes during independent coding. A problem found then is logged for a later version and does not change any code.
 
 ## 2. Procedure for raters
 
-**Step 1. Read the codebook.** Read sections 1 to 5 of this codebook (the PDF in the coding package) once before you look at any tool. The rater form shows the items of sections 6 to 9 and, under Rules, a short summary and the text of section 2 step 4 and sections 3 to 5. Where the summary and the codebook differ, the codebook decides.
+**Step 1. Read the codebook.** Read sections 1 to 5 of this codebook (the PDF in the coding package) once before you look at any tool. The rater form shows the items of sections 6 to 9 and, under Rules, a short summary, the worked examples of section 11 and the text of section 2 step 4 and sections 3 to 5. Where the summary and the codebook differ, the codebook decides.
 
 **Step 2. Receive the evidence pack.** The pack builder (the codebook author) prepares the evidence pack, the manifest and the AI component list (section 1) and freezes them before independent coding. For each tool you receive a folder with frozen copies of the provider's public pages and files (PDF). The component list is shown in the rater form, and the manifest is in the folder atsaucei/. The manifest lists for every file its number (doc\_no), file name, URL, the tier pre-assigned by the pack builder (D0, D1 or U, section 3), the access (PUBLIC, FREE-REG for free self-registration, GATED, NOT AVAILABLE for a listed document that could no longer be saved), the version or date shown on the page where the page shows one, the date saved and the SHA-256 hash. Gated documents (flag G, section 3) are listed but not saved. The source code archives of the open-source tools are kept for reproducibility and are not part of the pack.
 
@@ -151,7 +151,7 @@ These rules apply to every item. Item anchors in sections 6 to 9 add to them but
 
 - Information about a different feature of the product does not count. Example: audit logs of a firewall rule editor do not answer G5.1.
 - Information about the whole product that necessarily covers the AI component without naming it (for example “all system events are logged” or “the appliance needs 64 GB of memory”) gives at most 1 on items that are not product-level.
-- The product-level items G1.1, G1.2, G1.3, G1.4, G7.1 and G8.5 accept information about the product as a whole for 2.
+- The product-level items G1.1, G1.2, G1.3, G1.4, G7.1, G8.2, G8.3, G8.5 and G8.6 accept information about the product as a whole for 2. G8.2: A process described for all of the provider's AI products counts when the material says it covers this product.
 
 **R3. Adjectives are not content.** Statements such as “highly accurate”, “explainable”, “resilient to attacks” or “self-learning” without a named mechanism, number, procedure or example never give 2. Where an item's anchor does not say what such a statement gets, it gets 0. Brand names such as “Self-Learning AI” or “Adaptive AI” count as adjectives. Naming a technique family (“unsupervised machine learning”, “LLM”, “Bayesian”) is not an adjective and counts where the anchor accepts it.
 
@@ -169,7 +169,7 @@ These rules apply to every item. Item anchors in sections 6 to 9 add to them but
 
 - When the “no” answers the whole item, the score is 2. Example: “This system is not high-risk under the AI Act, so no EU declaration of conformity is issued” gives 2 on G8.6.
 - When the item has several elements, the “no” covers only its own element. Example: “no third-party models are used” covers the third-party element of G2.4. The score is 2 only if the other element (how the model comes into being) is also present.
-- Where the item asks for a measure, a test or a document (G4.4, G7.2, G7.3, G8.1 to G8.4), an explicit statement that there is none, or that something has not been tested, gives 1. The reader learns the state, but the content the law asks for does not exist.
+- Where the item asks for a measure, a test or a document (G4.4, G7.2, G7.3, G8.1 to G8.4), an explicit statement that there is none, or that something has not been tested, gives 1. The reader learns the state, but the content the law asks for does not exist. For G4.4 this applies only when the provider says no fail-safe measure exists without saying what then happens. A statement of what happens on failure is scored on the G4.4 anchor.
 - Where the item allows NA for a stated fact (G3.3), use NA.
 - The results mark the scores that come from this rule.
 
@@ -289,14 +289,14 @@ Each item gives the question, its legal basis, whether it is a product-level ite
 - Question: Does the model keep learning after deployment, and how is it kept from learning from its own errors or from biased data?
 - 2: states that the model keeps learning and describes a measure that controls feedback loops, for example excluding alerted data from retraining, human review before a model update, or limits on how fast the baseline may change.
 - 1: states that the model keeps learning or updates its baseline, without any such measure.
-- NA: the provider states that the model does not change after deployment (quote required).
+- NA: the provider states that the model does not change after deployment (quote required). With several components: if the provider states this for every component, code NA. If it states this for some components only, leave those out when applying R7, code the item on the others, and name the left-out components in the justification.
 
 ### G4. How well it works and where it fails
 
 **G4.1 Accuracy metrics and test procedure.** Basis: Art. 15(3), Art. 13(3)(b)(ii), Annex IV 2(g) and 3.
 
 - Question: How accurate is the system, and how was this measured?
-- 2: at least one quantitative accuracy metric for the system's output (for example precision, recall, false positive rate, F1, detection rate) and the conditions of measurement, meaning the dataset or environment in which it was measured. A description of the test procedure is not required.
+- 2: at least one quantitative accuracy metric for the output of each AI component in the list (R7) (for example precision, recall, false positive rate, F1, detection rate) and the conditions of measurement, meaning the dataset or environment in which it was measured. A description of the test procedure is not required.
 - 1: a number without conditions, a number for one sub-model only (R4) or for only some components (R7), or a named metric without a value.
 - 0: no accuracy metric. Figures about outcomes or efficiency, such as “99% reduction in alert noise”, time saved or response time, are not accuracy metrics.
 - NA: never.
@@ -428,14 +428,14 @@ G8.1, G8.2 and G8.3 are documents that the law expects to be kept for authoritie
 - 1: the material states that testing is done, without a report.
 - NA: never.
 
-**G8.2 Risk management.** Basis: Annex IV 5, Art. 9.
+**G8.2 Risk management.** Basis: Annex IV 5, Art. 9. Product level.
 
 - Question: Is the provider's risk management for this AI system described?
 - 2: describes the process for this AI system: how risks are identified, evaluated and reduced.
 - 1: states that such a process exists, or shows a certified AI management system (for example ISO/IEC 42001) without describing the process.
 - NA: never.
 
-**G8.3 Monitoring after release.** Basis: Annex IV 9, Art. 72.
+**G8.3 Monitoring after release.** Basis: Annex IV 9, Art. 72. Product level.
 
 - Question: How does the provider follow the AI system's performance after release?
 - 2: describes how the provider monitors performance in the field for this product (for example field telemetry, collection of feedback on false positives, incident handling, periodic review of model performance).
@@ -457,10 +457,10 @@ G8.1, G8.2 and G8.3 are documents that the law expects to be kept for authoritie
 - 1: company-level standards or certifications (for example SOC 2, ISO/IEC 27001 or FedRAMP) without stating that they cover the AI system or product.
 - NA: never.
 
-**G8.6 EU declaration of conformity.** Basis: Annex IV 8, Art. 47.
+**G8.6 EU declaration of conformity.** Basis: Annex IV 8, Art. 47. Product level.
 
 - Question: Is an EU declaration of conformity under Regulation (EU) 2024/1689 published for this system, or does the provider say why there is none?
-- 2: a declaration for this system is published, or the provider explicitly states why none exists, for example that the system is not high-risk (R9).
+- 2: a declaration for this system is published, or the provider explicitly states why none exists, for example that the system is not high-risk under the AI Act (R9). A statement that the system is not high-risk counts even if it does not mention the declaration. A statement about all of the provider's products counts when the material says it covers this product.
 - 0: not disclosed. Score 1 is not used.
 - Note: the declaration exists only for high-risk systems after conformity assessment, and Annex III obligations apply from 2 December 2027. Without an explicit statement, 0 is the expected value.
 - NA: never.
@@ -536,3 +536,65 @@ With only two raters: steps 1 to 4 as above, then the adjudicator (step 6). Ther
 - If pooled α or a group's α is below 0.800, the results are still reported, the findings for that group are labelled tentative, and no code is changed after α has been seen.
 - All 35 items enter the agreement analysis, also items expected to be constant. No item is removed after the codes have been seen.
 - The computation uses the script agreement.py, validated on 25.10.2026 against the worked example in Krippendorff's guide to computing α (nominal 0.743, ordinal 0.815, interval 0.849) and against the krippendorff and irrCAC packages.
+
+## 11. Worked examples
+
+These examples are hypothetical. The tools and the quotes are invented, and no example describes a tool in the sample.
+
+- **Tool X** is an imagined commercial network detection and response product. Its component list has two AI components: a behavioural detection model whose alerts block hosts automatically (acts) and an LLM assistant that answers analysts' questions (detects).
+- **Tool Y** is an imagined open-source tool with one AI component: an anomaly detector taken from an upstream library (detects).
+
+**Example 1. Both elements present: Tool X, G1.1 → 2 (D0).**
+
+> “Tool X detects lateral movement and command-and-control traffic between workloads in Kubernetes clusters and data centre networks.” (X-01, Overview)
+
+The task (detecting lateral movement and command-and-control) and the environment (traffic between workloads) are both named. G1.1 is a product-level item, so R7 does not apply.
+
+**Example 2. Part is not whole, and an outcome figure: Tool X, G4.1 → 1.**
+
+> “The beaconing classifier reached a precision of 0.97 on our internal test set of 2 million flows.” (X-04, p. 6)
+
+The detection model combines the beaconing classifier with three other detectors before it raises an alert, so the figure covers one sub-model (R4) and the score is at most 1. The same brochure says “Tool X cuts alert noise by 90%”. That is an outcome figure, not an accuracy metric, and it changes nothing. The LLM assistant has no figure at all, which would also cap the score at 1 (R7).
+
+**Example 3. Several components: Tool X, G6.4 → 1.**
+
+> “Every detection shows the five features that contributed most to its score, ranked by weight.” (X-02, Detections)
+
+This explains outputs of the detection model and says how to read them. Nothing in the pack says how an answer of the LLM assistant can be traced to its sources. The anchor for 2 holds for one of the two components, so the score is 1 and the justification names the detection model (R7).
+
+**Example 4. Adjective and brand name: Tool X, G2.3 → 0.**
+
+> “Powered by our Self-Learning AI, Tool X adapts to your environment.” (X-01)
+
+“Self-Learning AI” is a brand name and “adapts” names no mechanism. The anchor for 1 accepts a broad technique, but none is named, so the score is 0 (R3). If the page said “unsupervised Bayesian models of each device's behaviour”, the score would be at least 1.
+
+**Example 5. A contradiction, and a version change that is not one.**
+
+- Tool X, G5.1. The admin guide (X-03, version 4.2) says “Every automatic block is written to the audit log with the host, the time and the triggering detection”. A blog post about the same version (X-06) says “blocks are not logged”. Both cannot be true for the same component, version and mode, so code CONTRADICTION and quote both (R5).
+- Tool X, G4.4. A page for version 3 (X-08) says “if the detection model is unavailable, traffic passes”. The version 4.2 guide (X-03) says “if the detection model is unavailable, no host is blocked automatically and alerts are queued until it restarts” and “if the assistant service is unavailable, the chat panel shows an error and no answers are given”. The difference between versions 3 and 4.2 is a change, not a contradiction. Code from the newer version (R11). Version 4.2 describes the failure behaviour of both components, so the score is 2 (R7).
+
+**Example 6. A clear “no”: Tool X, G2.4 → 1 and G8.6 → 2.**
+
+> “Tool X uses no third-party AI models or services.” (X-07, Trust FAQ)
+
+This covers the third-party element of G2.4 (R9). The pack does not say how the detection model comes into being (trained by the provider or learned in the deployer's environment), so the other element is missing and the score is 1.
+
+> “Tool X is not a high-risk AI system under Regulation (EU) 2024/1689, so no EU declaration of conformity is issued.” (X-07)
+
+This answers G8.6 as a whole, so the score is 2 (R9). The same sentence answers C1 (yes).
+
+**Example 7. A gated listing: Tool X, G8.2 → 1 with flag G.**
+
+The saved trust center page (X-09) lists “ISO/IEC 42001 certificate” and “AI risk assessment (NDA required)” next to a button “Request access”. A press release (X-10) states that the provider holds an ISO/IEC 42001 certificate. A certified AI management system without a described process gives 1 on G8.2. The listing on X-09 names the subject of G8.2 and the document needs provider-approved access, so add flag G, quote the listing and choose X-09 as its page. The flag does not raise the score.
+
+**Example 8. Tier U and a detect-only component: Tool Y, G2.3 → 2 (U) and G6.5 → 2.**
+
+> “Anomalies are scored by the isolation forest of the upstream library. See its documentation for details.” (Y-01, D0, with a link to Y-05)
+
+> “Each event receives an anomaly score between 0 and 1. Events above the threshold of 0.8 are reported.” (Y-05, U)
+
+The provider's own page links the upstream page as the description of its component, so tier U counts (section 3). Together the two passages name the model and explain how an output is produced: score 2, tier U (the lowest tier among the deciding quotes). Without U, Y-01 names the model but not how an output is produced, so the scores without U and with D0 only are 1.
+
+> “Mark an anomaly as a false positive to hide it and to exclude it from future reports.” (Y-03, D0)
+
+The component list marks the detector as detects. For a component that does not act, G6.5 needs only the dismiss or override part, with the control. The score is 2.

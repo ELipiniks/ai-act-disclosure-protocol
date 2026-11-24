@@ -160,7 +160,7 @@
     "Question: Does the model keep learning after deployment, and how is it kept from learning from its own errors or from biased data?",
     "2: states that the model keeps learning and describes a measure that controls feedback loops, for example excluding alerted data from retraining, human review before a model update, or limits on how fast the baseline may change.",
     "1: states that the model keeps learning or updates its baseline, without any such measure.",
-    "NA: the provider states that the model does not change after deployment (quote required)."
+    "NA: the provider states that the model does not change after deployment (quote required). With several components: if the provider states this for every component, code NA. If it states this for some components only, leave those out when applying R7, code the item on the others, and name the left-out components in the justification."
    ]
   },
   {
@@ -170,7 +170,7 @@
    "product": false,
    "lines": [
     "Question: How accurate is the system, and how was this measured?",
-    "2: at least one quantitative accuracy metric for the system's output (for example precision, recall, false positive rate, F1, detection rate) and the conditions of measurement, meaning the dataset or environment in which it was measured. A description of the test procedure is not required.",
+    "2: at least one quantitative accuracy metric for the output of each AI component in the list (R7) (for example precision, recall, false positive rate, F1, detection rate) and the conditions of measurement, meaning the dataset or environment in which it was measured. A description of the test procedure is not required.",
     "1: a number without conditions, a number for one sub-model only (R4) or for only some components (R7), or a named metric without a value.",
     "0: no accuracy metric. Figures about outcomes or efficiency, such as “99% reduction in alert noise”, time saved or response time, are not accuracy metrics.",
     "NA: never."
@@ -373,7 +373,7 @@
    "id": "G8.2",
    "title": "Risk management",
    "basis": "Annex IV 5, Art. 9",
-   "product": false,
+   "product": true,
    "lines": [
     "Question: Is the provider's risk management for this AI system described?",
     "2: describes the process for this AI system: how risks are identified, evaluated and reduced.",
@@ -385,7 +385,7 @@
    "id": "G8.3",
    "title": "Monitoring after release",
    "basis": "Annex IV 9, Art. 72",
-   "product": false,
+   "product": true,
    "lines": [
     "Question: How does the provider follow the AI system's performance after release?",
     "2: describes how the provider monitors performance in the field for this product (for example field telemetry, collection of feedback on false positives, incident handling, periodic review of model performance).",
@@ -422,10 +422,10 @@
    "id": "G8.6",
    "title": "EU declaration of conformity",
    "basis": "Annex IV 8, Art. 47",
-   "product": false,
+   "product": true,
    "lines": [
     "Question: Is an EU declaration of conformity under Regulation (EU) 2024/1689 published for this system, or does the provider say why there is none?",
-    "2: a declaration for this system is published, or the provider explicitly states why none exists, for example that the system is not high-risk (R9).",
+    "2: a declaration for this system is published, or the provider explicitly states why none exists, for example that the system is not high-risk under the AI Act (R9). A statement that the system is not high-risk counts even if it does not mention the declaration. A statement about all of the provider's products counts when the material says it covers this product.",
     "0: not disclosed. Score 1 is not used.",
     "Note: the declaration exists only for high-risk systems after conformity assessment, and Annex III obligations apply from 2 December 2027. Without an explicit statement, 0 is the expected value.",
     "NA: never."
@@ -1402,5 +1402,5 @@
    ]
   }
  ],
- "version": "Codebook v1.1 (27.10.2026) · LV/EN form T1–T6, build 29.10.2026"
+ "version": "Codebook v1.2 (24.11.2026) · LV/EN form T1–T6, build 24.11.2026"
 }

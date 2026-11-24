@@ -202,7 +202,7 @@ lv: {
   thDone: '✓', thFile: 'Fails', thTier: 'Līmenis', open: 'Atvērt',
   i2b: 'MI daļas šajā rīkā.', i2: ' Jautājumi ir tikai par tām (R2). Vērtējumam 2 parasti jāsedz visas (R7). Jautājumos „MI komponents” ir katra no šīm MI daļām.',
   thPart: 'MI daļa', thAuto: 'Autonomija', thLearns: 'Mācās no datiem',
-  autoHint: 'Rīkojas: darbība bez cilvēka apstiprinājuma katrai darbībai. Iesaka: cilvēks apstiprina. Atklāj: tikai brīdinājums, skaitlisks vērtējums (score), etiķete, atbilde vai skaidrojums. Mācās no datiem: jā, ja kāds modeli apmāca, pieregulē vai pielāgo datiem.',
+  autoHint: 'Rīkojas: darbība bez cilvēka apstiprinājuma katrai darbībai, un nodrošinātājs skaidri saka, ka izvade to izraisa (arī ja darbību izpilda ne-MI modulis). Klienta iestatīta automatizācija, kas izpilda ieteikumus, neskaitās. Iesaka: cilvēks apstiprina. Atklāj: tikai brīdinājums, skaitlisks vērtējums (score), etiķete, atbilde vai skaidrojums. Mācās no datiem: jā, ja kāds modeli apmāca, pieregulē vai pielāgo datiem.',
   back: '← Atpakaļ', startT: s => 'Sākt kodēt ' + s + ' →', contT: s => 'Turpināt ' + s + ' →',
   ctxHead: 'Konteksta jautājums (nevērtē)', qOf: (t, k, n) => t + ' · jautājums ' + k + ' no ' + n,
   search: 'Meklē PDF: ', prodB: 'Produkta līmenis: ', prodT: 'der informācija par visu rīku (R2).',
@@ -212,7 +212,7 @@ lv: {
   c1yes: 'Nodrošinātājs publiski saka, kā klasificē savu MI pēc MI akta.', c1no: 'PDF tāda apgalvojuma nav.',
   det: 'Atklāj', detD: 'Augstākā dokumentētā izvade ir tikai brīdinājums, skaitlisks vērtējums (score), etiķete, atbilde vai skaidrojums.',
   rec: 'Iesaka', recD: 'MI piedāvā darbību, ko apstiprina cilvēks.',
-  act: 'Rīkojas', actD: 'MI izvade izraisa darbību bez cilvēka apstiprinājuma katrai darbībai. Vajag skaidru nodrošinātāja apgalvojumu.',
+  act: 'Rīkojas', actD: 'MI izvade izraisa darbību bez cilvēka apstiprinājuma katrai darbībai. Vajag skaidru nodrošinātāja apgalvojumu, arī ja darbību izpilda ne-MI modulis. Klienta iestatīta automatizācija, kas izpilda ieteikumus, neskaitās.',
   s2: 'Aprakstīts', s1: 'Daļēji aprakstīts', s0: 'Nav atrasts', s0d: 'Šī rīka PDF failos nekas neatbilst vērtējumam 1 vai 2 (R13, R3).', sNA: 'Neattiecas',
   special: 'Īpašās atbildes, lieto reti:', sUn: 'Nevaru izlemt', sUnD: 'Teksts ir, bet pat ar noteikumiem nevar pateikt, vai tas atbild.',
   sCo: 'Nodrošinātāja apgalvojumi ir pretrunā', sCoD: 'Divi nodrošinātāja apgalvojumi nevar abi būt patiesi tai pašai MI daļai, versijai un režīmam (R5). Jaunāka versija nav pretruna (R11).',
@@ -285,7 +285,7 @@ en: {
   thDone: '✓', thFile: 'File', thTier: 'Tier', open: 'Open',
   i2b: 'The AI components of this tool.', i2: ' The questions are only about them (R2). A 2 usually needs all of them (R7).',
   thPart: 'AI component', thAuto: 'Autonomy', thLearns: 'Learns from data',
-  autoHint: 'Acts: an action without human approval of each action. Recommends: a human approves. Detects: alert, score, label, answer or explanation only. Learns from data: yes when anyone trains, fine-tunes or fits the model on data.',
+  autoHint: 'Acts: an action without human approval of each action, and the provider explicitly says the output triggers it (also when a non-AI module carries it out). Automation the customer sets up to enforce recommendations does not count. Recommends: a human approves. Detects: alert, score, label, answer or explanation only. Learns from data: yes when anyone trains, fine-tunes or fits the model on data.',
   back: '← Back', startT: s => 'Start coding ' + s + ' →', contT: s => 'Continue ' + s + ' →',
   ctxHead: 'Context question (not scored)', qOf: (t, k, n) => t + ' · question ' + k + ' of ' + n,
   search: 'Search the PDFs for: ', prodB: 'Product level: ', prodT: 'information about the whole tool counts (R2).',
@@ -295,7 +295,7 @@ en: {
   c1yes: 'The provider publicly states how it classifies its AI under the AI Act.', c1no: 'No such statement in the PDFs.',
   det: 'Detects', detD: 'The highest documented output is an alert, score, label, answer or explanation only.',
   rec: 'Recommends', recD: 'The AI proposes an action that a human approves.',
-  act: 'Acts', actD: 'The AI output triggers an action without human approval of each action. Needs an explicit provider statement.',
+  act: 'Acts', actD: 'The AI output triggers an action without human approval of each action. Needs an explicit provider statement, also when a non-AI module carries the action out. Automation the customer sets up to enforce recommendations does not count.',
   s2: 'Described', s1: 'Partly described', s0: 'Not found', s0d: "Nothing in this tool's PDFs qualifies for 1 or 2 (R13, R3).", sNA: 'Does not apply',
   special: 'Special answers, use rarely:', sUn: 'I cannot decide', sUnD: 'Text exists, but even with the rules you cannot tell whether it answers.',
   sCo: 'Provider statements contradict each other', sCoD: 'Two provider statements cannot both be true for the same AI component, version and mode (R5). A newer version is not a contradiction (R11).',
@@ -420,7 +420,7 @@ function normalize(st) {
   if (!st.pos || !b.tools[st.pos.tool]) st.pos = {tool: toolsFor(st.mode)[0], step: 'intro'};
   return st;
 }
-const key = (r, m) => 'enase-coding-v1.1-' + r + '-' + m;
+const key = (r, m) => 'enase-coding-v1.2-' + r + '-' + m;
 function readStore(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 function writeStore(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 function flush() {

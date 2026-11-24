@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconciliation of the coding sheets (codebook v1.1, section 10, steps 2 to 8).
+"""Reconciliation of the coding sheets (codebook v1.2, section 10, steps 2 to 8).
 
 Every coded value that enters the results goes through the same predefined
 process (PRISMA 2020, item 9: Page et al. 2021, doi:10.1136/bmj.n160). A G row

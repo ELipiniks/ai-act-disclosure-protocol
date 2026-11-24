@@ -1,6 +1,6 @@
 # Analysis scripts
 
-Written and tested before coding starts, so that the analysis is fixed in advance. They implement codebook v1.1, section 10. Input is the coding sheets exactly as the form exports them (CSV, UTF-8 with a byte order mark). Requirements: Python 3.9+, poppler `pdftotext` for the quote check. The tests also need `numpy`, `pandas`, `krippendorff` and `irrCAC`.
+Written and tested before coding starts, so that the analysis is fixed in advance. They implement codebook v1.2, section 10. Input is the coding sheets exactly as the form exports them (CSV, UTF-8 with a byte order mark). Requirements: Python 3.9+, poppler `pdftotext` for the quote check. The tests also need `numpy`, `pandas`, `krippendorff` and `irrCAC`.
 
 ## Order of use
 

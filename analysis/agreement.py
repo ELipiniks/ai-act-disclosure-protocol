@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inter-rater agreement for the codebook study (codebook v1.1).
+"""Inter-rater agreement for the codebook study (codebook v1.2).
 
 Input: one coding sheet per rater, as exported by the coding form (CSV, UTF-8 with a
 byte order mark, columns rater_id, tool_id, item_id, score, score_D0_only,

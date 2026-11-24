@@ -1,14 +1,16 @@
 # Replication package: AI Act information disclosure of AI-based inter-service defences
 
-**Status:** working copy before the freeze. The frozen state will be the commit tagged `freeze-<date>`, made before independent coding starts. After that tag, the files in `codebook/`, `form/`, `sample/` and `evidence_pack/` do not change, and problems found during coding are logged for a later version.
+**Status:** frozen on 24.11.2026, before independent coding. The frozen state is the commit tagged `freeze-2026-11-24`, and `codebook/FREEZE.md` records it. After that tag, the files in `codebook/`, `form/`, `sample/` and `evidence_pack/` do not change, and problems found during coding are logged for a later version.
 
 ## Contents
 
 | Path | Content |
 | --- | --- |
-| `codebook/codebook_v1.1.md` | Coding protocol: scope, frozen AI component list, procedure, sources and tiers, scores and flags, decision rules R1 to R13, the 35 items with anchors, coding sheet, reconciliation and agreement plan |
-| `form/kodesanas_riks_v1.1.html` | Offline rater form (Latvian by default, English toggle). It must sit next to the tool folders of the evidence pack to show the PDFs |
-| `form/src/` | Form sources. Build: `python3 build.py CODEBOOK.md OUT.html [--anonymous] [--pdf-base=../]`. Two switches are off in the published form: `--examples` adds eight worked examples to the Rules panel (`form/src/examples/`), `--lang-field` adds a CSV column `lang` with the form language in which each item was shown |
+| `codebook/codebook_v1.2.md` | Coding protocol: scope, frozen AI component list, procedure, sources and tiers, scores and flags, decision rules R1 to R13, the 35 items with anchors, coding sheet, reconciliation and agreement plan |
+| `codebook/FREEZE.md`, `codebook/kodu_gramata_v1.2.pdf` | Freeze record of version 1.2 (24.11.2026): hashes of the codebook, its PDF, the forms and the coding package, and what changed from version 1.1 |
+| `form/kodesanas_riks_v1.2.html` | Offline rater form (Latvian by default, English toggle). It must sit next to the tool folders of the evidence pack to show the PDFs |
+| `form/tests/` | Browser test of the form on a copy of the package with placeholder PDFs: `python3 make_test_pack.py FORM.html OUT` then `python3 test_form.py OUT` |
+| `form/src/` | Form sources. Build: `python3 build.py CODEBOOK.md OUT.html [--anonymous] [--examples] [--pdf-base=../]`. The published form is built with `--anonymous --examples` (eight worked examples in the Rules panel, codebook section 11). The raters' package is built without `--anonymous` and with `--adjudicator=` and `--adjudicator-lv=` (name and title). `--lang-field` (a CSV column `lang`) is not used. The build stops if the form items differ from the codebook text |
 | `sample/PROTOCOL_population_v2.md` | Population frames, inclusion criteria, autonomy levels and selection rule |
 | `sample/population_2026-10-25.csv` | Screened population (407 rows) with criteria, levels, verbatim quotes and popularity |
 | `sample/README.md` | Step-by-step reproduction of the search, the two screening stages, the merge and the selection |

@@ -130,14 +130,14 @@
     "Question: Vai modelis turpina mācīties pēc ieviešanas, un kā nodrošina, ka tas nemācās no savām kļūdām vai neobjektīviem datiem?",
     "2: teikts, ka modelis turpina mācīties, un aprakstīts pasākums atgriezeniskās saites cilpu kontrolei, piem. brīdinājumu datus neiekļauj pārapmācībā, cilvēks pārskata pirms modeļa atjaunināšanas, ierobežots bāzes līnijas maiņas ātrums.",
     "1: teikts, ka modelis turpina mācīties vai atjauno bāzes līniju, bez šāda pasākuma.",
-    "NA: nodrošinātājs saka, ka modelis pēc ieviešanas nemainās (citāts obligāts)."
+    "NA: nodrošinātājs saka, ka modelis pēc ieviešanas nemainās (citāts obligāts). Ja MI daļas ir vairākas un nodrošinātājs to saka par katru, NA. Ja tikai par dažām, tās, piemērojot R7, neskaita, jautājumu vērtē pēc pārējām un pamatojumā nosauc neskaitītās."
    ]
   },
   "G4.1": {
    "title": "Precizitātes rādītāji un testēšanas procedūra",
    "lines": [
     "Question: Cik precīza ir sistēma, un kā tas izmērīts?",
-    "2: vismaz viens skaitlisks precizitātes rādītājs sistēmas izvadei (piem. precision, recall, false positive rate, F1, detection rate) un mērījuma apstākļi, t. i. datu kopa vai vide, kurā mērīts. Testēšanas procedūras apraksts nav vajadzīgs.",
+    "2: vismaz viens skaitlisks precizitātes rādītājs katras sarakstā esošās MI daļas izvadei (R7) (piem. precision, recall, false positive rate, F1, detection rate) un mērījuma apstākļi, t. i. datu kopa vai vide, kurā mērīts. Testēšanas procedūras apraksts nav vajadzīgs.",
     "1: skaitlis bez apstākļiem, skaitlis tikai vienam apakšmodelim (R4) vai tikai dažām MI daļām (R7), vai nosaukts rādītājs bez vērtības.",
     "0: nav precizitātes rādītāja. Rezultāta vai efektivitātes skaitļi, piem. „99% reduction in alert noise”, ietaupītais laiks vai reakcijas laiks, nav precizitātes rādītāji."
    ]
@@ -308,7 +308,7 @@
    "title": "ES atbilstības deklarācija",
    "lines": [
     "Question: Vai šai sistēmai publicēta ES atbilstības deklarācija saskaņā ar Regulu (ES) 2024/1689, vai nodrošinātājs saka, kāpēc tās nav?",
-    "2: deklarācija šai sistēmai publicēta, vai nodrošinātājs skaidri saka, kāpēc tās nav, piem. ka sistēma nav augsta riska (R9).",
+    "2: deklarācija šai sistēmai publicēta, vai nodrošinātājs skaidri saka, kāpēc tās nav, piem. ka sistēma nav augsta riska saskaņā ar MI aktu (R9). Apgalvojums, ka sistēma nav augsta riska, der arī tad, ja deklarācija nav pieminēta. Apgalvojums par visiem nodrošinātāja produktiem der, ja materiālā teikts, ka tas attiecas arī uz šo produktu.",
     "0: nav norādīts. Vērtējumu 1 nelieto.",
     "Note: deklarāciju sagatavo tikai augsta riska sistēmām pēc atbilstības novērtēšanas, un III pielikuma pienākumi piemērojami no 2027. gada 2. decembra. Bez skaidra apgalvojuma sagaidāmā vērtība ir 0."
    ]

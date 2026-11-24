@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
 """Build the offline rater form: data.json + live codebook text -> one HTML file.
 
-Usage: python3 build.py CODEBOOK_MD OUT_HTML [--anonymous] [--examples] [--lang-field]
+Usage: python3 build.py CODEBOOK_MD OUT_HTML [--anonymous] [--examples] [--lang-field] [--pdf-base=DIR]
+                        [--adjudicator="NAME"] [--adjudicator-lv="VĀRDS datīvā"]
+
+Without --adjudicator the form keeps the review placeholder. The raters' package is built with the
+adjudicator's name and title, the repository copy is not.
 """
 import html, json, re, sys
 
 CB, OUT = sys.argv[1], sys.argv[2]
 ANON = "--anonymous" in sys.argv
-EXAMPLES = "--examples" in sys.argv  # D5: worked examples in the Rules panel, off until approved
-LANG_FIELD = "--lang-field" in sys.argv  # D5: CSV column lang (languages in which each item was shown), off until approved
-PDF_BASE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--pdf-base=")), "")
+EXAMPLES = "--examples" in sys.argv  # D5: worked examples in the Rules panel (approved 24.11.2026, codebook section 11)
+LANG_FIELD = "--lang-field" in sys.argv  # D5: CSV column lang, not used (decided 24.11.2026)
+def opt(name, default=""):
+    return next((a.split("=", 1)[1] for a in sys.argv if a.startswith(f"--{name}=")), default)
+
+
+PDF_BASE = opt("pdf-base")
+ADJ, ADJ_LV = opt("adjudicator"), opt("adjudicator-lv")
+assert bool(ADJ) == bool(ADJ_LV), "give --adjudicator and --adjudicator-lv together"
 HERE = __file__.rsplit("/", 1)[0]
 D = json.load(open(f"{HERE}/data.json"))
 md = open(CB, encoding="utf-8").read().splitlines()
@@ -82,12 +92,29 @@ for l in section("**Keywords per group.**", "## 4."):
         kw[m.group(1)] = m.group(2)
 assert len(kw) == 8, kw
 
+# The form shows the items from data.json. They must be the codebook items word for word.
+cb_items, cur = [], None
+for l in md:
+    m = re.match(r"^\*\*(G\d\.\d) (.+?)\.\*\* Basis: (.+?)\.( Product level\.)?$", l)
+    if m:
+        cur = {"id": m.group(1), "title": m.group(2), "basis": m.group(3), "product": bool(m.group(4)), "lines": []}
+        cb_items.append(cur)
+    elif cur is not None and l.startswith("- "):
+        cur["lines"].append(l[2:].replace("\\_", "_"))
+    elif cur is not None and (l.startswith("#") or l.startswith("**G")):
+        cur = None
+assert len(cb_items) == 35, len(cb_items)
+for a, b in zip(cb_items, D["items"]):
+    assert a == {k: b[k] for k in ("id", "title", "basis", "product", "lines")}, ("data.json differs from the codebook", a["id"])
+cb_ver = re.match(r"^# Codebook v(\d+\.\d+):", md[0]).group(1)
+assert D["version"].startswith(f"Codebook v{cb_ver} "), (D["version"], cb_ver)
+
 D["rules_html"] = rules_html
 D["keywords"] = kw
 D["folders"] = {"T1": "T1_Slips", "T2": "T2_Malcolm", "T3": "T3_SecurityOnion", "T4": "T4_AkamaiGuardicore",
                 "T5": "T5_ExtraHop", "T6": "T6_Darktrace"}
 D["short"] = {"T1": "Slips", "T2": "Malcolm", "T3": "Security Onion", "T4": "Akamai Guardicore", "T5": "ExtraHop", "T6": "Darktrace"}
-D["adjudicator"] = "the adjudicator" if ANON else "the adjudicator, [name removed for review]"
+D["adjudicator"] = "the adjudicator" if ANON else "the adjudicator, " + (ADJ or "[name removed for review]")
 for t, docs in D["docs"].items():
     for d in docs:
         assert d["access"] in ("PUBLIC", "GATED", "FREE-REG", "NOT AVAILABLE"), d
@@ -132,7 +159,7 @@ D["rules_short"] = {k: open(f"{HERE}/rules_{k}.html", encoding="utf-8").read() f
 if EXAMPLES:
     for k in ("lv", "en"):
         D["rules_short"][k] += "\n" + open(f"{HERE}/examples/examples_{k}.html", encoding="utf-8").read()
-D["adjudicator_lv"] = "koordinatoram" if ANON else "[vārds izņemts recenzijai]"
+D["adjudicator_lv"] = "koordinatoram" if ANON else (ADJ_LV or "[vārds izņemts recenzijai]")
 
 data = json.dumps(D, ensure_ascii=False)
 assert "</script" not in data.lower()
