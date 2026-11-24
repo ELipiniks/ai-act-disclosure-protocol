@@ -1,6 +1,6 @@
 # Replication package: AI Act information disclosure of AI-based inter-service defences
 
-**Status:** frozen on 24.11.2026, before independent coding. The frozen state is the commit tagged `freeze-2026-11-24`, and `codebook/FREEZE.md` records it. After that tag, the files in `codebook/`, `form/`, `sample/` and `evidence_pack/` do not change, and problems found during coding are logged for a later version.
+**Status:** frozen on 24.11.2026, before independent coding. The frozen state is the commit tagged `freeze-2026-11-24b`, and `codebook/FREEZE.md` records it. The older tag `freeze-2026-11-24` marks an earlier commit of the same day, before the form changes and decision D7, and is not the frozen state. After that tag, the files in `codebook/`, `form/`, `sample/` and `evidence_pack/` do not change, and problems found during coding are logged for a later version.
 
 ## Contents
 

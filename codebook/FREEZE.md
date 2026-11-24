@@ -1,6 +1,6 @@
 # Freeze record, codebook v1.2
 
-Frozen on 24.11.2026 before independent coding. Nothing in these files changes during coding. A problem found then is logged for a later version (codebook section 1, Status).
+Frozen on 24.11.2026 before independent coding. The frozen state is the commit tagged `freeze-2026-11-24b`. The tag `freeze-2026-11-24` points to an earlier commit of the same day (`ae6ccc9`), before the form interface changes and decision D7, and is not the frozen state. Nothing in these files changes during coding. A problem found then is logged for a later version (codebook section 1, Status).
 
 | What | Value |
 | --- | --- |
