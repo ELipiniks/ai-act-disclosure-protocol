@@ -75,7 +75,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .row2{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border-radius:99px;padding:5px 12px;font-size:14px}
 .chip.sel{border:2px solid var(--accent);background:var(--accent-soft);font-weight:700}
-.pdfbar{margin:12px 0 10px;padding:10px 12px;background:var(--card);border:2px solid var(--accent);border-radius:10px}.pdfh{font-weight:700;font-size:15px;color:var(--accent)}.pdfbar .row2{gap:6px;margin-top:6px}.pdfchip{font-size:13px;padding:4px 10px}
+.pdfbar{margin:12px 0 10px;padding:10px 12px;background:var(--card);border:2px solid var(--accent);border-radius:10px}.pdfh{font-weight:700;font-size:15px;color:var(--accent)}.pdfbar .row2{gap:6px;margin-top:6px}.pdfchip{font-size:13px;padding:4px 10px}.pdfchip.rec{border:2px solid var(--accent);font-weight:600}.pdfsub{font-size:14px;font-weight:600;margin:10px 0 0}.pdfh+.pdfsub{margin-top:6px}
 .tip{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;margin:10px 0 0}
 .qbox{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
 .qbox label{display:block;font-size:14px;font-weight:600;margin:6px 0 4px}
@@ -204,6 +204,7 @@ lv: {
     ['Ja kaut ko atradi, ielīmē teikumu no PDF un ieraksti lapu. Forma pati pasaka, kas vēl trūkst.'],
     ['Beigās spied „Pabeigt un nosūtīt”, lejupielādē failu un nosūti to ' + adj + '.']],
   wNo: 'Nedrīkst', wRules: ['Meklēt internetā, atvērt tīmekļa lapas vai lietot savas zināšanas par rīku. Der tikai paketes PDF.', 'Apspriest atbildes ar citiem vērtētājiem, kamēr visi nav iesnieguši.'],
+  wPdfH: 'PDF faili.', wPdf: 'Katram rīkam ir savi PDF. Tos visus vari droši atvērt, lasīt un meklēt, un pierādījums no jebkura no tiem skaitās. Ieteicams sākt ar PDF, kas atzīmēti ar ★. Tā ir oficiālā produkta dokumentācija, un tajā atbilde ir visbiežāk. Ja tur atbildi neatrodi, meklē arī pārējos PDF. (D0, D1, U)',
   wSaveH: 'Tavas atbildes.', wSave: 'Tās saglabājas automātiski. Ja pārtrauc darbu uz ilgāku laiku, augšā spied „💾 Saglabāt failā” un lejupielādē progresa failu. Ja atbildes pazūd, ar to pašu pogu ielādē failu atpakaļ.',
   wFoot: ['Ja kaut ko nesaproti, spied „', 'Noteikumi', '” augšā.'],
   wWho: 'Kurš vērtētājs tu esi? Tavs burts ir e-pastā.', start: 'Sākt',
@@ -214,7 +215,8 @@ lv: {
   iKey: ['Jautājumi ir tikai par šīm MI daļām, nevis par visu produktu. (R2)', 'Lai dotu 2, informācijai jābūt par visām šīm MI daļām. Ja tā ir tikai par dažām, dod 1. (R7)', 'Ja jautājumā rakstīts „MI komponents”, tas nozīmē katru no šīm MI daļām.'],
   iHowH: 'Kā sākt',
   iHow: n => ['Spied „📄 Atvērt PDF” ekrāna labajā malā. Šim rīkam ir ' + n + ' PDF.', 'Pirms pirmā jautājuma atver katru PDF pēc kārtas un izlasi tā virsrakstus, lai zini, kas kur ir.', 'Tad spied zilo pogu apakšā, un forma rādīs jautājumus pa vienam.', 'Katram jautājumam meklē PDF dotos vārdus (Ctrl+F vai Cmd+F, vispirms uzklikšķini uz PDF), ielīmē atrasto teikumu un izvēlies vērtējumu.'],
-  iTip: (k, n) => k === n ? 'Visi šī rīka PDF ir oficiālā produkta dokumentācija. Vērtē pēc visiem PDF. (D0)' : k ? 'Padoms. Sāc ar oficiālo produkta dokumentāciju, tie ir ' + k + ' no ' + n + ' PDF ar zīmi D0. Pārējie PDF to papildina. Vērtē pēc visiem PDF.' : 'Šim rīkam nav oficiālās produkta dokumentācijas. Visi PDF ir cits nodrošinātāja materiāls. Vērtē pēc visiem PDF. (D1)',
+  iTip: (k, n) => k === n ? 'Visi šī rīka PDF ir oficiālā produkta dokumentācija. Vērtē pēc visiem PDF. (D0)' : k ? 'Padoms. Sāc ar ' + k + ' PDF ar ★, tā ir oficiālā produkta dokumentācija. Pārējie ' + (n - k) + ' PDF arī skaitās, tāpēc, ja atbildi neatrodi, meklē arī tajos.' : 'Šim rīkam nav oficiālās produkta dokumentācijas. Vērtē pēc visiem PDF. (D1)',
+  pdfRec: '★ Ieteicams sākt ar šiem, tā ir oficiālā produkta dokumentācija (D0)', pdfAllRec: '★ Visi šī rīka PDF ir oficiālā produkta dokumentācija (D0)', pdfRest: tiers => 'Pārējie PDF, arī tie skaitās (' + tiers.join(', ') + ')',
   pdfH: 'Šī rīka PDF (spied, lai atvērtu blakus jautājumam)',
   howH: 'Kā atbildēt uz jautājumu?', howSteps: ['Spied „📄 Atvērt PDF” labajā malā vai uz PDF nosaukuma dzeltenajā lodziņā.', 'Meklē PDF dzeltenajā lodziņā dotos vārdus (Ctrl+F vai Cmd+F).', 'Izvēlies vērtējumu. Pie katra vērtējuma rakstīts, kad to dot.', 'Ja kaut ko atradi, ielīmē teikumu, izvēlies PDF un ieraksti lapu.', 'Kad apakšā redzi „✓ Pabeigts”, spied „Tālāk →”.'],
   prodTxt: 'Šeit der arī informācija par visu produktu. (R2)', aiTxt: 'Skaitās tikai informācija par MI daļām. Lai dotu 2, tai jābūt par visām MI daļām. (R2, R7)',
@@ -293,6 +295,7 @@ en: {
     ['If you found something, paste the sentence from the PDF and type the page. The form tells you what is still missing.'],
     ['At the end, click “Finish and send”, download the file and e-mail it to ' + adj + '.']],
   wNo: 'Not allowed', wRules: ['Searching the web, opening web pages or using your own knowledge of the tool. Only the PDFs in the package count.', 'Discussing answers with other raters before everyone has submitted.'],
+  wPdfH: 'PDF files.', wPdf: 'Each tool has its own PDFs. You can safely open, read and search all of them, and evidence from any of them counts. It is best to start with the PDFs marked ★. They are the official product documentation, where the answer is found most often. If you do not find the answer there, search the other PDFs too. (D0, D1, U)',
   wSaveH: 'Your answers.', wSave: 'They are saved automatically. If you stop for a longer time, click “💾 Save to file” at the top and download a progress file. If answers disappear, use the same button to load the file back.',
   wFoot: ['If something is unclear, click “', 'Rules', '” at the top.'],
   wWho: 'Who are you? Your letter is in the e-mail.', start: 'Start',
@@ -303,7 +306,8 @@ en: {
   iKey: ['The questions are only about these AI components, not about the whole product. (R2)', 'A 2 needs the information to cover all of these AI components. If it covers only some, give 1. (R7)', '“AI component” in a question means each of these AI components.'],
   iHowH: 'How to start',
   iHow: n => ['Click “📄 Open PDF” on the right edge of the screen. This tool has ' + n + ' PDFs.', 'Before the first question, open each PDF in order and read its headings, so you know what is where.', 'Then click the blue button at the bottom, and the form shows the questions one at a time.', 'For each question, search the PDFs for the given words (Ctrl+F or Cmd+F, click inside the PDF first), paste the sentence you found and choose a score.'],
-  iTip: (k, n) => k === n ? 'All PDFs of this tool are official product documentation. Score on all PDFs. (D0)' : k ? 'Tip. Start with the official product documentation, ' + k + ' of ' + n + ' PDFs marked D0. The other PDFs add to it. Score on all PDFs.' : 'This tool has no official product documentation. All PDFs are other provider material. Score on all PDFs. (D1)',
+  iTip: (k, n) => k === n ? 'All PDFs of this tool are official product documentation. Score on all PDFs. (D0)' : k ? 'Tip. Start with the ' + k + ' PDFs marked ★, the official product documentation. The other ' + (n - k) + ' PDFs count too, so if you do not find the answer, search them as well.' : 'This tool has no official product documentation. Score on all PDFs. (D1)',
+  pdfRec: '★ Best to start with these, the official product documentation (D0)', pdfAllRec: '★ All PDFs of this tool are official product documentation (D0)', pdfRest: tiers => 'Other PDFs, they count too (' + tiers.join(', ') + ')',
   pdfH: 'This tool\'s PDFs (click to open next to the question)',
   howH: 'How to answer a question?', howSteps: ['Click “📄 Open PDF” on the right or a PDF name in the yellow box.', 'Search the PDF for the words given in the yellow box (Ctrl+F or Cmd+F).', 'Choose a score. Each score says when to give it.', 'If you found something, paste the sentence, choose the PDF and type the page.', 'When you see “✓ Complete” at the bottom, click “Next →”.'],
   prodTxt: 'Information about the whole product also counts here. (R2)', aiTxt: 'Only information about the AI components counts. A 2 needs it for all AI components. (R2, R7)',
@@ -621,6 +625,7 @@ function screenWelcome() {
       el('ol', {class: 'steps'}, L('wSteps', ADJ()).map(s => el('li', {}, rich(s)))),
       el('b', {text: L('wNo')}),
       el('ul', {}, L('wRules').map(s => el('li', {text: s}))),
+      el('p', {class: 'small'}, el('b', {text: L('wPdfH')}), ' ', boldText(L('wPdf'))),
       el('p', {class: 'small'}, el('b', {text: L('wSaveH')}), ' ', L('wSave')),
       el('p', {class: 'small muted'}, foot[0], el('b', {text: foot[1]}), foot[2])),
     el('div', {class: 'card'}, el('b', {text: L('wWho')}), rbox, el('p', {}, startBtn)),
@@ -639,8 +644,14 @@ function componentsTable(t) {
 
 function pdfBar(t) {
   const shortT = d => { const x = d.title.replace(/\s*\(.*\)\s*$/, ''); return x.length > 34 ? x.slice(0, 33) + '…' : x; };
+  const chip = d => el('button', {class: 'chip pdfchip' + (d.tier === 'D0' ? ' rec' : '') + (!$('#viewer').hidden && V.tool === t && V.no === d.no ? ' sel' : ''), title: d.title + ' (' + d.tier + ')', onclick: () => { openViewer(t, d.no, ''); render(); }}, (d.tier === 'D0' ? '★ ' : '') + d.no + ' · ' + shortT(d) + ' · ' + d.tier);
+  const rec = files(t).filter(d => d.tier === 'D0'), rest = files(t).filter(d => d.tier !== 'D0');
+  const tiers = ['D1', 'U'].filter(x => rest.some(d => d.tier === x));
   return el('div', {class: 'pdfbar'}, el('div', {class: 'pdfh', text: L('pdfH')}),
-    el('div', {class: 'row2'}, files(t).map(d => el('button', {class: 'chip pdfchip' + (!$('#viewer').hidden && V.tool === t && V.no === d.no ? ' sel' : ''), title: d.title + ' (' + d.tier + ')', onclick: () => { openViewer(t, d.no, ''); render(); }}, d.no + ' · ' + shortT(d) + ' · ' + d.tier))));
+    rec.length ? el('div', {class: 'pdfsub'}, boldText(rest.length ? L('pdfRec') : L('pdfAllRec'))) : null,
+    rec.length ? el('div', {class: 'row2'}, rec.map(chip)) : null,
+    rest.length ? el('div', {class: 'pdfsub'}, boldText(L('pdfRest', tiers))) : null,
+    rest.length ? el('div', {class: 'row2'}, rest.map(chip)) : null);
 }
 
 function screenIntro(t) {
