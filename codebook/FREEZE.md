@@ -7,10 +7,10 @@ Frozen on 24.11.2026 before independent coding. Nothing in these files changes d
 | Codebook text | `codebook/codebook_v1.2.md`, SHA-256 `f7e112e019a3abbe802002347d3b9f87f412c2548b58a7857335eaaee3d6a02b` |
 | Live document | revision 198 of the codebook document, identical to the text above except the byline |
 | Exported PDF (in the coding package) | `kodu_gramata_v1.2.pdf`, SHA-256 `55ede4f02b7c9476d7dbbffa67efef38d5b4d15506ff6dc79cbd6a513d499824`, 16 pages, copy in `codebook/` |
-| Raters' form (in the coding package) | `kodesanas_riks_v1.2.html`, SHA-256 `df555c9d81e50d9346941000bc6d0095078768826a849ede504cbde96dcac1c3` |
-| Form in this repository | `form/kodesanas_riks_v1.2.html` (built with `--anonymous --examples`), SHA-256 `ef60db5ac602d3d9ee1002624ea88b742d2827d6b313610dc8dc25584d8c6fa6` |
-| Coding package checksums | `SHA256SUMS.txt` of `kodesanas_paka_T1-T6`, 84 files, SHA-256 `b73fbbc1ba85743818720490df92bba951aeffaced594c1482181fcc234531f6` |
-| Coding package archive | `kodesanas_paka_T1-T6_2026-11-24.zip`, SHA-256 `d6f7a65976d196ad599da2a9985aea76b3fcc558e51b0ca2ddebdc24e8813816` |
+| Raters' form (in the coding package) | `kodesanas_riks_v1.2.html`, SHA-256 `b2bec450fb93a9a717b9450c02baae06459660d99aa28c853b5b42579b6da6d2` |
+| Form in this repository | `form/kodesanas_riks_v1.2.html` (built with `--anonymous --examples`), SHA-256 `2d66aae6fd080f2f67bbd0abd6c1f91ec0c3ad3f855ee4cb6b8ccaec5260140e` |
+| Coding package checksums | `SHA256SUMS.txt` of `kodesanas_paka_T1-T6`, 84 files, SHA-256 `17db19341de1f6751f0658ccd92168c1087293423d9782c467732b9a1592c0ab` |
+| Coding package archive | `kodesanas_paka_T1-T6_2026-11-24.zip`, SHA-256 `21ef2faa610f26d5bff14b7fd373c4b899cc9e7d48afc8d4e084e1353e8116f9` |
 
 The 80 evidence PDFs and `atsaucei/manifest.csv` are unchanged from the package of 29.10.2026. Only `README.txt`, the form and the codebook PDF changed.
 
