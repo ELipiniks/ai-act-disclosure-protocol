@@ -75,7 +75,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .row2{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border-radius:99px;padding:5px 12px;font-size:14px}
 .chip.sel{border:2px solid var(--accent);background:var(--accent-soft);font-weight:700}
-.pdfbar{margin:12px 0 10px;padding:10px 12px;background:var(--card);border:2px solid var(--accent);border-radius:10px}.pdfh{font-weight:700;font-size:15px;color:var(--accent)}.pdfbar .row2{gap:6px;margin-top:6px}.pdfchip{font-size:13px;padding:4px 10px}.pdfchip.rec{border:2px solid var(--accent);font-weight:600}.pdfsub{font-size:14px;font-weight:600;margin:10px 0 0}.pdfh+.pdfsub{margin-top:6px}
+.pdfbar{margin:12px 0 10px;padding:10px 12px;background:var(--card);border:2px solid var(--accent);border-radius:10px}.pdfh{font-weight:700;font-size:15px;color:var(--accent)}.pdfbar .row2{gap:6px;margin-top:6px}.pdfchip{font-size:13px;padding:4px 10px}.parts{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 8px}.partsh{font-weight:600;font-size:15px}.parts ol{margin:6px 0;padding-left:24px}.parts li{margin:2px 0;font-size:15px}.parts .small{font-size:14px}.pdfchip.rec{border:2px solid var(--accent);font-weight:600}.pdfsub{font-size:14px;font-weight:600;margin:10px 0 0}.pdfh+.pdfsub{margin-top:6px}
 .tip{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;margin:10px 0 0}
 .qbox{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
 .qbox label{display:block;font-size:14px;font-weight:600;margin:6px 0 4px}
@@ -223,7 +223,10 @@ lv: {
   autoShort: {acts: 'rīkojas pats', recommends: 'iesaka cilvēkam', detects: 'tikai atklāj'},
   thDone: '✓', thFile: 'Fails', thTier: 'Līmenis', open: 'Atvērt',
   i2b: 'MI daļas šajā rīkā.', i2: ' Jautājumi ir tikai par tām (R2). Vērtējumam 2 parasti jāsedz visas (R7). Jautājumos „MI komponents” ir katra no šīm MI daļām.',
-  thPart: 'MI daļa', thAuto: 'Autonomija', thLearns: 'Mācās no datiem',
+  thPart: 'MI daļa un ko tā dara', thAuto: 'Vai tā pati kaut ko izdara', thLearns: 'Vai mācās no datiem',
+  partsH: n => 'Šim jautājumam skaitās tikai informācija par šīm ' + n + ' MI daļām (R2)', partsH1: 'Šim jautājumam skaitās tikai informācija par šo MI daļu (R2)',
+  partsAll: n => 'Lai dotu 2, PDF jāatrod informācija par katru no šīm ' + n + ' daļām. Ja atradi tikai par dažām, dod 1 un pamatojumā ieraksti, par kurām. (R7)', partsMore: 'Ko katra daļa dara',
+  partsQ: 'Citātiem ir tikai trīs lauki. Ja daļām vajag vairāk citātu, pārējām daļām pamatojumā ieraksti PDF numuru un lapu. (R7)',
   autoHint: 'Rīkojas: darbība bez cilvēka apstiprinājuma katrai darbībai, un nodrošinātājs skaidri saka, ka izvade to izraisa (arī ja darbību izpilda ne-MI modulis). Klienta iestatīta automatizācija, kas izpilda ieteikumus, neskaitās. Iesaka: cilvēks apstiprina. Atklāj: tikai brīdinājums, skaitlisks vērtējums (score), etiķete, atbilde vai skaidrojums. Mācās no datiem: jā, ja kāds modeli apmāca, pieregulē vai pielāgo datiem.',
   back: '← Atpakaļ', startT: s => 'Sākt kodēt ' + s + ' →', contT: s => 'Turpināt ' + s + ' →',
   ctxHead: 'Konteksta jautājums (nevērtē)', qOf: (t, k, n) => t + ' · jautājums ' + k + ' no ' + n,
@@ -314,7 +317,10 @@ en: {
   autoShort: {acts: 'acts on its own', recommends: 'recommends to a human', detects: 'detects only'},
   thDone: '✓', thFile: 'File', thTier: 'Tier', open: 'Open',
   i2b: 'The AI components of this tool.', i2: ' The questions are only about them (R2). A 2 usually needs all of them (R7).',
-  thPart: 'AI component', thAuto: 'Autonomy', thLearns: 'Learns from data',
+  thPart: 'AI component and what it does', thAuto: 'Does it act on its own', thLearns: 'Does it learn from data',
+  partsH: n => 'For this question only information about these ' + n + ' AI components counts (R2)', partsH1: 'For this question only information about this AI component counts (R2)',
+  partsAll: n => 'A 2 needs information in the PDFs about each of these ' + n + ' components. If you found it for only some, give 1 and write in the justification which ones. (R7)', partsMore: 'What each component does',
+  partsQ: 'There are only three quote fields. If the components need more quotes, write the PDF number and page for the other components in the justification. (R7)',
   autoHint: 'Acts: an action without human approval of each action, and the provider explicitly says the output triggers it (also when a non-AI module carries it out). Automation the customer sets up to enforce recommendations does not count. Recommends: a human approves. Detects: alert, score, label, answer or explanation only. Learns from data: yes when anyone trains, fine-tunes or fits the model on data.',
   back: '← Back', startT: s => 'Start coding ' + s + ' →', contT: s => 'Continue ' + s + ' →',
   ctxHead: 'Context question (not scored)', qOf: (t, k, n) => t + ' · question ' + k + ' of ' + n,
@@ -642,6 +648,16 @@ function componentsTable(t) {
     D.components.filter(c => c.tool === t).map(c => el('tr', {}, el('td', {}, el('b', {text: compText(c, 'name')}), el('div', {class: 'hint', text: compText(c, 'what')})), el('td', {text: compText(c, 'autonomy')}), el('td', {text: compText(c, 'learns')})))));
 }
 
+function partsBox(t) {
+  const parts = D.components.filter(c => c.tool === t), n = parts.length;
+  return el('div', {class: 'parts'},
+    el('div', {class: 'partsh'}, boldText(n > 1 ? L('partsH', n) : L('partsH1'))),
+    el('ol', {}, parts.map(c => el('li', {text: compText(c, 'name')}))),
+    n > 1 ? el('div', {class: 'small'}, boldText(L('partsAll', n))) : null,
+    n > 3 ? el('div', {class: 'small', style: 'margin-top:4px'}, boldText(L('partsQ'))) : null,
+    el('details', {class: 'opt'}, el('summary', {text: L('partsMore')}), componentsTable(t)));
+}
+
 function pdfBar(t) {
   const shortT = d => { const x = d.title.replace(/\s*\(.*\)\s*$/, ''); return x.length > 34 ? x.slice(0, 33) + '…' : x; };
   const chip = d => el('button', {class: 'chip pdfchip' + (d.tier === 'D0' ? ' rec' : '') + (!$('#viewer').hidden && V.tool === t && V.no === d.no ? ' sel' : ''), title: d.title + ' (' + d.tier + ')', onclick: () => { openViewer(t, d.no, ''); render(); }}, (d.tier === 'D0' ? '★ ' : '') + d.no + ' · ' + shortT(d) + ' · ' + d.tier);
@@ -713,9 +729,7 @@ function screenItem(t, id) {
     pdfBar(t));
   if (!ctx) {
     qbox.appendChild(el('div', {class: 'qmeta'}, el('b', {text: L('search')}), D.keywords[g.id]));
-    qbox.appendChild(el('div', {class: 'qmeta'}, meta.product
-      ? el('span', {}, boldText(L('prodTxt')))
-      : el('span', {}, boldText(L('aiTxt')), ' ', el('details', {class: 'opt'}, el('summary', {text: L('showParts')}), componentsTable(t)))));
+    qbox.appendChild(meta.product ? el('div', {class: 'qmeta'}, boldText(L('prodTxt'))) : partsBox(t));
     p.notes.forEach(n => qbox.appendChild(el('div', {class: 'qmeta'}, el('b', {text: L('note')}), boldText(n))));
     qbox.appendChild(el('div', {class: 'hint', text: L('basis') + meta.basis}));
   } else if (id === 'C2') {

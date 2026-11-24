@@ -49,7 +49,7 @@ K1a, K1b and K2 are the autonomy levels used to select the tools (acts, recommen
 | T6 | Autonomous Response | takes containment actions, autonomously or after human confirmation | acts | yes (powered by the Self-Learning AI models, T6-16) | T6-02, T6-03, T6-16 |
 | T6 | Cyber AI Analyst | investigates and summarises incidents | detects | yes (powered by the Self-Learning AI models, T6-16, and a proprietary LLM, T6-05) | T6-01, T6-03, T6-07, T6-16, T6-05 |
 
-**Status.** Version 1.2 is the version used for coding. It differs from version 1.1 (27 October 2026) by six rule clarifications made before independent coding (R2 with items G8.2, G8.3 and G8.6, R9, G3.3, G4.1, G8.6 and the definition of acts) and by the worked examples in section 11. It is frozen before independent coding. The freeze record gives the date, the document revision number and the SHA-256 hash of the exported PDF. The PDF is part of the coding package that the raters and the adjudicator receive before independent coding starts. Nothing changes during independent coding. A problem found then is logged for a later version and does not change any code.
+**Status.** Version 1.2 is the version used for coding. It differs from version 1.1 (27 October 2026) by seven rule clarifications made before independent coding (R2 with items G8.2, G8.3 and G8.6, R9, G3.3, G4.1, G8.6, the definition of acts and R7 with more components than quotes) and by the worked examples in section 11. It is frozen before independent coding. The freeze record gives the date, the document revision number and the SHA-256 hash of the exported PDF. The PDF is part of the coding package that the raters and the adjudicator receive before independent coding starts. Nothing changes during independent coding. A problem found then is logged for a later version and does not change any code.
 
 ## 2. Procedure for raters
 
@@ -145,7 +145,7 @@ NA, UNCLEAR and CONTRADICTION are not numbers. They are excluded from disclosure
 
 These rules apply to every item. Item anchors in sections 6 to 9 add to them but never override them.
 
-**R1. No quote, no point.** A score of 1 or 2, and also NA, requires at least one verbatim quote (up to about 40 words each, at most three quotes per cell), its location (doc\_no and file name from the manifest plus page, section heading or line) and its tier. A figure without readable text is cited as “figure: file, page, caption” and described in the justification (R12). Without a quote the score is 0.
+**R1. No quote, no point.** A score of 1 or 2, and also NA, requires at least one verbatim quote (up to about 40 words each, at most three quotes per cell, R7 says what to do when more AI components need evidence), its location (doc\_no and file name from the manifest plus page, section heading or line) and its tier. A figure without readable text is cited as “figure: file, page, caption” and described in the justification (R12). Without a quote the score is 0.
 
 **R2. It must be about the AI.** Information counts only if it concerns an AI component in the frozen component list (section 1).
 
@@ -161,7 +161,7 @@ These rules apply to every item. Item anchors in sections 6 to 9 add to them but
 
 **R6. A keyword is not evidence.** The passage must mean what the item asks. Example: “risk assessment” in the description of an LLM task that rates incidents is not a description of a risk management system (G8.2).
 
-**R7. Several AI components.** If the frozen list names several AI components for a tool, give 2 only if the anchor is met for every component in the list. If it is met for some, give 1 and name the covered components in the justification. Product-level items (R2) are exempt.
+**R7. Several AI components.** If the frozen list names several AI components for a tool, give 2 only if the anchor is met for every component in the list. If it is met for some, give 1 and name the covered components in the justification. If the quotes a cell allows (R1) are not enough to show the anchor for every component, quote the passages for as many components as the cell allows and give the doc\_no and the page or heading for each of the other components in the justification. Product-level items (R2) are exempt.
 
 **R8. NA needs a reason.** Use NA only when the item allows it and the condition stated in the item holds. For G3.3 the provider's statement is quoted. For G3.2 the condition is read from the component list. If you do not know whether the item applies, treat it as applicable.
 
@@ -495,7 +495,7 @@ Each rater fills one sheet (CSV, UTF-8 with a byte order mark) with one row per 
 | quote\_1, location\_1 | verbatim quote and where it is (doc\_no, page, heading or line). For C1 and C2 the supporting quote |
 | quote\_2, location\_2 | optional second quote, required for CONTRADICTION |
 | quote\_3, location\_3 | optional third quote |
-| justification | one or two sentences, required for score 1, NA, UNCLEAR, CONTRADICTION and whenever a rule decided the score (give the rule number) |
+| justification | one or two sentences, required for score 1, NA, UNCLEAR, CONTRADICTION and whenever a rule decided the score (give the rule number). Under R7 it also gives the location of each component that has no quote |
 | notes | remarks such as “something seems to be missing from the pack”. Never information from outside the pack |
 | start\_time, end\_time | when you started and finished the tool, only in the first row of each tool |
 | ai\_tools | none, or the AI tools you used for this tool. Only in the first row of each tool |

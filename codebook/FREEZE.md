@@ -4,13 +4,13 @@ Frozen on 24.11.2026 before independent coding. Nothing in these files changes d
 
 | What | Value |
 | --- | --- |
-| Codebook text | `codebook/codebook_v1.2.md`, SHA-256 `f7e112e019a3abbe802002347d3b9f87f412c2548b58a7857335eaaee3d6a02b` |
-| Live document | revision 198 of the codebook document, identical to the text above except the byline |
-| Exported PDF (in the coding package) | `kodu_gramata_v1.2.pdf`, SHA-256 `55ede4f02b7c9476d7dbbffa67efef38d5b4d15506ff6dc79cbd6a513d499824`, 16 pages, copy in `codebook/` |
-| Raters' form (in the coding package) | `kodesanas_riks_v1.2.html`, SHA-256 `b2bec450fb93a9a717b9450c02baae06459660d99aa28c853b5b42579b6da6d2` |
-| Form in this repository | `form/kodesanas_riks_v1.2.html` (built with `--anonymous --examples`), SHA-256 `2d66aae6fd080f2f67bbd0abd6c1f91ec0c3ad3f855ee4cb6b8ccaec5260140e` |
-| Coding package checksums | `SHA256SUMS.txt` of `kodesanas_paka_T1-T6`, 84 files, SHA-256 `17db19341de1f6751f0658ccd92168c1087293423d9782c467732b9a1592c0ab` |
-| Coding package archive | `kodesanas_paka_T1-T6_2026-11-24.zip`, SHA-256 `21ef2faa610f26d5bff14b7fd373c4b899cc9e7d48afc8d4e084e1353e8116f9` |
+| Codebook text | `codebook/codebook_v1.2.md`, SHA-256 `79260b95ae40fbfa7a1dcf74a8d3777f196bafb9330dde01bfdfb7a469d3e615` |
+| Live document | revision 203 of the codebook document, identical to the text above except the byline |
+| Exported PDF (in the coding package) | `kodu_gramata_v1.2.pdf`, SHA-256 `45e0eedf0e2962f0c07fbff9aa7cb07bae271c7ed9c1d289c0db7192840267f5`, 16 pages, copy in `codebook/`, rendered from the markdown with the same style as the first export |
+| Raters' form (in the coding package) | `kodesanas_riks_v1.2.html`, SHA-256 `39fe1a840d3ea763d3eb93df6d1fa4dd8651023735aefafc1363022baf800b3d` |
+| Form in this repository | `form/kodesanas_riks_v1.2.html` (built with `--anonymous --examples`), SHA-256 `2d98339a0f1c179f4429fdfa9d527c79800b23a79bafc3d7e7b6745f9e447c61` |
+| Coding package checksums | `SHA256SUMS.txt` of `kodesanas_paka_T1-T6`, 84 files, SHA-256 `3cf74dec9ef326436833aaa1df766f915c07935fc7887928ea110397f85acebe` |
+| Coding package archive | `kodesanas_paka_T1-T6_2026-11-24.zip`, SHA-256 `5b82b8ffda2787d70f84ad136e0e65de6a1c9690f820b5c545cbe000fa396b21` |
 
 The 80 evidence PDFs and `atsaucei/manifest.csv` are unchanged from the package of 29.10.2026. Only `README.txt`, the form and the codebook PDF changed.
 
@@ -25,6 +25,8 @@ Decision D6 (24.11.2026), six rule clarifications.
 5. G8.6. A statement that the system is not high-risk counts without mentioning the declaration. A statement about all products counts when it covers this product.
 6. Section 1. A component acts only when the provider explicitly states that its output triggers an action, also through a non-AI module. Customer-configured automation that enforces recommendations does not make it act.
 
+Decision D7 (24.11.2026). R1 allows at most three quotes per cell, while R7 needs the anchor met for every AI component, and T1 has five components and T4 four. R7 now says that when the quotes a cell allows are not enough, the rater quotes as many components as the cell allows and gives the doc_no and the page or heading for each of the other components in the justification. R1 points to R7, the justification row in section 10 says so, and the Status paragraph counts seven clarifications. The coding sheet keeps its 21 columns.
+
 Decision D5 (24.11.2026). The eight worked examples are in section 11 and in the Rules panel of the form (`--examples`). The CSV column `lang` is not used (`--lang-field` off), so the coding sheet keeps its 21 columns.
 
 The raters' form is built from these sources without `--anonymous`, with the adjudicator's name and title (`--adjudicator`, `--adjudicator-lv`). `build.py` stops if the 35 items in `form/src/data.json` differ from the codebook text.
@@ -37,12 +39,13 @@ The form was made simpler for raters with little computer experience. Items, anc
 - Plain words on the start screen, the tool intro and the question screen. Rule codes such as (R2, R7) are shown after the sentence in grey. A short "How to answer a question?" list is open on the first questions.
 - The start screen says that each tool has its own PDFs, that the rater can open and search all of them, and that evidence from any of them counts. It recommends starting with the official product documentation (D0). In the PDF list of each tool the D0 files are marked with a star and listed first, and the other files follow under a heading that says they count too. This follows codebook section 3, where D0, D1 and U all count as disclosure.
 - "Backup" is now "Save to file", with "Download progress (file)" and "Load progress from a file". A reminder bar asks for a progress file after 5 answers, and again after 10 more answers or 30 minutes with new answers. The end screen of each tool offers the download too.
+- On every question that is not product level, a box lists the tool's AI components by name, says that only information about them counts (R2) and, for several components, that a 2 needs information about each of them and a 1 is given when only some are covered (R7). For T1 and T4 it adds the D7 note on the three quote fields. The table with what each component does, its autonomy and whether it learns is folded under "What each component does".
 - The start screen no longer lists the rule on AI tools. The rule stays in codebook section 2 step 4 and in `README.txt` of the package, and the last step of each tool still asks whether an AI tool was used.
 - `README.txt` of the package names the new buttons.
 
 ## Checks before the freeze
 
-- Browser test of the raters' form (`form/tests/test_form.py`, Chromium, placeholder PDFs): 63 of 63 checks passed. It covers the start screen, the "Open PDF" button, the starred D0 files, the grey rule codes, validation, the 40-word warning, the page field, CONTRADICTION, NA, flag G, the follow-up questions for D1 and U quotes, the reminder bar, `_DRAFT` export, reload, download and load of a progress file, the CSV (222 rows, 21 columns, byte order mark), the check code (SHA-256 of the file), Latvian and English, and no console errors.
+- Browser test of the raters' form (`form/tests/test_form.py`, Chromium, placeholder PDFs): 68 of 68 checks passed. It covers the start screen, the "Open PDF" button, the starred D0 files, the AI components box, the D7 note, the grey rule codes, validation, the 40-word warning, the page field, CONTRADICTION, NA, flag G, the follow-up questions for D1 and U quotes, the reminder bar, `_DRAFT` export, reload, download and load of a progress file, the CSV (222 rows, 21 columns, byte order mark), the check code (SHA-256 of the file), Latvian and English, and no console errors.
 - `analysis/test_agreement.py` and `analysis/tests/test_pipeline.py` pass. `agreement.py` reads three sheets exported by the form.
 - Every PDF the form lists is in the package (80 of 80), and `sha256sum -c SHA256SUMS.txt` gives 84 of 84 OK, also after unpacking the archive.
 - Not tested: Chrome on macOS with the package in Downloads, and Edge on Windows.
