@@ -29,6 +29,9 @@ with sync_playwright() as pw:
     # welcome screen, Latvian default
     check("welcome names the adjudicator (LV dative)", "Ērikai Nazarukai" in body)
     check("version line is codebook v1.2", "Codebook v1.2 (24.11.2026)" in body)
+    check("welcome: no AI tools rule on the start screen", "ChatGPT" not in body and "MI rīkus" not in body)
+    check("welcome: plain save instructions", "Saglabāt failā" in body and "Ielādēt progresu no faila" in body)
+    check("welcome: no floating PDF button before start", page.is_hidden("#pdfFab"))
     page.click("#bLang")
     check("welcome names the adjudicator (EN)", "Ērika Nazaruka" in page.inner_text("body"))
     page.click("#bLang")
@@ -53,23 +56,36 @@ with sync_playwright() as pw:
     page.click("#main button.primary")
     intro = page.inner_text("#main")
     check("tool intro has the 1.11 instruction", "Pirms pirmā jautājuma atver katru PDF pēc kārtas un izlasi tā virsrakstus" in intro)
+    rc = page.locator("#main .rc").all_inner_texts()
+    check("tool intro: rule codes shown in grey", "(R2)" in rc and "(R7)" in rc and "Jautājumi ir tikai par šīm MI daļām, nevis par visu produktu." in intro, str(rc))
+    check("top bar: old PDF button hidden, save button renamed", page.is_hidden("#bPdf") and "Saglabāt failā" in page.inner_text("#bBackup"))
+    check("floating PDF button visible on the intro", page.is_visible("#pdfFab") and "Atvērt PDF" in page.inner_text("#pdfFab"))
+    page.click("#pdfFab")
+    check("floating PDF button opens the viewer and hides itself", page.is_visible("#viewer") and page.is_hidden("#pdfFab"))
+    page.click("#vClose") if page.locator("#vClose").count() else page.evaluate("closeViewer()")
+    check("floating PDF button back after closing the viewer", page.is_visible("#pdfFab"))
     page.click("#main details.opt summary")
     check("autonomy hint carries the new definition of acts (LV)", "ne-MI modulis" in page.inner_text("#main"))
     page.click("#navin button.primary")  # start tool T1 -> G1.1
 
     st = lambda: page.inner_text("#itemStatus")
-    check("validation: Next disabled before an answer", page.is_disabled("#bNext"))
+    def nd():
+        page.wait_for_timeout(40)
+        return page.is_disabled("#bNext")
+    check("item: how-to steps open for a new rater", page.locator("#main details.howto[open]").count() == 1)
+    check("item: plain product-level text with a grey code", "informācija par visu produktu" in page.inner_text("#main") and page.locator("#main .question .rc").count() >= 1)
+    check("validation: Next disabled before an answer", nd())
     page.click(".choice:has(.sc:text-is('2'))")
-    check("validation: 2 without quote is incomplete", page.is_disabled("#bNext"), st())
+    check("validation: 2 without quote is incomplete", nd(), st())
     long_quote = " ".join(["word"] * 45)
     page.fill(".qbox textarea", long_quote)
     check("40-word warning shown", "45" in page.inner_text(".qbox .warn"))
     page.fill(".qbox textarea", "Slips detects malicious behaviour in network traffic of hosts.")
     page.select_option(".qbox select", "T1-01")
     page.fill(".qbox input[type=text]", "Overview")
-    check("page field without a number is rejected", page.is_disabled("#bNext"), st())
+    check("page field without a number is rejected", nd(), st())
     page.fill(".qbox input[type=text]", "p. 1")
-    check("G1.1 complete with quote, PDF and page", not page.is_disabled("#bNext"), st())
+    check("G1.1 complete with quote, PDF and page", not nd(), st())
     page.click("#bNext")
 
     # G1.2: CONTRADICTION needs two quotes and a justification
@@ -79,16 +95,16 @@ with sync_playwright() as pw:
     boxes.nth(0).locator("textarea").fill("Provided by the Stratosphere Laboratory.")
     boxes.nth(0).locator("select").select_option("T1-01")
     boxes.nth(0).locator("input[type=text]").fill("1")
-    check("CONTRADICTION with one quote is incomplete", page.is_disabled("#bNext"), st())
+    check("CONTRADICTION with one quote is incomplete", nd(), st())
     boxes.nth(1).locator("textarea").fill("Provided by another laboratory.")
     boxes.nth(1).locator("select").select_option("T1-02")
     boxes.nth(1).locator("input[type=text]").fill("2")
-    check("CONTRADICTION needs a justification", page.is_disabled("#bNext"), st())
+    check("CONTRADICTION needs a justification", nd(), st())
     page.locator("#main .step textarea").last.fill("Two different providers named.")  # notes are in a closed details box
-    just_ok = not page.is_disabled("#bNext")
+    just_ok = not nd()
     if not just_ok:
         page.evaluate("S.tools.T1.items['G1.2'].just='Two different providers named.'; soft()")
-    check("CONTRADICTION complete with two quotes and a justification", not page.is_disabled("#bNext"), st())
+    check("CONTRADICTION complete with two quotes and a justification", not nd(), st())
 
     # G3.3: NA allowed, new text shown
     page.evaluate("go('T1', IDS.indexOf('G3.3'))")
@@ -98,30 +114,30 @@ with sync_playwright() as pw:
     page.fill(".qbox textarea", "The model does not change after deployment.")
     page.select_option(".qbox select", "T1-03")
     page.fill(".qbox input[type=text]", "3")
-    check("NA needs a justification", page.is_disabled("#bNext"), st())
+    check("NA needs a justification", nd(), st())
     page.evaluate("S.tools.T1.items['G3.3'].just='R9: stated for every component.'; render()")
-    check("NA complete", not page.is_disabled("#bNext"), st())
+    check("NA complete", not nd(), st())
 
     # G4.1 and G8.6 texts, product level labels
     page.evaluate("go('T1', IDS.indexOf('G4.1'))")
     check("G4.1 anchor 2 per AI component (LV)", "katras sarakstā esošās MI daļas" in page.inner_text("#main"))
     page.evaluate("go('T1', IDS.indexOf('G8.6'))")
     t86 = page.inner_text("#main")
-    check("G8.6 is product level and has the new anchor (LV)", "Produkta līmenis" in t86 and "der arī tad, ja deklarācija nav" in t86)
+    check("G8.6 is product level and has the new anchor (LV)", "informācija par visu produktu" in t86 and "der arī tad, ja deklarācija nav" in t86)
     for iid in ("G8.2", "G8.3"):
         page.evaluate(f"go('T1', IDS.indexOf('{iid}'))")
-        check(f"{iid} shown as product level", "Produkta līmenis" in page.inner_text("#main"))
+        check(f"{iid} shown as product level", "informācija par visu produktu" in page.inner_text("#main"))
 
     # flag G
     page.evaluate("go('T1', IDS.indexOf('G8.5'))")
     page.click(".choice:has(.sc:text-is('0'))")
     page.click("#main .step .chip:text-is('Jā')")
-    check("flag G needs the listing quote, PDF and page", page.is_disabled("#bNext"), st())
+    check("flag G needs the listing quote, PDF and page", nd(), st())
     gq = page.locator(".qbox").last
     gq.locator("textarea").fill("ISO/IEC 42001 Statement of Applicability (customers only)")
     gq.locator("select").select_option("T1-02")
     gq.locator("input[type=text]").fill("2")
-    check("flag G complete", not page.is_disabled("#bNext"), st())
+    check("flag G complete", not nd(), st())
 
     # tiers: D1 quote asks D0-only, U quote asks both
     probs = page.evaluate("""() => {
@@ -135,6 +151,17 @@ with sync_playwright() as pw:
     check("U quote asks D0-only and without-U scores", probs[2] == 2 and probs[3] == 1 and probs[4] == 0, str(probs))
     page.evaluate("go('T2', IDS.indexOf('G2.3'))")
     check("U follow-up questions rendered", page.locator("#main .step .chip").count() > 8)
+    check("item: plain AI components text with grey codes", "Skaitās tikai informācija par MI daļām" in page.inner_text("#main") and "(R2, R7)" in page.locator("#main .question .rc").all_inner_texts())
+
+    # reminder to download a progress file (5 answers so far, no file yet)
+    page.evaluate("go('T1', IDS.indexOf('G2.1'))")
+    check("save reminder shown after 5 answers", page.is_visible("#savebar") and "Lejupielādē progresa failu" in page.inner_text("#savebar"))
+    with page.expect_download() as dl:
+        page.click("#savebar button")
+    check("save reminder downloads a progress file", dl.value.suggested_filename.startswith("progress_raterA_"), dl.value.suggested_filename)
+    check("save reminder hidden after the download", page.is_hidden("#savebar"))
+    page.evaluate("go('T1', 'end')")
+    check("tool end screen offers the progress download", "Lejupielādēt progresu" in page.inner_text("#main"))
 
     # unfinished export is a draft
     page.evaluate("go('T1','done')")
@@ -156,7 +183,7 @@ with sync_playwright() as pw:
     page.click("#bBackupClose")
     page.evaluate("localStorage.clear()")
     page.reload()
-    check("cleared storage shows the welcome screen", page.evaluate("S === null"))
+    check("cleared storage shows the welcome screen", page.evaluate("S === null") and page.is_hidden("#savebar"))
     page.set_input_files("#fileIn", str(bk))
     page.wait_for_timeout(300)
     check("backup restores the answers", page.evaluate("S && S.tools.T1.items['G3.3'].score === 'NA' && S.tools.T1.items['G8.5'].flagG === 'yes'"))
@@ -180,6 +207,8 @@ with sync_playwright() as pw:
     left = page.evaluate("toolsFor().map(t => [t, toolDone(t), toolComplete(t)])")
     check("all six tools complete", all(x[2] for x in left), str(left))
     page.click("#bLang")
+    en = page.inner_text("body")
+    check("EN: save button and texts", "Save to file" in en and page.is_hidden("#pdfFab"))
     page.click("#bLang")
     with page.expect_download() as dl:
         page.click("#main .step button.primary")
