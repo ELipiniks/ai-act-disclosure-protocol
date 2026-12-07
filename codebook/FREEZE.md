@@ -49,3 +49,13 @@ The form was made simpler for raters with little computer experience. Items, anc
 - `analysis/test_agreement.py` and `analysis/tests/test_pipeline.py` pass. `agreement.py` reads three sheets exported by the form.
 - Every PDF the form lists is in the package (80 of 80), and `sha256sum -c SHA256SUMS.txt` gives 84 of 84 OK, also after unpacking the archive.
 - Not tested: Chrome on macOS with the package in Downloads, and Edge on Windows.
+
+## Deviation after the freeze (7 December 2026)
+
+Step 3 of the reconciliation (codebook section 10, also step 6 of section 2) is not carried out. The raters do not receive lists of their disputed cells and do not change any code after submitting. Reason: no further work can be asked from the raters before the submission deadline.
+
+The decision was made when one of three sheets had arrived. That sheet had been checked only for completeness, quote locations and the check code. No codes had been compared and no agreement had been computed.
+
+All other steps stay as frozen. Cells where all raters gave the same code are final. Otherwise a strict majority decides. If there is no majority, the adjudicator decides as in step 6. `reconcile.py resolve` and `final` are run without `--answers`.
+
+Effect. A passage found by one rater only can be outvoted by two raters who did not find it, because information not found is scored 0 (R13). Step 3 was meant for this case. `reconciliation_summary.txt` therefore reports, for each score column, the number of cells where a majority 0 outvoted a rater who gave 1 or 2 with a quote. The paper reports this number and names the effect as a threat to validity.

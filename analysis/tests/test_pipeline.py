@@ -142,6 +142,33 @@ def recon_suite(W, raters):
     return sheets
 
 
+def no_round_suite(W, sheets):
+    """Deviation of 7.12.2026: no rater round, resolve and final run without --answers."""
+    R = os.path.join(W, "recon_no_round")
+    run("reconcile.py", "resolve", "--out", R, "--sheets", *sheets)
+    run("reconcile.py", "final", "--out", R, "--sheets", *sheets)
+    rows = {}
+    for s in sheets:
+        for r in read(s):
+            rows.setdefault((r["tool_id"], r["item_id"]), {})[r["rater_id"]] = r
+    summ = open(os.path.join(R, "reconciliation_summary.txt"), encoding="utf-8").read()
+    for c in G_COLS:
+        n = 0
+        for (t, it), by in rows.items():
+            if not it.startswith("G"):
+                continue
+            v = [by[rt][c].strip().upper() for rt in by]
+            top, cnt = Counter(v).most_common(1)[0]
+            if len(set(v)) > 1 and cnt > len(v) / 2 and top == "0" and any(
+                    by[rt][c].strip() in ("1", "2") and any((by[rt].get(f"{f}_{i}") or "").strip() for f in ("quote", "location") for i in (1, 2, 3))
+                    for rt in by):
+                n += 1
+        block = summ.split(f"\n{c}: ")[1].split("\n\n")[0]
+        check(f"majority 0 over a rater who gave 1 or 2 with a quote: {n}\n" in block + "\n", f"[no round] {c}: {n} cells where a majority 0 outvoted a quoted 1 or 2")
+    log = read(os.path.join(R, "change_log.csv"))
+    check(not any(x["step"] == "3" for x in log), "[no round] no step 3 changes without returned lists")
+
+
 def quote_unit_tests(pack):
     sys.path.insert(0, AN)
     import quote_check as q
@@ -168,6 +195,7 @@ def main():
         extra = ["--pack", a.pack, "--manifest", MANIFEST] if a.pack else []
         subprocess.run([PY, os.path.join(HERE, "make_synthetic.py"), "--out", W, *extra], check=True, capture_output=True)
         sheets = recon_suite(W, ["A", "B", "C"])
+        no_round_suite(W, sheets)
 
         p = run("agreement.py", "--author", "A", "--out", os.path.join(W, "agr"), "--boot", "200", *sheets)
         check("units=210" in p.stdout, "agreement.py reads the form sheets with a byte order mark (210 units)")

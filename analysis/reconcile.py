@@ -319,11 +319,15 @@ def cmd_final(a):
         num = [(r[4], r[5]) for r in lg if r[4] in ORD and r[5] in ORD]
         adj = sum(1 for o, nw in num if abs(ORD[o] - ORD[nw]) == 1)
         changed = {(r[0], r[1]) for r in lg}
+        # deviation of 7.12.2026 (no rater round): a passage found by one rater only can be outvoted
+        outvoted = sum(1 for k in ks if fin[k][1] == "majority" and fin[k][0] == "0"
+                       and any(cur[k][rt] in ("1", "2") and evidence(rows[k[:2]][rt]) for rt in raters))
         lines += [f"\n{c}: {len(ks)} cells"]
         lines += [f"  {s}: {st[s]} ({st[s] / len(ks):.1%})" for s in STATUSES]
         lines += [f"  changes logged: {len(lg)} (step 3: {sum(1 for r in lg if r[6] == 3)}, step 5: {sum(1 for r in lg if r[6] == 5)}, step 6: {sum(1 for r in lg if r[6] == 6)})",
                   f"  cells with at least one change: {len(changed)} ({len(changed) / len(ks):.1%})",
-                  f"  changes between adjacent codes (0-1, 1-2) among changes between 0, 1 and 2: {adj} of {len(num)}" + (f" ({adj / len(num):.1%})" if num else "")]
+                  f"  changes between adjacent codes (0-1, 1-2) among changes between 0, 1 and 2: {adj} of {len(num)}" + (f" ({adj / len(num):.1%})" if num else ""),
+                  f"  majority 0 over a rater who gave 1 or 2 with a quote: {outvoted}"]
     lines += ["", "Reasons in step 3: " + (", ".join(f"{r} {c}" for r, c in Counter(x[7] for x in log if x[6] == 3).most_common()) or "none"),
               f"Final values where fewer sources give a higher score (reported, not changed): {len(order)}"] + [f"  {x}" for x in order]
     with open(os.path.join(a.out, "reconciliation_summary.txt"), "w", encoding="utf-8") as f:

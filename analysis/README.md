@@ -26,6 +26,8 @@ Written and tested before coding starts, so that the analysis is fixed in advanc
    - `resolve` applies the returned lists (one change per cell), then unanimity (step 4) and strict majority (step 5, not with two raters). It writes `adjudicator_list.csv`: the remaining cells with the proposed codes in a seeded random order, each with its quotes, without who proposed it. The adjudicator fills in `decision`.
    - `final` checks every decision against the proposed codes and writes `final_codes.csv` (one row per cell), `final_scores_wide.csv` (one row per tool and item with the three final columns), `change_log.csv` (tool, item, column, rater, old code, new code, step, reason, rule) and `reconciliation_summary.txt` (share of changed cells, share of changes between adjacent codes). A cell without a decision is reported as unresolved with its lowest and highest proposed code (step 7).
 
+   **Deviation of 7 December 2026 (see `codebook/FREEZE.md`).** The rater round (step 3) is not carried out. `lists` is not used, and `resolve` and `final` are run without `--answers`. The summary reports, for each score column, the cells where a majority 0 outvoted a rater who gave 1 or 2 with a quote.
+
    A cell is one tool, one item and one score column. All three columns (`score`, `score_without_U`, `score_D0_only`) go through the same steps, because every value that enters the results is resolved by the same predefined process (PRISMA 2020, item 9: Page et al. 2021, doi:10.1136/bmj.n160). C1 and C2 have only `score`. The summary also lists final values where fewer sources give a higher score. They are reported, not changed.
 
 ## Tests
