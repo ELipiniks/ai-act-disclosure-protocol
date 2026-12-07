@@ -8,7 +8,7 @@ Written and tested before coding starts, so that the analysis is fixed in advanc
    ```
    python3 quote_check.py --pack <coding package> --manifest ../evidence_pack/manifest.csv --out qcheck --sheets sheets/coding_*.csv
    ```
-   Output: `quote_check.csv` (one row per quote) and `quote_check_summary.txt` (per rater: checked, not found, share, flags for more than 5% not found and for declared AI use). Quotes marked "not found" are checked by hand before the counts are reported, because the PDF text layer can differ from what is shown on screen. The normalisation ignores only layout and typography (whitespace, line-end hyphens, curly quotes, dashes, case), never words.
+   Output: `quote_check.csv` (one row per quote) and `quote_check_summary.txt` (per rater: checked, not found, share, flags for more than 5% not found and for declared AI use). Quotes marked "not found" are checked by hand before the counts are reported, because the PDF text layer can differ from what is shown on screen. The normalisation ignores only layout and typography (whitespace, line-end hyphens, curly quotes, dashes, case), never words. The form writes "p. " before the page field, so a rater who types "p.1" gives the location "p. p.1". Since 7 December 2026 the page is read from both forms (before that, such quotes were wrongly reported as on a wrong page). Fixed when one of three sheets had arrived, before the check was run on all sheets.
 
 2. **Agreement** (before any discussion).
    ```

@@ -98,7 +98,8 @@ def in_order(ps, text):
 def parse_location(loc):
     m = re.match(r"\s*(T\d-\d\d)\b", loc or "")
     doc = m.group(1) if m else ""
-    m = re.search(r",\s*p\.\s*(\d+)", loc or "")
+    # the form writes "p. " before the page field, so a rater who typed "p.1" gives "p. p.1"
+    m = re.search(r",\s*(?:p\.\s*)+(\d+)", loc or "")
     return doc, int(m.group(1)) if m else None
 
 

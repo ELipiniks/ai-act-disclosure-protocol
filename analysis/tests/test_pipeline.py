@@ -169,6 +169,14 @@ def no_round_suite(W, sheets):
     check(not any(x["step"] == "3" for x in log), "[no round] no step 3 changes without returned lists")
 
 
+def location_unit_tests():
+    sys.path.insert(0, AN)
+    import quote_check as q
+    for loc, want in [("T2-01, p. 5", ("T2-01", 5)), ("T2-01, p. p.5", ("T2-01", 5)), ("T2-01, p. p. 12", ("T2-01", 12)),
+                      ("T5-03 Detections, p. 7", ("T5-03", 7)), ("T5-03", ("T5-03", None))]:
+        check(q.parse_location(loc) == want, f"location {loc!r} gives document and page {want}")
+
+
 def quote_unit_tests(pack):
     sys.path.insert(0, AN)
     import quote_check as q
@@ -196,6 +204,7 @@ def main():
         subprocess.run([PY, os.path.join(HERE, "make_synthetic.py"), "--out", W, *extra], check=True, capture_output=True)
         sheets = recon_suite(W, ["A", "B", "C"])
         no_round_suite(W, sheets)
+        location_unit_tests()
 
         p = run("agreement.py", "--author", "A", "--out", os.path.join(W, "agr"), "--boot", "200", *sheets)
         check("units=210" in p.stdout, "agreement.py reads the form sheets with a byte order mark (210 units)")
